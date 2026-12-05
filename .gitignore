@@ -1,0 +1,2 @@
+# Tournament workbooks contain national IDs and phone numbers - keep them out of git
+output/
