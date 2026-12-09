@@ -35,8 +35,13 @@ else
 fi
 
 say "Registering open-source plugin marketplaces"
-claude plugin marketplace add anthropics/claude-plugins-official || true
-claude plugin marketplace add anthropics/skills || true
+# Every marketplace listed in extraKnownMarketplaces in .claude/settings.json.
+node -e '
+  const s = require("./.claude/settings.json");
+  for (const m of Object.values(s.extraKnownMarketplaces || {})) if (m.source && m.source.repo) console.log(m.source.repo);
+' | while read -r repo; do
+  claude plugin marketplace add "$repo" >/dev/null 2>&1 || warn "could not add marketplace $repo"
+done
 
 say "Installing the agency plugins for this repository"
 # Keep this list in sync with enabledPlugins in .claude/settings.json.

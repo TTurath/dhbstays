@@ -1,5 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CAVEMAN_DEFAULT_MODE": "manual"
+  },
   "permissions": {
     "allow": [
       "Bash(git status*)",
@@ -52,6 +55,18 @@
     },
     "ruflo": {
       "source": { "source": "github", "repo": "ruvnet/ruflo" }
+    },
+    "marketingskills": {
+      "source": { "source": "github", "repo": "coreyhaines31/marketingskills" }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": { "source": "github", "repo": "nextlevelbuilder/ui-ux-pro-max-skill" }
+    },
+    "caveman": {
+      "source": { "source": "github", "repo": "JuliusBrussee/caveman" }
+    },
+    "mattpocock": {
+      "source": { "source": "github", "repo": "mattpocock/skills" }
     }
   },
   "enabledPlugins": {
@@ -80,6 +95,10 @@
     "duckdb-skills@claude-plugins-official": true,
     "hostinger@claude-plugins-official": true,
     "learn-with-coursera@claude-plugins-official": true,
-    "miro@claude-plugins-official": true
+    "miro@claude-plugins-official": true,
+    "marketing-skills@marketingskills": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "caveman@caveman": true,
+    "mattpocock-skills@mattpocock": true
   }
 }
