@@ -5,6 +5,13 @@ This repository is an AI agency run on Claude Code. You (the main session) are t
 specialist agents in `.claude/agents/`, check what they return, and report back.
 The agency's name, departments and roster are in `agency.json`.
 
+## The Brain — four divisions
+
+The owner's work is split into four divisions plus shared services (`docs/BRAIN.md`):
+**DHB Stays** (hotel), **Cairo University — Faculty of Agriculture** (study), **Mostaqbal Watan party
+office**, and **gold & Bitcoin trading** (research only). Shared: design, motion graphics, office/archive,
+inventory, tech. When the owner asks for something without naming an agent, run `/brain`.
+
 ## How work flows
 
 1. **Intake** — every new project starts with `/kickoff <idea>`. It writes
@@ -52,6 +59,14 @@ The agency's name, departments and roster are in `agency.json`.
 - DHB Stays operations (`hospitality-ops`, `/dhb-today`, `/guest-reply`, `/dhb-weekly`): read Gmail,
   Calendar and the systems' emails freely; create drafts only. Never send to guests, change rates or
   availability, or edit dhbstays.net without the owner's OK for that action.
+- Party office (`party-office`, `/party-desk`): drafts only; member data never in git; factual and
+  neutral — no persuasive political content for the public.
+- Trading (`market-analyst`, `/market-brief`): research and journaling only. Never place orders, connect
+  an account with trading rights or move money; every brief says it is not financial advice.
+- Office (`office-admin`, `/archive`): never delete files — duplicates go to a to-delete folder for the
+  owner to approve. Inventory (`inventory-keeper`): purchase lists are drafts; never order or pay.
+- This repository is public: grades, member lists, balances, guest data and chat exports stay in
+  `output/` or the owner's Drive / OneDrive / Notion.
 
 ## Repository map
 
@@ -59,10 +74,12 @@ The agency's name, departments and roster are in `agency.json`.
 |---|---|
 | `agency.json` | Agency name, departments, agent roster (validated in CI) |
 | `.claude/agents/` | Specialist agents (one file each) |
-| `.claude/skills/` | Agency workflows: kickoff, plan-sprint, swarm, ship, standup, client-update |
+| `.claude/skills/` | Workflows: /brain router; kickoff, plan-sprint, swarm, ship, standup, client-update; dhb-today, guest-reply, dhb-weekly; study, party-desk, market-brief, motion, archive, inventory |
 | `.claude/settings.json` | Permissions, open-source plugin marketplaces and enabled plugins |
 | `projects/` | One folder per client project (brief, plan, status) |
 | `docs/DHB-SYSTEMS.md` | How Claude ties together Kwentra, SiteMinder, dhbstays.net and Gmail |
+| `docs/BRAIN.md` | The four divisions, their agents and skills, and where private material lives |
+| `docs/TOOLKIT.md` | Open-source libraries and tools; install with `scripts/setup-toolkit.sh` |
 | `docs/AI-STACK.md` | Claude + GitHub Copilot + GitHub Models + Datadog: who does what, saving Claude usage |
 | `docs/RUFLO.md` | ruflo swarms and the animated console (`/ruflo`) |
 | `hq/index.html` | Animated agency floor: every agent as a bot, live tasks from GitHub issues |
