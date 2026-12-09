@@ -56,6 +56,22 @@ Without `NODE_OPTIONS` the app runs normally and sends nothing (that's how tests
   under Monitors → New Monitor → Import from JSON, or ask Claude to create them through the Datadog plugin.
   Notifications go to `@email` by default: change the `message` to your address or a Slack channel.
 
+## D. Synthetics (outside-in checks of dhbstays.net)
+
+`ops/datadog/synthetics.json` records the five live tests (UX Monitoring → Synthetic Tests, tag `team:dhb`):
+
+| Test | What it checks | How often, from where |
+|---|---|---|
+| Website up (EN) | `https://dhbstays.net/` returns 200 in < 4 s and contains "DHB Stays"; alerts when 2+ locations fail for 5 min | 5 min · Milan, Frankfurt, Paris |
+| Website up (AR) | `https://dhbstays.net/ar/` returns 200 in < 5 s | 15 min · Milan, Frankfurt |
+| Book-direct form present (HTML) | Homepage HTML has the lead form, Send button, check-in field and WhatsApp link | 15 min · Milan |
+| Book-direct form works in browser | Real Chrome (laptop + mobile) renders the form and fills the Location list. **Never clicks Send** | 1 h · Milan |
+| SSL certificate | Certificate for `dhbstays.net` is valid for 14+ more days | daily · Frankfurt |
+
+Bahrain (`aws:me-south-1`), the closest location to Cairo, refused new tests on 2026-12-09; add it later
+if it comes back. Alerts only show in Datadog until you add `@your-email` or `@slack-channel` to each
+test's message. When `app.dhbstays.net` is live, add an HTTP test on `/health`.
+
 ## Business metrics the app sends
 
 | Metric | Tags | When |

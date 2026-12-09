@@ -1,0 +1,257 @@
+{
+  "_about": "Datadog Synthetics tests for the public site dhbstays.net (Datadog US5). Created 2026-12-09; publicId is the live test. The browser test never clicks Send, so no fake booking requests are created. Notifications: add an @email or @slack handle to each message in Datadog.",
+  "tests": [
+    {
+      "publicId": "qj9-kki-qtm",
+      "type": "api",
+      "subtype": "http",
+      "name": "[DHB] Website up – dhbstays.net (EN)",
+      "status": "live",
+      "locations": [
+        "aws:eu-south-1",
+        "aws:eu-central-1",
+        "aws:eu-west-3"
+      ],
+      "tags": [
+        "team:dhb",
+        "site:dhbstays.net",
+        "check:uptime"
+      ],
+      "message": "dhbstays.net homepage is down or slow from 2+ locations. Check hosting and Cloudflare.",
+      "config": {
+        "request": {
+          "method": "GET",
+          "url": "https://dhbstays.net/",
+          "timeout": 30
+        },
+        "assertions": [
+          {
+            "type": "statusCode",
+            "operator": "is",
+            "target": 200
+          },
+          {
+            "type": "responseTime",
+            "operator": "lessThan",
+            "target": 4000
+          },
+          {
+            "type": "body",
+            "operator": "contains",
+            "target": "DHB Stays"
+          }
+        ]
+      },
+      "options": {
+        "tickEvery": 300,
+        "followRedirects": true,
+        "minLocationFailed": 2,
+        "minFailureDuration": 300,
+        "retry": {
+          "count": 1,
+          "interval": 30000
+        },
+        "monitorOptions": {
+          "renotifyInterval": 120
+        },
+        "monitorPriority": 1
+      }
+    },
+    {
+      "publicId": "q8y-aw8-gny",
+      "type": "api",
+      "subtype": "http",
+      "name": "[DHB] Website up – dhbstays.net/ar (AR)",
+      "status": "live",
+      "locations": [
+        "aws:eu-south-1",
+        "aws:eu-central-1"
+      ],
+      "tags": [
+        "team:dhb",
+        "site:dhbstays.net",
+        "check:uptime"
+      ],
+      "message": "Arabic site dhbstays.net/ar is down or slow.",
+      "config": {
+        "request": {
+          "method": "GET",
+          "url": "https://dhbstays.net/ar/",
+          "timeout": 30
+        },
+        "assertions": [
+          {
+            "type": "statusCode",
+            "operator": "is",
+            "target": 200
+          },
+          {
+            "type": "responseTime",
+            "operator": "lessThan",
+            "target": 5000
+          }
+        ]
+      },
+      "options": {
+        "tickEvery": 900,
+        "followRedirects": true,
+        "minLocationFailed": 2,
+        "minFailureDuration": 0,
+        "retry": {
+          "count": 1,
+          "interval": 30000
+        },
+        "monitorOptions": {
+          "renotifyInterval": 120
+        },
+        "monitorPriority": 2
+      }
+    },
+    {
+      "publicId": "77d-3z4-ynv",
+      "type": "api",
+      "subtype": "http",
+      "name": "[DHB] Book-direct form present (HTML)",
+      "status": "live",
+      "locations": [
+        "aws:eu-south-1"
+      ],
+      "tags": [
+        "team:dhb",
+        "site:dhbstays.net",
+        "check:booking"
+      ],
+      "message": "The Book Direct form or WhatsApp link is missing from dhbstays.net. Guests may not be able to send booking requests.",
+      "config": {
+        "request": {
+          "method": "GET",
+          "url": "https://dhbstays.net/",
+          "timeout": 30
+        },
+        "assertions": [
+          {
+            "type": "statusCode",
+            "operator": "is",
+            "target": 200
+          },
+          {
+            "type": "body",
+            "operator": "contains",
+            "target": "id=\"leadForm\""
+          },
+          {
+            "type": "body",
+            "operator": "contains",
+            "target": "id=\"leadSend\""
+          },
+          {
+            "type": "body",
+            "operator": "contains",
+            "target": "name=\"checkin\""
+          },
+          {
+            "type": "body",
+            "operator": "contains",
+            "target": "wa.me/201202984444"
+          }
+        ]
+      },
+      "options": {
+        "tickEvery": 900,
+        "followRedirects": true,
+        "minLocationFailed": 1,
+        "minFailureDuration": 0,
+        "retry": {
+          "count": 1,
+          "interval": 30000
+        },
+        "monitorOptions": {
+          "renotifyInterval": 120
+        },
+        "monitorPriority": 2
+      }
+    },
+    {
+      "publicId": "xj3-c3g-mg3",
+      "type": "api",
+      "subtype": "ssl",
+      "name": "[DHB] SSL certificate – dhbstays.net",
+      "status": "live",
+      "locations": [
+        "aws:eu-central-1"
+      ],
+      "tags": [
+        "team:dhb",
+        "site:dhbstays.net",
+        "check:ssl"
+      ],
+      "message": "SSL certificate for dhbstays.net expires in under 14 days or is invalid.",
+      "config": {
+        "request": {
+          "host": "dhbstays.net",
+          "port": 443
+        },
+        "assertions": [
+          {
+            "type": "certificate",
+            "operator": "isInMoreThan",
+            "target": 14
+          }
+        ]
+      },
+      "options": {
+        "tickEvery": 86400,
+        "acceptSelfSigned": false,
+        "monitorPriority": 2
+      }
+    },
+    {
+      "publicId": "j7a-6jq-85f",
+      "type": "browser",
+      "name": "[DHB] Book-direct form works in browser (no submit)",
+      "status": "live",
+      "locations": [
+        "aws:eu-south-1"
+      ],
+      "tags": [
+        "team:dhb",
+        "site:dhbstays.net",
+        "check:booking"
+      ],
+      "message": "The Book Direct form on dhbstays.net did not render correctly in a real browser (desktop or mobile). This test never submits the form.",
+      "config": {
+        "request": {
+          "method": "GET",
+          "url": "https://dhbstays.net/#book"
+        },
+        "assertions": []
+      },
+      "options": {
+        "tickEvery": 3600,
+        "deviceIds": [
+          "chrome.laptop_large",
+          "chrome.mobile_small"
+        ],
+        "retry": {
+          "count": 1,
+          "interval": 60000
+        },
+        "monitorOptions": {
+          "renotifyInterval": 240
+        },
+        "monitorPriority": 2
+      },
+      "steps": [
+        {
+          "name": "Form, fields, Send button and WhatsApp link are present; Location list filled",
+          "type": "assertFromJavascript",
+          "allowFailure": false,
+          "timeout": 30,
+          "params": {
+            "code": "const f=document.querySelector('#leadForm'); if(!f) return false; const need=['name','phone','checkin','checkout'].every(n=>f.querySelector('[name=\"'+n+'\"]')); const loc=document.querySelectorAll('#lfLoc option').length>0; const send=!!document.querySelector('#leadSend'); const wa=!!document.querySelector('a[href*=\"wa.me/201202984444\"]'); return need&&loc&&send&&wa;"
+          }
+        }
+      ]
+    }
+  ]
+}
