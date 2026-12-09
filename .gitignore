@@ -31,3 +31,6 @@ Thumbs.db
 
 # Agency toolkit virtualenv
 .venv-toolkit/
+
+# FreeLLMAPI local install (scripts/setup-freellmapi.sh): source, .env with encryption key
+.freellmapi/
