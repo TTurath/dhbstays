@@ -11,6 +11,7 @@ goes to the work that needs it, and Datadog shows what every tool costs.
 | GitHub Copilot coding agent | Assign an issue to Copilot → it opens a PR | Copilot Pro premium requests | Turn on once — below |
 | Datadog Agent Console | Tokens, cost, sessions and tools for Claude Code and Copilot | Agent Console is in Preview; logs/metrics ingest may bill | `scripts/setup-datadog-telemetry.sh` |
 | Datadog Synthetics | Uptime of dhbstays.net and the booking page every 5 min | ~$5 per 10k API test runs (list price) | Needs Synthetics enabled in the account |
+| Free Claude Code (opt-in) | `fcc-claude`: Claude Code on NVIDIA's free models for public, throwaway work. **Not Claude; NVIDIA records prompts, so no guest data or private code** | Free (NVIDIA trial key) | `scripts/setup-free-claude-code.sh`, see `docs/FREE-CLAUDE-CODE.md` |
 
 ## Turn on Copilot (once, in the browser)
 

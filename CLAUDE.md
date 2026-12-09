@@ -81,6 +81,7 @@ inventory, tech. When the owner asks for something without naming an agent, run 
 | `docs/BRAIN.md` | The four divisions, their agents and skills, and where private material lives |
 | `docs/TOOLKIT.md` | Open-source libraries and tools; install with `scripts/setup-toolkit.sh` |
 | `docs/AI-STACK.md` | Claude + GitHub Copilot + GitHub Models + Datadog: who does what, saving Claude usage |
+| `docs/FREE-CLAUDE-CODE.md` | Opt-in Free Claude Code (`fcc-claude` on NVIDIA's free models): install, key setup, privacy rule |
 | `docs/RUFLO.md` | ruflo swarms and the animated console (`/ruflo`) |
 | `hq/index.html` | Animated agency floor: every agent as a bot, live tasks from GitHub issues |
 | `products/dhb-stays-web/` | DHB Stays staff web app (Node, Express, MongoDB) → app.dhbstays.net. `npm test` inside it |
