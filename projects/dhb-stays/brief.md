@@ -1,32 +1,36 @@
 # DHB Stays — Brief
 
-> Owner agent: product-strategist · Status: draft (needs owner review) · Last updated: 2026-12-09
+> Owner agent: product-strategist · Status: approved direction (web app) · Last updated: 2026-12-09
 
 ## ملخص
-نظام لإدارة وحدات الإقامة القصيرة (DHB Stays): الحجوزات، الضيوف، الوحدات، الأسعار، التنظيف
-والصيانة — مبني حالياً على Google Sheets + Apps Script.
+نظام داخلي لفريق DHB Stays لإدارة الشقق الفندقية في القاهرة (وسط البلد، النيل، الأهرامات، المعادي):
+الحجوزات، الوحدات، التنظيف، ولوحة اليوم. تطبيق ويب على **app.dhbstays.net** بجانب الموقع العام
+**dhbstays.net** (WordPress) بدون ما نلمسه.
 
-## What exists
-`products/dhb-stays-pms/` — core helpers and a V2 setup routine that builds 16 sheets:
-README, Settings, Users, Units, Reservations, Guests, Prices, MaintenanceLog, Listings,
-CountryCodes, CleaningRequests, UnitDailyChecklist, UnitStatusHistory, Imports_Raw,
-Import_Errors, AuditLog. Roles: Admin, FrontOffice, Housekeeping, Security, Viewer.
-The import aliases show reservations come in as CSV exports (confirmation code, guest,
-check-in/out, nights…), most likely from Airbnb-style channels.
+## Decision (owner, 2026-12-09)
+Move from Google Sheets to a web app now. The public site dhbstays.net (WordPress + WP Rentals on
+Hostinger, DNS on Cloudflare) stays the guest-facing site; the new app is for staff.
 
 ## Users
-- Front office — check guests in/out, see today's arrivals and departures.
-- Housekeeping — cleaning requests and the daily unit checklist.
-- Owner/admin — occupancy, revenue, prices, maintenance.
+- Front office — today's arrivals/departures, new bookings from WhatsApp/walk-in, check in/out.
+- Housekeeping — which units need cleaning; mark them ready.
+- Owner/admin — occupancy, all bookings, units, prices, staff accounts.
 
-## MVP candidates (to confirm with the owner)
-- [ ] Run `DHB_SETUP_V2()` on a real copy of the spreadsheet and fix what breaks.
-- [ ] Import reservations from the channel CSV into `Reservations` and `Guests`, with errors
-      going to `Import_Errors`.
-- [ ] Today view: arrivals, departures, units to clean.
-- [ ] Monthly report: occupancy, ADR, RevPAR per unit.
+## MVP (sprint 1 — built in `products/dhb-stays-web/`)
+- [x] Login with roles (admin, front office, housekeeping, viewer), Arabic + English
+- [x] Units: code, location, type, capacity, base price, status
+- [x] Reservations with a hard no-double-booking guarantee, status flow, channel + booking ref
+- [x] Today board and housekeeping board
+- [x] Audit log of every change
+- [x] Datadog monitoring (traces, logs, business metrics) + Claude connected to Datadog
+
+## Sprint 2 candidates
+- iCal import/export: Airbnb, Booking.com and the WP Rentals calendar on dhbstays.net
+- Payments ledger (deposits, balance, method), and receipts
+- Rate calendar (seasonal prices), monthly report: occupancy, ADR, RevPAR per unit
+- Import existing reservations from the Google Sheet / channel CSV
 
 ## Open questions for the owner
-1. Which booking channels do you use, and can you share a sample export with personal data removed?
-2. How many units, and how many staff use the sheet?
-3. Should this stay in Google Sheets, or move to a web app with a database later?
+1. Which channels do you use today (Airbnb, Booking.com, WhatsApp, the website)?
+2. How many units and staff? Who should get admin?
+3. Do you want guests' national ID / passport numbers stored? (Adds legal duties; not stored now.)

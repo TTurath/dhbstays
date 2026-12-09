@@ -1,0 +1,24 @@
+<%- include('../partials/head', { title: t('units') }) %>
+<div class="row between">
+  <h1><%= t('units') %></h1>
+  <% if (can('admin')) { %><a class="btn primary" href="/units/new"><%= t('newUnit') %></a><% } %>
+</div>
+<% if (!units.length) { %><p class="muted"><%= t('none') %></p><% } else { %>
+<table>
+  <thead><tr><th><%= t('code') %></th><th><%= t('name') %></th><th><%= t('location') %></th><th><%= t('type') %></th><th><%= t('capacity') %></th><th><%= t('basePrice') %></th><th><%= t('status') %></th><th></th></tr></thead>
+  <tbody>
+  <% for (const u of units) { %>
+    <tr class="<%= u.active ? '' : 'dim' %>">
+      <td><strong><%= u.code %></strong></td><td><%= u.name %></td><td><%= t('loc.' + u.location) %></td><td><%= t('type.' + u.type) %></td>
+      <td><%= u.capacity %></td><td><%= u.basePrice.toLocaleString('en') %></td>
+      <td><span class="pill u-<%= u.status %>"><%= t('ustatus.' + u.status) %></span><% if (!u.active) { %> <span class="pill"><%= t('inactive') %></span><% } %></td>
+      <td class="actions">
+        <% if (can('admin', 'front_office') && u.active) { %><a href="/reservations/new?unitId=<%= u._id %>"><%= t('newReservation') %></a><% } %>
+        <% if (can('admin')) { %><a href="/units/<%= u._id %>/edit"><%= t('edit') %></a><% } %>
+      </td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+<% } %>
+<%- include('../partials/foot') %>

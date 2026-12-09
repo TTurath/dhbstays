@@ -1,0 +1,15 @@
+<% if (!rows.length) { %><p class="muted"><%= t('none') %></p><% } else { %>
+<table>
+  <thead><tr><th><%= t('unit') %></th><th><%= t('guest') %></th><th><%= t('checkIn') %></th><th><%= t('checkOut') %></th><th><%= t('nights') %></th><th><%= t('status') %></th></tr></thead>
+  <tbody>
+  <% for (const r of rows) { %>
+    <tr>
+      <td><strong><%= r.unitCode %></strong></td>
+      <td><% if (can('admin', 'front_office', 'viewer')) { %><a href="/reservations/<%= r._id %>"><%= r.guestName %></a><% } else { %><%= r.guestName %><% } %></td>
+      <td dir="ltr"><%= r.checkIn %></td><td dir="ltr"><%= r.checkOut %></td><td><%= r.nights %></td>
+      <td><span class="pill s-<%= r.status %>"><%= t('rstatus.' + r.status) %></span></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+<% } %>

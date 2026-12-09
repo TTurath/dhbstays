@@ -1,0 +1,19 @@
+<%- include('partials/head', { title: t('housekeeping') }) %>
+<h1><%= t('housekeeping') %></h1>
+<div class="grid">
+<% for (const u of units) { %>
+  <section class="card unit u-<%= u.status %>">
+    <h2><%= u.code %> <small><%= t('loc.' + u.location) %></small></h2>
+    <p><span class="pill u-<%= u.status %>"><%= t('ustatus.' + u.status) %></span></p>
+    <% if (u.status !== 'out_of_service') { %>
+    <form method="post" action="/units/<%= u._id %>/status" class="row">
+      <% for (const s of HOUSEKEEPING_STATUSES) { if (s === u.status) continue; %>
+        <button name="status" value="<%= s %>"><%= t(s === 'ready' ? 'markReady' : s === 'dirty' ? 'markDirty' : 'markMaintenance') %></button>
+      <% } %>
+    </form>
+    <% } %>
+  </section>
+<% } %>
+<% if (!units.length) { %><p class="muted"><%= t('none') %></p><% } %>
+</div>
+<%- include('partials/foot') %>

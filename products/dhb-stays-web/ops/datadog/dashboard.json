@@ -1,0 +1,46 @@
+{
+  "title": "DHB Stays — staff app",
+  "description": "Traffic, latency, errors, Node health and booking activity for dhb-stays-web (app.dhbstays.net).",
+  "layout_type": "ordered",
+  "template_variables": [{ "name": "env", "prefix": "env", "available_values": [], "default": "production" }],
+  "widgets": [
+    { "definition": { "type": "group", "title": "Bookings", "layout_type": "ordered", "widgets": [
+      { "definition": { "type": "query_value", "title": "Bookings created (24h)", "precision": 0, "autoscale": true,
+        "requests": [{ "response_format": "scalar", "queries": [{ "data_source": "metrics", "name": "q", "query": "sum:dhb.reservation.created{$env}.as_count()", "aggregator": "sum" }], "formulas": [{ "formula": "q" }] }] } },
+      { "definition": { "type": "timeseries", "title": "Bookings by channel",
+        "requests": [{ "display_type": "bars", "response_format": "timeseries", "queries": [{ "data_source": "metrics", "name": "q", "query": "sum:dhb.reservation.created{$env} by {channel}.as_count()" }], "formulas": [{ "formula": "q" }] }] } },
+      { "definition": { "type": "timeseries", "title": "Check-ins, check-outs, cancellations",
+        "requests": [{ "display_type": "bars", "response_format": "timeseries",
+          "queries": [
+            { "data_source": "metrics", "name": "a", "query": "sum:dhb.reservation.checked_in{$env}.as_count()" },
+            { "data_source": "metrics", "name": "b", "query": "sum:dhb.reservation.checked_out{$env}.as_count()" },
+            { "data_source": "metrics", "name": "c", "query": "sum:dhb.reservation.cancelled{$env}.as_count()" }],
+          "formulas": [{ "formula": "a", "alias": "checked in" }, { "formula": "b", "alias": "checked out" }, { "formula": "c", "alias": "cancelled" }] }] } },
+      { "definition": { "type": "toplist", "title": "Why bookings were refused",
+        "requests": [{ "response_format": "scalar", "queries": [{ "data_source": "metrics", "name": "q", "query": "sum:dhb.reservation.rejected{$env} by {reason}.as_count()", "aggregator": "sum" }], "formulas": [{ "formula": "q" }] }] } }
+    ] } },
+    { "definition": { "type": "group", "title": "App health", "layout_type": "ordered", "widgets": [
+      { "definition": { "type": "timeseries", "title": "Requests and errors",
+        "requests": [{ "display_type": "bars", "response_format": "timeseries",
+          "queries": [
+            { "data_source": "metrics", "name": "hits", "query": "sum:trace.express.request.hits{service:dhb-stays-web,$env}.as_count()" },
+            { "data_source": "metrics", "name": "errs", "query": "sum:trace.express.request.errors{service:dhb-stays-web,$env}.as_count()" }],
+          "formulas": [{ "formula": "hits", "alias": "requests" }, { "formula": "errs", "alias": "errors" }] }] } },
+      { "definition": { "type": "timeseries", "title": "Page latency p95 (s)",
+        "requests": [{ "display_type": "line", "response_format": "timeseries", "queries": [{ "data_source": "metrics", "name": "q", "query": "p95:trace.express.request{service:dhb-stays-web,$env}" }], "formulas": [{ "formula": "q" }] }] } },
+      { "definition": { "type": "toplist", "title": "Slowest pages (avg s)",
+        "requests": [{ "response_format": "scalar", "queries": [{ "data_source": "metrics", "name": "q", "query": "avg:trace.express.request{service:dhb-stays-web,$env} by {resource_name}", "aggregator": "avg" }], "formulas": [{ "formula": "q" }] }] } },
+      { "definition": { "type": "timeseries", "title": "MongoDB query time p95 (s)",
+        "requests": [{ "display_type": "line", "response_format": "timeseries", "queries": [{ "data_source": "metrics", "name": "q", "query": "p95:trace.mongodb.query{service:dhb-stays-web-mongodb,$env}" }], "formulas": [{ "formula": "q" }] }] } },
+      { "definition": { "type": "timeseries", "title": "Node heap used / event-loop delay",
+        "requests": [{ "display_type": "line", "response_format": "timeseries",
+          "queries": [
+            { "data_source": "metrics", "name": "heap", "query": "avg:runtime.node.heap.used{service:dhb-stays-web,$env}" },
+            { "data_source": "metrics", "name": "loop", "query": "avg:runtime.node.event_loop.delay.avg{service:dhb-stays-web,$env}" }],
+          "formulas": [{ "formula": "heap", "alias": "heap bytes" }, { "formula": "loop", "alias": "event-loop delay (ns)" }] }] } },
+      { "definition": { "type": "list_stream", "title": "Error logs",
+        "requests": [{ "response_format": "event_list", "columns": [{ "field": "status_line", "width": "auto" }, { "field": "timestamp", "width": "auto" }, { "field": "content", "width": "compact" }],
+          "query": { "data_source": "logs_stream", "query_string": "service:dhb-stays-web status:error $env" } }] } }
+    ] } }
+  ]
+}
