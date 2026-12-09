@@ -35,6 +35,7 @@ goes to the work that needs it, and Datadog shows what every tool costs.
 More ways to stretch Claude's usage:
 - Turn off plugins a project doesn't use (`.claude/settings.local.json` → `false`); each one adds context.
 - Start a fresh session per task and keep `CLAUDE.md` short; long sessions re-read everything.
+- Type `/caveman` for long technical sessions: shorter replies, same facts (off by default; "stop caveman" ends it).
 - Use `/fast` only when speed matters, and pick Sonnet/Haiku agents for routine work.
 - Watch it: Datadog Agent Console shows tokens and cost per day, model and repo once telemetry is on.
 

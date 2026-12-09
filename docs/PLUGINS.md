@@ -1,7 +1,8 @@
 # Plugins and skills
 
 Enabled for everyone who opens this repo (`.claude/settings.json`). All come from Anthropic's
-two open-source marketplaces (plus ruflo) and were test-installed on 2026-12-09.
+two open-source marketplaces, plus owner-approved community marketplaces (ruflo; and since 2026-12-09
+marketingskills, ui-ux-pro-max, caveman and mattpocock). All were test-installed on 2026-12-09.
 
 | Plugin | Marketplace | Why the agency uses it |
 |---|---|---|
@@ -31,6 +32,10 @@ two open-source marketplaces (plus ruflo) and were test-installed on 2026-12-09.
 | duckdb-skills | claude-plugins-official | Query any CSV/Excel/Parquet fast (archive indexes, inventory, journals) |
 | hostinger | claude-plugins-official | Hosting, DNS and site checks for dhbstays.net |
 | learn-with-coursera | claude-plugins-official | Course plans for `study-coach` |
+| marketing-skills | coreyhaines31/marketingskills (owner-approved) | 53 marketing skills: SEO, copywriting, landing pages, ads, email, growth — for DHB Stays and the party office drafts. Skills only, no hooks |
+| ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill (owner-approved) | Design reference: styles, palettes, font pairings, chart and stack guides (`graphic-designer`, web app UI). Skills only |
+| mattpocock-skills | mattpocock/skills (owner-approved) | Engineering skills: spec → tickets, TDD, diagnosing bugs, code review, domain modelling. Skills only |
+| caveman | JuliusBrussee/caveman (owner-approved) | Short replies to save usage. **Off by default** (`CAVEMAN_DEFAULT_MODE=manual` in settings): turn on with `/caveman`, off with "stop caveman". Never compresses code, files, drafts, commits or PRs. Local Node hooks only, no network |
 
 ## Optional — enable when a project needs them
 
@@ -41,7 +46,9 @@ the service (most have free student offers in the GitHub Student Developer Pack)
 
 ## Rules
 
-- Only enable plugins from these marketplaces (Anthropic's two, plus `ruvnet/ruflo` approved by the owner on 2026-12-09), or ones the owner has reviewed.
+- Only enable plugins from these marketplaces (Anthropic's two, plus `ruvnet/ruflo`, `coreyhaines31/marketingskills`,
+  `nextlevelbuilder/ui-ux-pro-max-skill`, `JuliusBrussee/caveman` and `mattpocock/skills`, all approved by the owner on
+  2026-12-09), or ones the owner has reviewed. Read a plugin's hooks before enabling it.
   Plugins and MCP servers run with your permissions.
 - Every plugin adds to each session's context. Turn off what a project does not use:
   set it to `false` in `.claude/settings.local.json`.
