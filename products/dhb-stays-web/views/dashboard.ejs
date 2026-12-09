@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: t('today') }) %>
+<div class="row between">
+  <h1><%= t('today') %> <small dir="ltr"><%= today %></small></h1>
+  <% if (can('admin', 'front_office')) { %><a class="btn primary" href="/reservations/new"><%= t('newReservation') %></a><% } %>
+</div>
+<div class="stats">
+  <div class="stat"><b><%= occupancy %>%</b><span><%= t('occupancyToday') %></span><small><%= occupiedCount %> / <%= activeUnits %></small></div>
+  <div class="stat"><b><%= arrivals.length %></b><span><%= t('arrivals') %></span></div>
+  <div class="stat"><b><%= departures.length %></b><span><%= t('departures') %></span></div>
+  <div class="stat"><b><%= inHouse.length %></b><span><%= t('inHouse') %></span></div>
+  <div class="stat"><b><%= toClean.length %></b><span><%= t('toClean') %></span></div>
+</div>
+<section class="card"><h2><%= t('arrivals') %></h2><%- include('partials/res-table', { rows: arrivals }) %></section>
+<section class="card"><h2><%= t('departures') %></h2><%- include('partials/res-table', { rows: departures }) %></section>
+<section class="card"><h2><%= t('inHouse') %></h2><%- include('partials/res-table', { rows: inHouse }) %></section>
+<section class="card"><h2><%= t('toClean') %></h2>
+  <% if (!toClean.length) { %><p class="muted"><%= t('none') %></p><% } else { %>
+  <ul class="chips"><% for (const u of toClean) { %><li><%= u.code %> · <%= t('loc.' + u.location) %></li><% } %></ul>
+  <% if (can('admin', 'front_office', 'housekeeping')) { %><p><a href="/housekeeping"><%= t('housekeeping') %> →</a></p><% } %>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

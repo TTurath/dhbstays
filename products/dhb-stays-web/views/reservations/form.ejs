@@ -1,0 +1,37 @@
+<% const r = reservation; %>
+<%- include('../partials/head', { title: r._id ? t('edit') : t('newReservation') }) %>
+<section class="card narrow">
+  <h1><%= r._id ? t('edit') : t('newReservation') %></h1>
+  <% if (errors._) { %><p class="flash bad" role="alert"><%= t(errors._) %></p><% } %>
+  <form method="post" action="<%= action %>" class="form">
+    <label><%= t('unit') %><select name="unitId" required>
+      <option value=""></option>
+      <% for (const u of units) { %><option value="<%= u._id %>" <%= String(r.unitId || '') === String(u._id) ? 'selected' : '' %>><%= u.code %> — <%= u.name %> (<%= u.capacity %>)</option><% } %>
+    </select><%- include('../partials/err', { field: 'unitId' }) %></label>
+    <div class="two">
+      <label><%= t('checkIn') %><input type="date" name="checkIn" value="<%= r.checkIn || '' %>" required><%- include('../partials/err', { field: 'checkIn' }) %></label>
+      <label><%= t('checkOut') %><input type="date" name="checkOut" value="<%= r.checkOut || '' %>" required><%- include('../partials/err', { field: 'checkOut' }) %></label>
+    </div>
+    <label><%= t('guestName') %><input name="guestName" value="<%= r.guestName || '' %>" required maxlength="120"><%- include('../partials/err', { field: 'guestName' }) %></label>
+    <div class="two">
+      <label><%= t('phone') %><input name="phone" value="<%= r.phone || '' %>" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><%- include('../partials/err', { field: 'phone' }) %></label>
+      <label><%= t('nationality') %><input name="nationality" value="<%= r.nationality || '' %>" maxlength="60"></label>
+    </div>
+    <div class="two">
+      <label><%= t('adults') %><input name="adults" value="<%= r.adults ?? 1 %>" inputmode="numeric"><%- include('../partials/err', { field: 'adults' }) %></label>
+      <label><%= t('children') %><input name="children" value="<%= r.children ?? 0 %>" inputmode="numeric"><%- include('../partials/err', { field: 'children' }) %></label>
+    </div>
+    <div class="two">
+      <label><%= t('channel') %><select name="channel"><% for (const c of CHANNELS) { %><option value="<%= c %>" <%= r.channel === c ? 'selected' : '' %>><%= t('channel.' + c) %></option><% } %></select><%- include('../partials/err', { field: 'channel' }) %></label>
+      <label><%= t('channelRef') %><input name="channelRef" value="<%= r.channelRef || '' %>" maxlength="60" dir="ltr"><%- include('../partials/err', { field: 'channelRef' }) %></label>
+    </div>
+    <label><%= t('status') %><select name="status"><% for (const s of RES_STATUSES) { %><option value="<%= s %>" <%= r.status === s ? 'selected' : '' %>><%= t('rstatus.' + s) %></option><% } %></select><%- include('../partials/err', { field: 'status' }) %></label>
+    <div class="two">
+      <label><%= t('total') %><input name="total" value="<%= r.total ?? 0 %>" inputmode="numeric"><%- include('../partials/err', { field: 'total' }) %></label>
+      <label><%= t('paid') %><input name="paid" value="<%= r.paid ?? 0 %>" inputmode="numeric"><%- include('../partials/err', { field: 'paid' }) %></label>
+    </div>
+    <label><%= t('notes') %><textarea name="notes" maxlength="2000" rows="3"><%= r.notes || '' %></textarea></label>
+    <div class="row"><button class="primary"><%= t('save') %></button><a href="<%= r._id ? '/reservations/' + r._id : '/reservations' %>"><%= t('cancel') %></a></div>
+  </form>
+</section>
+<%- include('../partials/foot') %>

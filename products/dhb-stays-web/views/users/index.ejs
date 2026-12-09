@@ -1,0 +1,16 @@
+<%- include('../partials/head', { title: t('users') }) %>
+<div class="row between"><h1><%= t('users') %></h1><a class="btn primary" href="/users/new"><%= t('newUser') %></a></div>
+<table>
+  <thead><tr><th><%= t('username') %></th><th><%= t('displayName') %></th><th><%= t('role') %></th><th><%= t('active') %></th><th><%= t('lastLogin') %></th><th></th></tr></thead>
+  <tbody>
+  <% for (const u of list) { %>
+    <tr class="<%= u.active ? '' : 'dim' %>">
+      <td dir="ltr"><%= u.username %></td><td><%= u.displayName %></td><td><%= t('role.' + u.role) %></td>
+      <td><%= u.active ? t('yes') : t('no') %></td>
+      <td dir="ltr"><%= u.lastLoginAt ? u.lastLoginAt.toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '—' %></td>
+      <td class="actions"><a href="/users/<%= u._id %>/edit"><%= t('edit') %></a></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+<%- include('../partials/foot') %>

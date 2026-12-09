@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %><%= t('appName') %></title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">DHB Stays</a>
+  <% if (user) { %>
+  <nav>
+    <a href="/" class="<%= path === '/' ? 'on' : '' %>"><%= t('today') %></a>
+    <% if (can('admin', 'front_office', 'viewer')) { %><a href="/reservations" class="<%= path.startsWith('/reservations') ? 'on' : '' %>"><%= t('reservations') %></a><% } %>
+    <a href="/units" class="<%= path.startsWith('/units') ? 'on' : '' %>"><%= t('units') %></a>
+    <% if (can('admin', 'front_office', 'housekeeping')) { %><a href="/housekeeping" class="<%= path === '/housekeeping' ? 'on' : '' %>"><%= t('housekeeping') %></a><% } %>
+    <% if (can('admin')) { %><a href="/users" class="<%= path.startsWith('/users') ? 'on' : '' %>"><%= t('users') %></a><% } %>
+  </nav>
+  <% } %>
+  <div class="me">
+    <a href="/lang/<%= lang === 'ar' ? 'en' : 'ar' %>"><%= t('switchLang') %></a>
+    <% if (user) { %>
+      <span class="who"><%= user.displayName || user.username %> · <%= t('role.' + user.role) %></span>
+      <form method="post" action="/logout" class="inline"><button class="link"><%= t('logout') %></button></form>
+    <% } %>
+  </div>
+</header>
+<main>
+<% if (saved) { %><p class="flash ok" role="status"><%= t('saved') %></p><% } %>

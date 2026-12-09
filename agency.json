@@ -16,7 +16,10 @@
       "slug": "dhb-stays",
       "name": "DHB Stays",
       "status": "active",
-      "product": "products/dhb-stays-pms"
+      "product": "products/dhb-stays-web",
+      "legacy": "products/dhb-stays-pms",
+      "url": "https://app.dhbstays.net",
+      "monitoring": "datadog-us5"
     }
   ]
 }

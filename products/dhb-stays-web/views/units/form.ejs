@@ -1,0 +1,19 @@
+<%- include('../partials/head', { title: unit._id ? t('edit') : t('newUnit') }) %>
+<section class="card narrow">
+  <h1><%= unit._id ? t('edit') + ' ' + unit.code : t('newUnit') %></h1>
+  <form method="post" action="<%= action %>" class="form">
+    <label><%= t('code') %><input name="code" value="<%= unit.code || '' %>" required maxlength="20" dir="ltr" placeholder="DT-101"><%- include('../partials/err', { field: 'code' }) %></label>
+    <label><%= t('name') %><input name="name" value="<%= unit.name || '' %>" required maxlength="120"><%- include('../partials/err', { field: 'name' }) %></label>
+    <label><%= t('location') %><select name="location"><% for (const l of LOCATIONS) { %><option value="<%= l %>" <%= unit.location === l ? 'selected' : '' %>><%= t('loc.' + l) %></option><% } %></select><%- include('../partials/err', { field: 'location' }) %></label>
+    <label><%= t('type') %><select name="type"><% for (const ty of UNIT_TYPES) { %><option value="<%= ty %>" <%= unit.type === ty ? 'selected' : '' %>><%= t('type.' + ty) %></option><% } %></select><%- include('../partials/err', { field: 'type' }) %></label>
+    <div class="two">
+      <label><%= t('capacity') %><input name="capacity" value="<%= unit.capacity ?? '' %>" inputmode="numeric" required><%- include('../partials/err', { field: 'capacity' }) %></label>
+      <label><%= t('basePrice') %><input name="basePrice" value="<%= unit.basePrice ?? 0 %>" inputmode="numeric"><%- include('../partials/err', { field: 'basePrice' }) %></label>
+    </div>
+    <label><%= t('status') %><select name="status"><% for (const s of UNIT_STATUSES) { %><option value="<%= s %>" <%= unit.status === s ? 'selected' : '' %>><%= t('ustatus.' + s) %></option><% } %></select><%- include('../partials/err', { field: 'status' }) %></label>
+    <label><%= t('notes') %><textarea name="notes" maxlength="1000" rows="3"><%= unit.notes || '' %></textarea></label>
+    <label class="check"><input type="checkbox" name="active" <%= unit.active ? 'checked' : '' %>> <%= t('active') %></label>
+    <div class="row"><button class="primary"><%= t('save') %></button><a href="/units"><%= t('cancel') %></a></div>
+  </form>
+</section>
+<%- include('../partials/foot') %>

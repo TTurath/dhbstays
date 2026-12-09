@@ -1,0 +1,11 @@
+<%- include('partials/head', { title: t('login') }) %>
+<section class="card narrow">
+  <h1><%= t('login') %></h1>
+  <% if (error) { %><p class="flash bad" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/login" class="form">
+    <label><%= t('username') %><input name="username" value="<%= username %>" autocomplete="username" required autofocus dir="ltr"></label>
+    <label><%= t('password') %><input name="password" type="password" autocomplete="current-password" required dir="ltr"></label>
+    <button class="primary"><%= t('login') %></button>
+  </form>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/head', { title: isNew ? t('newUser') : t('edit') }) %>
+<section class="card narrow">
+  <h1><%= isNew ? t('newUser') : t('edit') + ' ' + u.username %></h1>
+  <form method="post" action="<%= action %>" class="form">
+    <% if (isNew) { %>
+    <label><%= t('username') %><input name="username" value="<%= u.username || '' %>" required maxlength="40" dir="ltr" autocomplete="off"><%- include('../partials/err', { field: 'username' }) %></label>
+    <% } %>
+    <label><%= t('displayName') %><input name="displayName" value="<%= u.displayName || '' %>" required maxlength="80"><%- include('../partials/err', { field: 'displayName' }) %></label>
+    <label><%= t('role') %><select name="role"><% for (const r of ROLES) { %><option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= t('role.' + r) %></option><% } %></select><%- include('../partials/err', { field: 'role' }) %></label>
+    <label><%= isNew ? t('password') : t('newPassword') %><input name="password" type="password" <%= isNew ? 'required' : '' %> minlength="10" autocomplete="new-password" dir="ltr"><%- include('../partials/err', { field: 'password' }) %></label>
+    <% if (!isNew) { %><label class="check"><input type="checkbox" name="active" <%= u.active ? 'checked' : '' %>> <%= t('active') %></label><% } %>
+    <div class="row"><button class="primary"><%= t('save') %></button><a href="/users"><%= t('cancel') %></a></div>
+  </form>
+</section>
+<%- include('../partials/foot') %>

@@ -1,0 +1,32 @@
+name: DHB Stays web app
+
+on:
+  pull_request:
+    paths: ['products/dhb-stays-web/**', '.github/workflows/web-app.yml']
+  push:
+    branches: [main]
+    paths: ['products/dhb-stays-web/**', '.github/workflows/web-app.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: products/dhb-stays-web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: products/dhb-stays-web/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('products/dhb-stays-web/package-lock.json') }}
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm test

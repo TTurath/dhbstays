@@ -18,12 +18,13 @@ two open-source marketplaces and were test-installed on 2026-12-09.
 | context7 | claude-plugins-official | Up-to-date library documentation |
 | playwright | claude-plugins-official | Drive a browser for testing and screenshots |
 | superpowers | claude-plugins-official | Disciplined workflows: TDD, debugging, planning |
+| datadog | claude-plugins-official | Query DHB Stays traces, logs, metrics, dashboards and monitors (site **US5**). Set up once with `/ddsetup` → us5, then `/mcp` → sign in. See `products/dhb-stays-web/docs/DATADOG.md` |
 
 ## Optional — enable when a project needs them
 
 These connect to services that need your login. Add them with `/plugin` when a project uses
 the service (most have free student offers in the GitHub Student Developer Pack):
-`mongodb`, `supabase`, `firebase`, `vercel`, `sentry`, `stripe`, `notion`, `figma`, `linear`,
+`mongodb` (useful once Atlas is live), `supabase`, `firebase`, `vercel`, `sentry`, `stripe`, `notion`, `figma`, `linear`,
 `slack`, `github`.
 
 ## Rules

@@ -1,0 +1,33 @@
+<% const r = reservation; %>
+<%- include('../partials/head', { title: r.guestName }) %>
+<section class="card narrow">
+  <div class="row between">
+    <h1><%= r.guestName %> <span class="pill s-<%= r.status %>"><%= t('rstatus.' + r.status) %></span></h1>
+    <% if (can('admin', 'front_office')) { %><a class="btn" href="/reservations/<%= r._id %>/edit"><%= t('edit') %></a><% } %>
+  </div>
+  <% if (error) { %><p class="flash bad" role="alert"><%= t(error) %></p><% } %>
+  <dl class="facts">
+    <dt><%= t('unit') %></dt><dd><strong><%= r.unitCode %></strong></dd>
+    <dt><%= t('checkIn') %></dt><dd dir="ltr"><%= r.checkIn %></dd>
+    <dt><%= t('checkOut') %></dt><dd dir="ltr"><%= r.checkOut %></dd>
+    <dt><%= t('nights') %></dt><dd><%= r.nights %></dd>
+    <dt><%= t('adults') %> / <%= t('children') %></dt><dd><%= r.adults %> / <%= r.children %></dd>
+    <dt><%= t('phone') %></dt><dd dir="ltr"><% if (r.phone) { %><a href="tel:<%= r.phone %>"><%= r.phone %></a> · <a href="https://wa.me/<%= r.phone.slice(1) %>" rel="noopener noreferrer" target="_blank">WhatsApp</a><% } else { %>—<% } %></dd>
+    <dt><%= t('nationality') %></dt><dd><%= r.nationality || '—' %></dd>
+    <dt><%= t('channel') %></dt><dd><%= t('channel.' + r.channel) %><% if (r.channelRef) { %> · <span dir="ltr"><%= r.channelRef %></span><% } %></dd>
+    <dt><%= t('total') %></dt><dd><%= r.total.toLocaleString('en') %></dd>
+    <dt><%= t('paid') %></dt><dd><%= r.paid.toLocaleString('en') %></dd>
+    <dt><%= t('balance') %></dt><dd><strong><%= (r.total - r.paid).toLocaleString('en') %></strong></dd>
+    <dt><%= t('notes') %></dt><dd class="pre"><%= r.notes || '—' %></dd>
+    <dt><%= t('updatedBy') %></dt><dd><%= r.updatedBy %></dd>
+  </dl>
+  <% if (can('admin', 'front_office') && actions.length) { %>
+  <form method="post" action="/reservations/<%= r._id %>/status" class="row">
+    <% for (const a of actions) { %>
+      <button name="to" value="<%= a %>" class="<%= a === 'cancelled' ? 'danger' : 'primary' %>"><%= t(a === 'checked_in' ? 'doCheckIn' : a === 'checked_out' ? 'doCheckOut' : a === 'cancelled' ? 'doCancel' : 'doConfirm') %></button>
+    <% } %>
+  </form>
+  <% } %>
+  <p><a href="/reservations"><%= t('back') %></a></p>
+</section>
+<%- include('../partials/foot') %>

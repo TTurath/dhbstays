@@ -1,0 +1,16 @@
+{
+  "name": "DHB Stays — staff app",
+  "description": "Reservations, units, housekeeping and today's board for DHB Stays (Cairo).",
+  "repository": "https://github.com/TTurath/dhbstays",
+  "keywords": ["node", "express", "mongodb", "hospitality"],
+  "buildpacks": [{ "url": "heroku/nodejs" }],
+  "env": {
+    "NODE_ENV": { "value": "production" },
+    "SESSION_SECRET": { "description": "Signs login cookies.", "generator": "secret" },
+    "MONGODB_URI": { "description": "MongoDB Atlas connection string (mongodb+srv://...).", "required": true },
+    "MONGODB_DB": { "value": "dhbstays", "required": false },
+    "TRUST_PROXY": { "description": "Proxies in front of the app: 2 with Cloudflare proxy + Heroku router, 1 with Heroku alone.", "value": "2" },
+    "DEFAULT_LANG": { "value": "ar", "required": false }
+  },
+  "formation": { "web": { "quantity": 1, "size": "basic" } }
+}
