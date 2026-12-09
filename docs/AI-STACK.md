@@ -11,6 +11,7 @@ goes to the work that needs it, and Datadog shows what every tool costs.
 | GitHub Copilot coding agent | Assign an issue to Copilot → it opens a PR | Copilot Pro premium requests | Turn on once — below |
 | Datadog Agent Console | Tokens, cost, sessions and tools for Claude Code and Copilot | Agent Console is in Preview; logs/metrics ingest may bill | `scripts/setup-datadog-telemetry.sh` |
 | Datadog Synthetics | Uptime of dhbstays.net and the booking page every 5 min | ~$5 per 10k API test runs (list price) | Needs Synthetics enabled in the account |
+| FreeLLMAPI (local) | Free LLM tiers behind one OpenAI-style endpoint for experiments. **No guest or personal data** | Free (your own provider free tiers) | `scripts/setup-freellmapi.sh`, see `docs/FREELLMAPI.md` |
 
 ## Turn on Copilot (once, in the browser)
 
@@ -30,6 +31,7 @@ goes to the work that needs it, and Datadog shows what every tool costs.
 | First review of a PR | Copilot code review (automatic) |
 | Small, well-specified code fixes from an issue | Copilot coding agent |
 | Research, status, simple drafts | Claude Haiku/Sonnet agents (`researcher`, `client-success`) |
+| Throwaway experiments, generic text with no personal data | FreeLLMAPI on your machine (`docs/FREELLMAPI.md`) |
 | Hotel ops, the four divisions, connectors, design, architecture, security | Claude agents |
 
 More ways to stretch Claude's usage:
