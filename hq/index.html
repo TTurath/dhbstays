@@ -11,7 +11,7 @@
    COLOUR white ground, black ink, metro red/blue/amber/green + DHB brown; night #0e1116
    TYPE Figtree 800 for titles and figures, Figtree for text
    LAYOUT laptop: title row with live figures, full-width floor, task board below; phone: stacked rooms, board after */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b626c,#a3abb6);--line:light-dark(#e3e6ea,#262c35);--tile:light-dark(#f4f5f7,#151a21);--desk:light-dark(#d9dde3,#2a313b);--bot:light-dark(#ffffff,#dfe5ee);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a;--h:#8a5a2b}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b626c,#a3abb6);--line:light-dark(#e3e6ea,#262c35);--tile:light-dark(#f4f5f7,#151a21);--desk:light-dark(#d9dde3,#2a313b);--bot:light-dark(#ffffff,#dfe5ee);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a;--h:#8a5a2b;--u:#5f8f1f;--p:#c2185b;--t:#c79100;--m:#7b3fe4;--o:#00838f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -38,6 +38,7 @@ h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
 .room h2 small{font-weight:600;color:var(--mute);font-size:14px;white-space:nowrap}
 .r-leadership{grid-column:span 2;--c:var(--r)}.r-engineering{grid-column:span 4;--c:var(--b)}
 .r-quality{grid-column:span 2;--c:var(--a)}.r-growth{grid-column:span 3;--c:var(--g)}.r-hospitality{grid-column:span 1;--c:var(--h)}
+.r-university{grid-column:span 1;--c:var(--u)}.r-party{grid-column:span 1;--c:var(--p)}.r-trading{grid-column:span 1;--c:var(--t)}.r-creative{grid-column:span 2;--c:var(--m)}.r-office{grid-column:span 1;--c:var(--o)}
 .desks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
 .agent{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;border-radius:8px;text-align:center}
 .agent:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
@@ -71,7 +72,7 @@ h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line)}
 .how h3{font-size:17px;margin:0 0 4px}.how p{margin:0;color:var(--mute)}
 .how code{font-size:14px;background:var(--tile);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-@media(max-width:900px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}.r-leadership,.r-quality,.r-hospitality{grid-column:span 1}.r-engineering,.r-growth{grid-column:span 2}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}.r-leadership,.r-quality,.r-hospitality,.r-university,.r-party,.r-trading,.r-office{grid-column:span 1}.r-engineering,.r-growth,.r-creative{grid-column:span 2}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.floor{grid-template-columns:minmax(0,1fr)}.room{grid-column:span 1!important}.desks{grid-template-columns:repeat(3,minmax(0,1fr))}.agent svg{width:72px;height:62px}}
 </style>
 
@@ -79,7 +80,7 @@ h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
   <div class="top">
     <div>
       <h1>STRAK Agency HQ</h1>
-      <p class="sub">17 Claude agents working on DHB Stays · <bdi lang="ar">مقر الوكالة</bdi></p>
+      <p class="sub">24 Claude agents · DHB Stays, Cairo Uni, party office, trading · <bdi lang="ar">مقر الوكالة</bdi></p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -114,6 +115,11 @@ const DEPTS = [
   ['quality', 'Quality', [['qa-engineer','sonnet'],['code-reviewer','opus'],['security-auditor','opus']]],
   ['growth', 'Growth', [['ux-designer','sonnet'],['content-marketer','sonnet'],['data-analyst','sonnet'],['client-success','haiku'],['researcher','haiku']]],
   ['hospitality', 'Hotel ops', [['hospitality-ops','sonnet']]],
+  ['university', 'Cairo Uni', [['study-coach','sonnet']]],
+  ['party', 'Party office', [['party-office','sonnet']]],
+  ['trading', 'Gold & BTC', [['market-analyst','sonnet']]],
+  ['creative', 'Design & motion', [['motion-designer','sonnet'],['graphic-designer','sonnet']]],
+  ['office', 'Office & stores', [['office-admin','sonnet'],['inventory-keeper','sonnet']]],
 ];
 // Snapshot used when GitHub can't be reached from this page (e.g. inside the Claude app).
 const SNAPSHOT = { at: '2026-12-09', tasks: [
@@ -163,14 +169,14 @@ function render() {
   }).join('');
   const busy = Object.keys(count).filter((n) => deptOf[n]).length;
   document.getElementById('figs').innerHTML = [
-    [tasks.length, 'open tasks'], [busy, 'agents busy'], [17 - busy, 'ready for work'],
+    [tasks.length, 'open tasks'], [busy, 'agents busy'], [DEPTS.reduce((n, d) => n + d[2].length, 0) - busy, 'ready for work'],
   ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
   const shown = pick ? tasks.filter((t) => t.owner === pick) : tasks;
   document.getElementById('boardTitle').textContent = pick ? `${short(pick)} — tasks` : 'Open tasks';
   document.getElementById('clear').hidden = !pick;
   document.getElementById('tasks').innerHTML = shown.length ? shown.map((t) => {
     const d = deptOf[t.owner];
-    const c = d ? `var(--${{ leadership: 'r', engineering: 'b', quality: 'a', growth: 'g', hospitality: 'h' }[d]})` : 'var(--mute)';
+    const c = d ? `var(--${{ leadership: 'r', engineering: 'b', quality: 'a', growth: 'g', hospitality: 'h', university: 'u', party: 'p', trading: 't', creative: 'm', office: 'o' }[d]})` : 'var(--mute)';
     return `<li><span class="num">#${t.number}</span><a href="https://github.com/${REPO}/${t.pr ? 'pull' : 'issues'}/${t.number}">${esc(t.title)}</a>
       <span class="who" style="--c:${c}"><i></i>${esc(t.owner ? short(t.owner) : 'unassigned')}${t.size ? ` <span class="size">${esc(t.size)}</span>` : ''}</span></li>`;
   }).join('') : `<li class="empty">${pick ? 'No open tasks for this agent. Give it one with “New task”.' : 'No open tasks.'}</li>`;

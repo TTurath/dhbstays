@@ -9,9 +9,14 @@
     "engineering": ["software-architect", "backend-engineer", "frontend-engineer", "apps-script-engineer", "database-engineer", "devops-engineer"],
     "quality": ["qa-engineer", "code-reviewer", "security-auditor"],
     "growth": ["ux-designer", "content-marketer", "data-analyst", "client-success", "researcher"],
-    "hospitality": ["hospitality-ops"]
+    "hospitality": ["hospitality-ops"],
+    "university": ["study-coach"],
+    "party": ["party-office"],
+    "trading": ["market-analyst"],
+    "creative": ["motion-designer", "graphic-designer"],
+    "office": ["office-admin", "inventory-keeper"]
   },
-  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update", "dhb-today", "guest-reply", "dhb-weekly"],
+  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update", "dhb-today", "guest-reply", "dhb-weekly", "brain", "study", "party-desk", "market-brief", "motion", "archive", "inventory"],
   "orchestration": "ruflo (plugins ruflo-core, ruflo-swarm, ruflo-console) — see docs/RUFLO.md",
   "hq": "hq/index.html — animated agency floor, live GitHub tasks",
   "projects": [
@@ -26,5 +31,32 @@
       "staffApp": "https://app.dhbstays.net (optional, not deployed)",
       "monitoring": "datadog-us5"
     }
-  ]
+  ],
+  "divisions": {
+    "dhb-stays": {
+      "name": "DHB Stays (hotel)",
+      "departments": ["hospitality"],
+      "tag": "dhb-stays"
+    },
+    "cairo-uni": {
+      "name": "Cairo University — Faculty of Agriculture",
+      "departments": ["university"],
+      "tag": "cairo-uni"
+    },
+    "party": {
+      "name": "Mostaqbal Watan party office",
+      "departments": ["party"],
+      "tag": "party"
+    },
+    "trading": {
+      "name": "Gold & Bitcoin trading (research only)",
+      "departments": ["trading"],
+      "tag": "trading"
+    },
+    "shared": {
+      "name": "Shared services",
+      "departments": ["leadership", "engineering", "quality", "growth", "creative", "office"]
+    }
+  },
+  "router": "/brain — routes any request to a division and agent; see docs/BRAIN.md"
 }

@@ -71,6 +71,15 @@
     "datadog@claude-plugins-official": true,
     "ruflo-core@ruflo": true,
     "ruflo-console@ruflo": true,
-    "ruflo-swarm@ruflo": true
+    "ruflo-swarm@ruflo": true,
+    "canva@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "adobe-for-creativity@claude-plugins-official": true,
+    "hyperframes@claude-plugins-official": true,
+    "notion@claude-plugins-official": true,
+    "duckdb-skills@claude-plugins-official": true,
+    "hostinger@claude-plugins-official": true,
+    "learn-with-coursera@claude-plugins-official": true,
+    "miro@claude-plugins-official": true
   }
 }
