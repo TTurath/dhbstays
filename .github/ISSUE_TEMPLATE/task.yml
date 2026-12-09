@@ -23,6 +23,7 @@ body:
         - data-analyst
         - client-success
         - researcher
+        - hospitality-ops
     validations:
       required: true
   - type: textarea

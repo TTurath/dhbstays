@@ -1,13 +1,19 @@
 # DHB Stays — Brief
 
-> Owner agent: product-strategist · Status: approved direction (web app) · Last updated: 2026-12-09
+> Owner agent: product-strategist · Status: approved direction (Claude + existing systems) · Last updated: 2026-12-09
 
 ## ملخص
 نظام داخلي لفريق DHB Stays لإدارة الشقق الفندقية في القاهرة (وسط البلد، النيل، الأهرامات، المعادي):
 الحجوزات، الوحدات، التنظيف، ولوحة اليوم. تطبيق ويب على **app.dhbstays.net** بجانب الموقع العام
 **dhbstays.net** (WordPress) بدون ما نلمسه.
 
-## Decision (owner, 2026-12-09)
+## Decision update (owner, 2026-12-09, later the same day)
+No new app. The business already runs on **Kwentra** (PMS), **SiteMinder** (channel manager) and
+**dhbstays.net**; Claude ties them together through Gmail, Calendar and Sheets (`docs/DHB-SYSTEMS.md`,
+agent `hospitality-ops`, skills `/dhb-today`, `/guest-reply`, `/dhb-weekly`). The staff web app below is
+merged but not deployed — kept as an option.
+
+## Earlier decision (owner, 2026-12-09)
 Move from Google Sheets to a web app now. The public site dhbstays.net (WordPress + WP Rentals on
 Hostinger, DNS on Cloudflare) stays the guest-facing site; the new app is for staff.
 

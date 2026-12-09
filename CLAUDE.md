@@ -49,6 +49,9 @@ The agency's name, departments and roster are in `agency.json`.
   owner's explicit OK for that specific action.
 - Third-party plugins and MCP servers run with full permissions: only enable ones from
   `docs/PLUGINS.md` or that the owner approved.
+- DHB Stays operations (`hospitality-ops`, `/dhb-today`, `/guest-reply`, `/dhb-weekly`): read Gmail,
+  Calendar and the systems' emails freely; create drafts only. Never send to guests, change rates or
+  availability, or edit dhbstays.net without the owner's OK for that action.
 
 ## Repository map
 
@@ -59,6 +62,9 @@ The agency's name, departments and roster are in `agency.json`.
 | `.claude/skills/` | Agency workflows: kickoff, plan-sprint, swarm, ship, standup, client-update |
 | `.claude/settings.json` | Permissions, open-source plugin marketplaces and enabled plugins |
 | `projects/` | One folder per client project (brief, plan, status) |
+| `docs/DHB-SYSTEMS.md` | How Claude ties together Kwentra, SiteMinder, dhbstays.net and Gmail |
+| `docs/RUFLO.md` | ruflo swarms and the animated console (`/ruflo`) |
+| `hq/index.html` | Animated agency floor: every agent as a bot, live tasks from GitHub issues |
 | `products/dhb-stays-web/` | DHB Stays staff web app (Node, Express, MongoDB) → app.dhbstays.net. `npm test` inside it |
 | `products/dhb-stays-pms/` | Earlier Google Sheets + Apps Script version (kept for reference and data import) |
 | `scripts/validate.mjs` | Checks agents, skills and config — run `node scripts/validate.mjs` |

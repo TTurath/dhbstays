@@ -18,6 +18,9 @@ two open-source marketplaces and were test-installed on 2026-12-09.
 | context7 | claude-plugins-official | Up-to-date library documentation |
 | playwright | claude-plugins-official | Drive a browser for testing and screenshots |
 | superpowers | claude-plugins-official | Disciplined workflows: TDD, debugging, planning |
+| ruflo-core | ruvnet/ruflo (owner-approved) | Swarm/agent orchestration MCP server — see `docs/RUFLO.md` |
+| ruflo-swarm | ruvnet/ruflo (owner-approved) | Agent teams and swarm coordination |
+| ruflo-console | ruvnet/ruflo (owner-approved) | Animated agency cockpit in Claude Code (`/ruflo`) |
 | datadog | claude-plugins-official | Query DHB Stays traces, logs, metrics, dashboards and monitors (site **US5**). Set up once with `/ddsetup` → us5, then `/mcp` → sign in. See `products/dhb-stays-web/docs/DATADOG.md` |
 
 ## Optional — enable when a project needs them
@@ -29,7 +32,7 @@ the service (most have free student offers in the GitHub Student Developer Pack)
 
 ## Rules
 
-- Only enable plugins from these two marketplaces, or ones the owner has reviewed.
+- Only enable plugins from these marketplaces (Anthropic's two, plus `ruvnet/ruflo` approved by the owner on 2026-12-09), or ones the owner has reviewed.
   Plugins and MCP servers run with your permissions.
 - Every plugin adds to each session's context. Turn off what a project does not use:
   set it to `false` in `.claude/settings.local.json`.

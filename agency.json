@@ -8,9 +8,12 @@
     "leadership": ["project-manager", "product-strategist"],
     "engineering": ["software-architect", "backend-engineer", "frontend-engineer", "apps-script-engineer", "database-engineer", "devops-engineer"],
     "quality": ["qa-engineer", "code-reviewer", "security-auditor"],
-    "growth": ["ux-designer", "content-marketer", "data-analyst", "client-success", "researcher"]
+    "growth": ["ux-designer", "content-marketer", "data-analyst", "client-success", "researcher"],
+    "hospitality": ["hospitality-ops"]
   },
-  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update"],
+  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update", "dhb-today", "guest-reply", "dhb-weekly"],
+  "orchestration": "ruflo (plugins ruflo-core, ruflo-swarm, ruflo-console) — see docs/RUFLO.md",
+  "hq": "hq/index.html — animated agency floor, live GitHub tasks",
   "projects": [
     {
       "slug": "dhb-stays",
@@ -18,7 +21,9 @@
       "status": "active",
       "product": "products/dhb-stays-web",
       "legacy": "products/dhb-stays-pms",
-      "url": "https://app.dhbstays.net",
+      "systems": ["Kwentra (PMS)", "SiteMinder (channel manager)", "dhbstays.net (WordPress)", "Gmail / Google Calendar"],
+      "url": "https://dhbstays.net",
+      "staffApp": "https://app.dhbstays.net (optional, not deployed)",
       "monitoring": "datadog-us5"
     }
   ]
