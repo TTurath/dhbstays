@@ -1,2 +1,30 @@
-# Tournament workbooks contain national IDs and phone numbers - keep them out of git
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Personal data (guests, phone numbers, national IDs) — keep out of git
 output/
+exports/
+*.csv
+!**/fixtures/*.csv
+
+# Local Claude Code files
+.claude/settings.local.json
+.claude/worktrees/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,34 @@
+# Plugins and skills
+
+Enabled for everyone who opens this repo (`.claude/settings.json`). All come from Anthropic's
+two open-source marketplaces and were test-installed on 2026-12-09.
+
+| Plugin | Marketplace | Why the agency uses it |
+|---|---|---|
+| document-skills | anthropics/skills | Create and edit Word, Excel, PowerPoint and PDF files for clients |
+| example-skills | anthropics/skills | Skill creation, web artifacts, brand guidelines, MCP builder and more |
+| feature-dev | claude-plugins-official | Guided feature development with explorer/architect/reviewer agents |
+| code-review | claude-plugins-official | Pull-request code review |
+| pr-review-toolkit | claude-plugins-official | Deeper PR checks: tests, comments, error handling, types |
+| commit-commands | claude-plugins-official | Commit, push and PR shortcuts |
+| security-guidance | claude-plugins-official | Warns about risky code patterns as agents write |
+| frontend-design | claude-plugins-official | Better-looking, production-grade UI |
+| skill-creator | claude-plugins-official | Build new agency skills |
+| claude-md-management | claude-plugins-official | Keep CLAUDE.md accurate |
+| context7 | claude-plugins-official | Up-to-date library documentation |
+| playwright | claude-plugins-official | Drive a browser for testing and screenshots |
+| superpowers | claude-plugins-official | Disciplined workflows: TDD, debugging, planning |
+
+## Optional — enable when a project needs them
+
+These connect to services that need your login. Add them with `/plugin` when a project uses
+the service (most have free student offers in the GitHub Student Developer Pack):
+`mongodb`, `supabase`, `firebase`, `vercel`, `sentry`, `stripe`, `notion`, `figma`, `linear`,
+`slack`, `github`.
+
+## Rules
+
+- Only enable plugins from these two marketplaces, or ones the owner has reviewed.
+  Plugins and MCP servers run with your permissions.
+- Every plugin adds to each session's context. Turn off what a project does not use:
+  set it to `false` in `.claude/settings.local.json`.

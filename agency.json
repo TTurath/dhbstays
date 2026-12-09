@@ -1,0 +1,22 @@
+{
+  "name": "STRAK Agency",
+  "tagline": "An AI software & project-management agency run on Claude Code",
+  "owner": "TTurath",
+  "timezone": "Africa/Cairo",
+  "languages": ["ar-EG", "en"],
+  "departments": {
+    "leadership": ["project-manager", "product-strategist"],
+    "engineering": ["software-architect", "backend-engineer", "frontend-engineer", "apps-script-engineer", "database-engineer", "devops-engineer"],
+    "quality": ["qa-engineer", "code-reviewer", "security-auditor"],
+    "growth": ["ux-designer", "content-marketer", "data-analyst", "client-success", "researcher"]
+  },
+  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update"],
+  "projects": [
+    {
+      "slug": "dhb-stays",
+      "name": "DHB Stays",
+      "status": "active",
+      "product": "products/dhb-stays-pms"
+    }
+  ]
+}

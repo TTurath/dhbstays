@@ -1,0 +1,46 @@
+name: Task for an agent / مهمة
+description: A small piece of work one agent can finish
+labels: ["task"]
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner agent
+      options:
+        - project-manager
+        - product-strategist
+        - software-architect
+        - backend-engineer
+        - frontend-engineer
+        - apps-script-engineer
+        - database-engineer
+        - devops-engineer
+        - qa-engineer
+        - code-reviewer
+        - security-auditor
+        - ux-designer
+        - content-marketer
+        - data-analyst
+        - client-success
+        - researcher
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options: [S, M, L]
