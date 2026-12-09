@@ -79,7 +79,7 @@ for (const d of readdirSync(skillsDir)) {
   skillNames.add(d);
   // Every agent a skill names in backticks must exist.
   for (const [, ref] of fm.body.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) {
-    if (/-(engineer|auditor|reviewer|manager|strategist|architect|designer|marketer|analyst|success)$/.test(ref) && !agentNames.has(ref)) {
+    if (/-(engineer|auditor|reviewer|manager|strategist|architect|designer|marketer|analyst|success|coach|office|admin|keeper|ops)$/.test(ref) && !agentNames.has(ref)) {
       fail(`${rel(file)}: refers to unknown agent "${ref}"`);
     }
   }

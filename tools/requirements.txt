@@ -1,0 +1,39 @@
+# Open-source Python toolkit for the agency's agents (office, archive, data, inventory, design, markets).
+# Install: scripts/setup-toolkit.sh   (creates .venv-toolkit, git-ignored)
+
+# Office documents: read, write, convert
+python-docx>=1.1
+openpyxl>=3.1
+xlsxwriter>=3.2
+python-pptx>=1.0
+markitdown[pdf,docx,xlsx,pptx]>=0.1
+pypdf>=5.0
+pdfplumber>=0.11
+reportlab>=4.2
+arabic-reshaper>=3.0
+python-bidi>=0.6
+
+# Data, spreadsheets, inventory
+pandas>=2.2
+duckdb>=1.1
+pyarrow>=17
+gspread>=6.1
+
+# Archive and files
+python-magic>=0.4
+pillow>=11.0
+pillow-heif>=0.18
+send2trash>=1.8
+
+# Charts and reports
+matplotlib>=3.9
+plotly>=5.24
+jinja2>=3.1
+
+# Markets research (read-only public data; never trading)
+ccxt>=4.4
+yfinance>=0.2
+pandas-ta-classic>=0.3
+
+# Study
+genanki>=0.13

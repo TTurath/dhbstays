@@ -24,6 +24,13 @@ body:
         - client-success
         - researcher
         - hospitality-ops
+        - study-coach
+        - party-office
+        - market-analyst
+        - motion-designer
+        - graphic-designer
+        - office-admin
+        - inventory-keeper
     validations:
       required: true
   - type: textarea
