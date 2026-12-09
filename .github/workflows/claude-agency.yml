@@ -1,0 +1,54 @@
+# Runs the STRAK agency on GitHub: mention @claude in an issue, PR, or review comment,
+# or assign an issue the `agency` label, and Claude Code works on it using this repo's
+# CLAUDE.md, agents and skills, then replies and opens a branch/PR.
+#
+# Required secret (Settings → Secrets and variables → Actions):
+#   CLAUDE_CODE_OAUTH_TOKEN — run `claude setup-token` on your machine (uses your Claude
+#   Pro/Max subscription, no API billing). Or set ANTHROPIC_API_KEY instead and swap the input.
+name: Claude Agency
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened, labeled]
+
+concurrency:
+  group: claude-agency-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  agency:
+    # Only the repo owner/collaborators can trigger it (the action also checks write access).
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && github.event.action == 'opened' && contains(github.event.issue.body, '@claude')) ||
+      (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'agency')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          label_trigger: agency
+          track_progress: true
+          additional_permissions: |
+            actions: read
+          claude_args: |
+            --append-system-prompt "You are the STRAK Agency Director. Follow CLAUDE.md. Delegate to the agents in .claude/agents and use the workflows in .claude/skills. Never merge to main."

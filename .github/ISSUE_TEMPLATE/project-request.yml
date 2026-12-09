@@ -1,0 +1,32 @@
+name: New project request / مشروع جديد
+description: Bring a new client project or product idea to the agency
+title: "[Project] "
+labels: ["project-request"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea / الفكرة
+      description: What should be built, for whom, and why now?
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: Users / المستخدمين
+      description: Who will use it and in what situation?
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline / الموعد النهائي
+  - type: textarea
+    id: links
+    attributes:
+      label: Links and files / روابط وملفات
+      description: Designs, sheets, competitors. Do not paste personal data.
+  - type: markdown
+    attributes:
+      value: |
+        **To start the agency on this request**, add the `agency` label after creating the
+        issue (or comment with a mention of the Claude bot). The agency then runs the kickoff
+        workflow and replies here. لتشغيل الوكالة أضف الملصق `agency` بعد إنشاء الطلب.
