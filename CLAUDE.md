@@ -63,6 +63,7 @@ The agency's name, departments and roster are in `agency.json`.
 | `.claude/settings.json` | Permissions, open-source plugin marketplaces and enabled plugins |
 | `projects/` | One folder per client project (brief, plan, status) |
 | `docs/DHB-SYSTEMS.md` | How Claude ties together Kwentra, SiteMinder, dhbstays.net and Gmail |
+| `docs/AI-STACK.md` | Claude + GitHub Copilot + GitHub Models + Datadog: who does what, saving Claude usage |
 | `docs/RUFLO.md` | ruflo swarms and the animated console (`/ruflo`) |
 | `hq/index.html` | Animated agency floor: every agent as a bot, live tasks from GitHub issues |
 | `products/dhb-stays-web/` | DHB Stays staff web app (Node, Express, MongoDB) → app.dhbstays.net. `npm test` inside it |

@@ -1,0 +1,35 @@
+# Free first-pass triage for new issues with GitHub Models (no Claude tokens).
+# Adds a `division:*` label and one comment suggesting the owner agent and size.
+# Claude only starts when you add the `agency` label (see claude-agency.yml).
+name: AI triage (GitHub Models)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+  models: read
+
+jobs:
+  triage:
+    if: github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            agency.json
+            scripts/ai-triage.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Triage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: node scripts/ai-triage.mjs
