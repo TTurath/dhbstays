@@ -49,6 +49,9 @@
     },
     "anthropic-agent-skills": {
       "source": { "source": "github", "repo": "anthropics/skills" }
+    },
+    "ruflo": {
+      "source": { "source": "github", "repo": "ruvnet/ruflo" }
     }
   },
   "enabledPlugins": {
@@ -65,6 +68,9 @@
     "context7@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "datadog@claude-plugins-official": true
+    "datadog@claude-plugins-official": true,
+    "ruflo-core@ruflo": true,
+    "ruflo-console@ruflo": true,
+    "ruflo-swarm@ruflo": true
   }
 }
