@@ -1,0 +1,215 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="%%HERO%%" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+%%CSS%%
+<style>
+/* DHB Stays — Downtown unit-type pages (studios, luxury studios, 1 and 2 bedrooms), on top of the shared home system */
+.dt .thero{background:var(--night);color:var(--cream);padding:clamp(128px,15vw,176px) 0 clamp(52px,7vw,96px);position:relative;overflow:hidden;isolation:isolate}
+.dt .thero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(218,117,53,.18),transparent);z-index:-1}
+.dt .thero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:900px){.dt .thero .in{grid-template-columns:minmax(0,1fr)}}
+.dt .bc{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:rgba(246,239,230,.6);margin-bottom:18px}
+.dt .bc a{color:rgba(246,239,230,.8);text-decoration:none}.dt .bc a:hover{color:#fff}
+.dt .bc i{font-style:normal;opacity:.5}
+.dt .thero .eyebrow{color:var(--copper-2)}
+.dt .thero h1{font-family:var(--f-display);font-weight:200;font-size:clamp(42px,6.2vw,88px);line-height:.98;letter-spacing:-.02em;margin-top:14px}
+.dt[dir=rtl] .thero h1{font-family:var(--f-ar-display);font-weight:500;font-size:clamp(36px,5vw,68px);line-height:1.2;letter-spacing:0}
+.dt .thero h1 em{font-style:normal;color:var(--copper-2);font-weight:500}
+.dt .thero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.dt .thero h1 .w>span{display:inline-block}
+.dt .thero .sub{margin-top:20px;font-size:clamp(15px,1.35vw,18px);color:rgba(246,239,230,.78);max-width:600px;font-weight:300}
+.dt[dir=rtl] .thero .sub{font-weight:400}
+.dt .tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.dt .tchips span{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid rgba(246,239,230,.2);background:rgba(246,239,230,.06)}
+.dt .tcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.dt .tcta .pill-ghost{border:1px solid rgba(246,239,230,.35);color:var(--cream)}
+.dt .live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:rgba(246,239,230,.75)}
+.dt .live i{width:8px;height:8px;border-radius:50%;background:#5BBE7A;box-shadow:0 0 0 4px rgba(91,190,122,.18)}
+.dt .live[hidden]{display:none}
+.dt .thero figure{border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:#2a2420;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.dt .thero figure img{width:100%;height:100%;object-fit:cover}
+.dt .ov{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media (max-width:900px){.dt .ov{grid-template-columns:minmax(0,1fr)}}
+.dt .ov .txt{display:grid;gap:16px}
+.dt .ov .txt p{font-size:clamp(15px,1.3vw,17px);color:var(--ink-2);font-weight:300}
+.dt[dir=rtl] .ov .txt p{font-weight:400}
+.dt .ideal{margin-top:6px;padding:16px 20px;border-radius:18px;background:var(--copper-wash);color:var(--copper-ink);font-size:14.5px}
+.dt .ideal b{display:block;font-weight:600;margin-bottom:4px}
+.dt .facts{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:10px 24px}
+.dt .facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dt .facts div:last-child{border-bottom:0}
+.dt .facts dt{color:var(--mute)}.dt .facts dd{font-weight:500;text-align:end}
+.dt .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dt .feats li{display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:14.5px}
+.dt .feats li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--copper-wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9561F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.dt .tgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.dt .tgal{grid-template-columns:1fr 1fr}}
+.dt .tgal figure{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
+.dt .tgal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.dt .tgal figure:hover img{transform:scale(1.04)}
+.dt .ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dt .ucard{display:grid;border-radius:22px;overflow:hidden;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.dt .ucard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,34,32,.1)}
+.dt .ucard .ph{aspect-ratio:4/3;background:var(--sand);position:relative}.dt .ucard .ph img{width:100%;height:100%;object-fit:cover}
+.dt .ucard .ph .free{position:absolute;top:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;font-weight:500}
+.dt .ucard .ph .free i{width:7px;height:7px;border-radius:50%;background:#3FA463}
+.dt .ucard .bd{padding:16px 18px 18px;display:grid;gap:4px}
+.dt .ucard b{font-family:var(--f-display);font-size:24px;font-weight:500;letter-spacing:.02em}
+.dt .ucard span{font-size:13.5px;color:var(--ink-2)}
+.dt .ucard em{font-style:normal;font-size:13px;color:var(--copper-ink);margin-top:6px;font-weight:500}
+.dt .lxnote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:clamp(22px,4vw,36px);border-radius:26px;background:var(--paper);border:1px solid var(--line)}
+@media (max-width:700px){.dt .lxnote{grid-template-columns:minmax(0,1fr)}}
+.dt .lxnote p{color:var(--ink-2);font-size:15px}
+.dt .near{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px}
+.dt .near li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dt .near li span{color:var(--mute);white-space:nowrap;direction:ltr}
+.dt .near-note{margin-top:14px;font-size:12.5px;color:var(--mute)}
+.dt .others{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dt .others a{display:grid;gap:6px;padding:22px 24px;border-radius:22px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .3s var(--ease),transform .5s var(--ease)}
+.dt .others a:hover{border-color:var(--ink);transform:translateY(-3px)}
+.dt .others b{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.1}
+.dt[dir=rtl] .others b{font-family:var(--f-ar-display);font-size:22px}
+.dt .others span{font-size:14px;color:var(--ink-2)}
+.dt .others em{font-style:normal;font-size:13px;color:var(--copper-ink);font-weight:500}
+</style>
+%%LD%%
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
+
+<div class="dt" id="dt" lang="en" dir="ltr">
+  <a class="skip" href="#main">Skip to content</a>
+%%HEADER%%
+  <main id="main">
+  <div class="thero" id="top"><div class="wrap in">
+    <div>
+      <nav class="bc" aria-label="Breadcrumb" data-i="bc" data-html></nav>
+      <div class="eyebrow" data-i="hK"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" data-i="hS"></p>
+      <div class="tchips" data-i="hChips" data-html></div>
+      <div class="tcta"><a class="pill pill-copper" id="ctaAv" href="https://dhbstays.net/downtown-cairo/?t=%%TID%%#availability" data-i="ctaAv"></a><a class="pill pill-ghost" id="ctaWa" href="https://wa.me/201202984444" target="_blank" rel="noopener" data-i="ctaWa"></a></div>
+      <div class="live" id="live" hidden><i></i><span id="liveT"></span></div>
+    </div>
+    <figure><img src="%%HERO%%" alt="%%HEROALT%%" width="1024" height="768" fetchpriority="high" decoding="async"></figure>
+  </div></div>
+
+  <section id="overview"><div class="wrap">
+    <div class="ov">
+      <div class="txt rv">
+        <span class="sec-num">01 — <span data-i="o1K"></span></span>
+        <h2 data-i="o1H" data-html></h2>
+        <p data-i="o1P1"></p>
+        <p data-i="o1P2"></p>
+        <div class="ideal" data-i="ideal" data-html></div>
+      </div>
+      <dl class="facts rv" data-i="facts" data-html></dl>
+    </div>
+  </div></section>
+
+  <section id="inside" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">02 — <span data-i="inK"></span></span>
+      <h2 data-i="inH" data-html></h2>
+      <p class="lead" data-i="inP"></p>
+    </div>
+    <ul class="feats rv" data-i="feats" data-html></ul>
+  </div></section>
+
+  <section id="photos" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">03 — <span data-i="gK"></span></span>
+      <h2 data-i="gH" data-html></h2>
+    </div>
+    <div class="tgal rv">%%GAL%%</div>
+  </div></section>
+
+  <section id="units" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">04 — <span data-i="uK"></span></span>
+      <h2 data-i="uH" data-html></h2>
+      <p class="lead" data-i="uP"></p>
+    </div>
+    <div id="ulist" data-i="ulist" data-html></div>
+  </div></section>
+
+  <section id="area" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">05 — <span data-i="arK"></span></span>
+      <h2 data-i="arH" data-html></h2>
+      <p class="lead" data-i="arP"></p>
+    </div>
+    <ul class="near rv" data-i="near" data-html></ul>
+    <p class="near-note" data-i="nearNote"></p>
+  </div></section>
+
+  <section id="other-types" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">06 — <span data-i="otK"></span></span>
+      <h2 data-i="otH" data-html></h2>
+    </div>
+    <div class="others rv" data-i="others" data-html></div>
+  </div></section>
+
+  <section id="faq" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">07 — <span data-i="fK"></span></span>
+      <h2 data-i="fH" data-html></h2>
+    </div>
+    <div class="faq rv" id="faqList"></div>
+  </div></section>
+
+<!--BOOKNUM 08-->
+%%BOOK%%
+  </main>
+%%FOOTER%%
+</div>
+
+<script src="%%LIB%%gsap.min.js"></script>
+<script src="%%LIB%%ScrollTrigger.min.js"></script>
+<script src="%%LENIS%%lenis.min.js"></script>
+<script>
+(function(){
+const root=document.getElementById('dt'); if(!root) return;
+const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', AV_URL='%%AVURL%%', UNITS=%%UNITS%%, PAGE_TYPE='type_%%TID%%', TID='%%TID%%';
+%%JS_LOCS%%
+%%JS_TILES%%
+%%JS_T%%
+const T=Object.assign({},BASE_T,{
+%%PT%%
+});
+const FAQ=[
+%%FAQ%%
+];
+const CODES=UNITS.filter(u=>u[1]===TID).map(u=>u[0]);
+%%JS_CORE%%
+let AVJ=null;
+function freeTonight(){const out=new Set();if(!AVJ)return out;const k=ymd(new Date()),ex=(rs,st)=>(rs||[]).forEach(r=>{for(let d=parse(r[0]);d<=parse(r[1]);d.setDate(d.getDate()+1))st.add(ymd(d))});
+  CODES.forEach(c=>{const kw=AVJ.kw&&AVJ.kw[c];let st=null;if(kw){const cv=new Set();ex(kw.c,cv);if(cv.has(k)){const b=new Set();ex(kw.b,b);st=!b.has(k)}}
+    if(st===null&&AVJ.units&&AVJ.units[c]){const b=new Set();ex(AVJ.units[c],b);st=!b.has(k)}if(st)out.add(c)});return out}
+function renderLive(){const f=freeTonight();if(!AVJ||!f.size){$('#live').hidden=true;return}
+  $('#liveT').textContent=t('liveA')+' '+f.size+' '+t('liveB')+' '+CODES.length+' '+t('liveC');$('#live').hidden=false;
+  $$('.ucard').forEach(a=>{const c=a.dataset.code,ph=a.querySelector('.ph');const has=ph.querySelector('.free');if(f.has(c)&&!has)ph.insertAdjacentHTML('beforeend','<span class="free"><i></i>'+t('freeT')+'</span>');else if(!f.has(c)&&has)has.remove()})}
+function render(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(!v)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  $('#heroTitle').innerHTML=t('hT').split(' ').map(w=>'<span class="w"><span>'+w+'</span></span>').join(' ');
+  $('#lang').textContent=L==='ar'?'English':'العربية';
+  $('#ctaWa').href=waLink(t('waMsg'));
+  $('#faqList').innerHTML=FAQ.map(f=>'<details><summary>'+f[0][li()]+'<i><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="a">'+f[1][li()]+'</div></details>').join('');
+  const lf=$('#lfLoc');if(lf){lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value='downtown'}
+  renderLive();
+%%NAV_RENDER%%
+}
+%%NAV_BEH%%
+%%LEAD%%
+render();
+if(AV_URL&&CODES.length)fetch(AV_URL,{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{AVJ=j;renderLive()}).catch(()=>{});
+%%MOTION_BASE%%
+const tl=gsap.timeline();
+tl.from('.top .bar',{opacity:0,y:-16,duration:.8})
+  .from('.thero .eyebrow',{opacity:0,x:-20,duration:.7},'<.1')
+  .from('#heroTitle .w>span',{yPercent:110,duration:1,stagger:.08,ease:'power4.out'},'<.1')
+  .from('.thero .sub,.thero .tchips,.thero .tcta',{opacity:0,y:20,duration:.8,stagger:.08},'<.35')
+  .from('.thero figure',{opacity:0,scale:.96,duration:1.2,ease:'power3.out'},'<');
+ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+})();
+</script>

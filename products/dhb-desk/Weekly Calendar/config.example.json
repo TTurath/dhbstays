@@ -1,0 +1,160 @@
+{
+  "_about": "Example settings for build_weekly.py / review_bookings.py. Copy to config.json next to the scripts (config.json is git-ignored).",
+  "egp_per_usd": 53.8,
+  "egp_threshold": 400,
+  "lux_net_ratio": 1.625,
+  "_lux_net_ratio": "LUXURY STUDIO target net = STUDIO target net x this (owner floors 65 / 40, 24 Nov 2026). No Base or channel prices exist yet for luxury units.",
+  "type_order": [
+    "STUDIO",
+    "LUXURY STUDIO",
+    "1BR",
+    "2BR"
+  ],
+  "type_ar": {
+    "STUDIO": "استوديو",
+    "LUXURY STUDIO": "استوديو لاكشري (الجديد)",
+    "1BR": "غرفة وصالة",
+    "2BR": "غرفتين وصالة"
+  },
+  "rate_files": {
+    "base": "rates/Base.csv",
+    "booking": "rates/Booking.csv",
+    "agoda": "rates/Agoda.csv",
+    "expedia": "rates/Expedia.csv",
+    "trip": "rates/Trip.csv",
+    "airbnb": "rates/Airbnb.csv"
+  },
+  "channels": {
+    "booking": {
+      "label": "Booking",
+      "tag": "B",
+      "match": [
+        "booking"
+      ],
+      "net_factor": 0.6835,
+      "verified": true,
+      "rule": "رقم Kwentra = سعر الغرفة بعد خصومات Genius/Mobile ومن غير ضرايب. الصافي = × 0.6835 (عمولة 25% + رسوم دفع 2.4% + ضريبة 14% عليهم)."
+    },
+    "agoda": {
+      "label": "Agoda",
+      "tag": "A",
+      "match": [
+        "agoda"
+      ],
+      "net_factor": 1.0,
+      "verified": false,
+      "rule": "رقم Kwentra حوالي 0.47 من سعر Agoda، يعني شكله المبلغ اللي بيوصلك. اتحسب صافي لحد ما نراجعه على تحويل Agoda."
+    },
+    "expedia": {
+      "label": "Expedia",
+      "tag": "E",
+      "match": [
+        "expedia"
+      ],
+      "net_factor": 0.82,
+      "verified": false,
+      "rule": "رقم Kwentra تقريبًا هو سعر Expedia نفسه. الصافي = × 0.82 (عمولة 18% افتراض لحد ما تتأكد)."
+    },
+    "trip": {
+      "label": "Trip.com",
+      "tag": "T",
+      "match": [
+        "trip"
+      ],
+      "net_factor": 0.8696,
+      "verified": true,
+      "rule": "رقم Kwentra = المبلغ اللي بيوصلك من Trip شامل ضريبة 15%. الصافي = ÷ 1.15 (من 3 شاشات تحويل 24/11)."
+    },
+    "airbnb": {
+      "label": "Airbnb",
+      "tag": "Ab",
+      "match": [
+        "airbnb"
+      ],
+      "net_factor": 1.0,
+      "verified": false,
+      "rule": "رقم Kwentra = سعر Airbnb × 0.84 ÷ 1.15 في الأمثلة، يعني بعد رسوم 16% والضريبة. اتحسب صافي."
+    },
+    "cash": {
+      "label": "كاش / مباشر",
+      "tag": "ك",
+      "match": [
+        "individual",
+        "walk",
+        "direct",
+        "cash"
+      ],
+      "net_factor": 1.0,
+      "verified": false,
+      "rule": "الكاش/المباشر = الصافي. أي رقم فوق 400 بالجنيه، وبيتحول بسعر الدولار في الإعدادات."
+    }
+  },
+  "markup_channels": [
+    "booking",
+    "agoda",
+    "expedia",
+    "trip",
+    "airbnb"
+  ],
+  "_cm": "Channel manager (SiteMinder reservations_summary_report.csv): generic room names without a unit code -> unit type, learned 2 Dec 2026 from bookings found in both CM and Kwentra. 'غرفة ديلوكس مزدوجة أو توأم مع شرفة' first appeared 20 Nov 2026 and none of its bookings reached Kwentra: assumed LUXURY STUDIO until the owner confirms.",
+  "cm_room_types": {
+    "استوديو مع شرفة": "STUDIO",
+    "استوديو ديلوكس": "STUDIO",
+    "استوديو قياسي": "STUDIO",
+    "استوديو سوبيريور": "STUDIO",
+    "استوديو": "STUDIO",
+    "Studio": "STUDIO",
+    "Standard Studio": "STUDIO",
+    "Deluxe Studio": "STUDIO",
+    "Superior Studio": "STUDIO",
+    "Comfort Studio": "STUDIO",
+    "Studio with Balcony": "STUDIO",
+    "Economy Studio, 2 Twin Beds": "STUDIO",
+    "Deluxe Studio, 2 Twin Beds": "STUDIO",
+    "Comfort Studio, 2 Twin Beds": "STUDIO",
+    "غرفة ديلوكس مزدوجة أو توأم مع شرفة": "LUXURY STUDIO",
+    "شقة من غرفة نوم واحدة مع شرفة وإطلالة على المدينة": "1BR",
+    "شقة ديلوكس بغرفة نوم واحدة": "1BR",
+    "شقة بغرفة نوم واحدة": "1BR",
+    "شقة سوبيريور مع شرفة": "1BR",
+    "شقة ديلوكس من غرفة نوم واحدة مع إطلالة على المدينة": "1BR",
+    "شقة من غرفة نوم واحدة": "1BR",
+    "شقة سوبيريور من غرفة نوم واحدة": "1BR",
+    "شقة مع شرفة": "1BR",
+    "شقة سوبيريور": "1BR",
+    "Deluxe Apartment, Balcony": "1BR",
+    "Comfort Apartment, Balcony": "1BR",
+    "Deluxe Apartment, 1 Bedroom, Balcony": "1BR",
+    "Apartment 1 Bedroom": "1BR",
+    "One-Bedroom Apartment": "1BR",
+    "Deluxe One-Bedroom Apartment with City View": "1BR",
+    "Comfort Apartment": "1BR",
+    "Comfort Apartment, 1 Bedroom": "1BR",
+    "Superior Apartment": "1BR",
+    "Superior Apartment with Balcony": "1BR",
+    "Superior Apartment, Balcony": "1BR",
+    "Standard Apartment, Balcony": "1BR",
+    "شقة بغرفتي نوم مع شرفة": "2BR",
+    "شقة بغرفتي نوم": "2BR",
+    "شقة ديلوكس من غرفتي نوم مع شرفة": "2BR",
+    "شقة من غرفتي نوم مطلة على المدينة": "2BR",
+    "شقة سوبيريور بغرفتي نوم": "2BR",
+    "Two-Bedroom Apartment with City View": "2BR",
+    "Luxury Studio Downtown Cairo": "LUXURY STUDIO"
+  },
+  "_type_weight": "Splits one channel-manager total across several rooms of different types (Booking quiet-period prices Dec 2026; luxury = studio x 1.625).",
+  "type_weight": {
+    "STUDIO": 76,
+    "LUXURY STUDIO": 124,
+    "1BR": 97,
+    "2BR": 115
+  },
+  "_cm_rate_factor": "CM total per night x this = the 'Rate amount' Kwentra would show (Expedia: Kwentra ~0.78 of CM total; others equal).",
+  "cm_rate_factor": {
+    "expedia": 0.78
+  },
+  "_cm_skip_refs": "Channel-manager booking references to skip (already in Kwentra under another unit). Fill locally; keep real references out of git.",
+  "cm_skip_refs": {
+    "0000000000000000": "example: same group booked in two units"
+  }
+}

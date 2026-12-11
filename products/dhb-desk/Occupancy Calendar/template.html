@@ -1,0 +1,300 @@
+<title>DHB Stays Occupancy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<style>
+/* Layout: one column; summary tiles → daily chart → report tables → unit calendars / matrix. RTL. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --fg:#17211d; --muted:#5d6b65; --line:#dde3e0;
+  --accent:#1d5c63;            /* deep sea-teal: brand ink */
+  --free:#2e9e5b; --free-soft:#d9f0e2; --busy:#d2483f; --busy-soft:#f7dcd9; --warn:#b7791f;
+  --past:.38;
+  --f-display:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101614; --surface:#18201d; --fg:#e6ece9; --muted:#9aa8a2; --line:#2a3531;
+  --accent:#5fb3b9; --free:#3fbf73; --free-soft:#173a26; --busy:#e2615a; --busy-soft:#41201e; --warn:#e0a84a; --past:.32; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101614; --surface:#18201d; --fg:#e6ece9; --muted:#9aa8a2; --line:#2a3531;
+  --accent:#5fb3b9; --free:#3fbf73; --free-soft:#173a26; --busy:#e2615a; --busy-soft:#41201e; --warn:#e0a84a; --past:.32; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{font-family:var(--f-display);font-weight:700;font-size:1.9rem;margin:0;color:var(--accent);text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:500;font-size:1.25rem;margin:0}
+.sub{color:var(--muted);margin:2px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;border:0;background:none;color:var(--fg);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+input[type=search]{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:8px;width:150px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
+.kpi .lbl{color:var(--muted);font-size:.85rem}
+.kpi .val{font-size:1.9rem;font-weight:700;line-height:1.2}
+.kpi .note{color:var(--muted);font-size:.8rem}
+.kpi.hl{border-color:var(--free)}
+.kpi.hl .val{color:var(--free)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.panel-h{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
+.sw.f{background:var(--free)} .sw.b{background:var(--busy)} .sw.p{background:var(--muted);opacity:.5} .sw.t{border:2px solid var(--fg)}
+.scroll{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.82rem}
+td.n,th.n{text-align:center}
+tr.grp td{background:var(--bg);font-weight:700}
+tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--line);width:70px;vertical-align:middle;margin-inline-start:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.good{color:var(--free);border-color:var(--free)}
+.notes{margin:0;padding-inline-start:18px;color:var(--muted);display:grid;gap:4px}
+.notes b{color:var(--fg)}
+/* daily chart */
+svg text{fill:var(--muted);font-family:var(--f-body)}
+/* calendars */
+.cals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cal{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--surface)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cal-h b{font-size:1.05rem}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{font-size:.68rem;color:var(--muted);text-align:center}
+.d{aspect-ratio:1/1;max-width:100%;border-radius:5px;display:grid;place-items:center;font-size:.78rem;font-weight:600;color:#fff}
+.d.f{background:var(--free)} .d.b{background:var(--busy)}
+.d.past{opacity:var(--past)}
+.d.today{outline:2px solid var(--fg);outline-offset:1px}
+.d.orph{box-shadow:inset 0 0 0 2px var(--warn)}
+.cal-f{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.cal-f span b{color:var(--fg)}
+/* matrix */
+.mx td,.mx th{padding:0;border:0}
+.mx th.u,.mx td.u{position:sticky;inset-inline-start:0;background:var(--surface);padding:2px 10px 2px 8px;font-size:.8rem;text-align:start;z-index:1}
+.mx th.dh{font-size:.68rem;font-weight:500;text-align:center;line-height:1.2;padding-bottom:4px;min-width:24px}
+.mx th.dh.we{color:var(--accent);font-weight:700}
+.mx td.c{padding:1px}
+.mx td.c span{display:block;width:22px;height:20px;border-radius:3px;margin:auto}
+.mx td.c span.f{background:var(--free)} .mx td.c span.b{background:var(--busy)}
+.mx td.c.past span{opacity:var(--past)}
+.mx td.c.today span{outline:2px solid var(--fg)}
+.mx td.c span.orph{box-shadow:inset 0 0 0 2px var(--warn)}
+.mx tr.sum td{font-size:.72rem;text-align:center;color:var(--muted);padding-top:6px}
+.mx tr.sum td.u{color:var(--fg);font-weight:600}
+.mx tr.gap td{height:8px}
+#msg{color:var(--warn);font-size:.85rem}
+@media (max-width:520px){h1{font-size:1.5rem}.kpi .val{font-size:1.6rem}input[type=search]{width:120px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header>
+    <div>
+      <h1>إشغال وحدات DHB Stays</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="نوع الوحدة" id="typeSeg"></div>
+      <input type="search" id="q" placeholder="رقم الوحدة…" aria-label="بحث برقم الوحدة">
+      <label class="btn" for="file">تحميل تقرير جديد (.xls)</label>
+      <input type="file" id="file" accept=".xls,.xlsx" hidden>
+    </div>
+  </header>
+  <div id="msg" hidden></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>الإشغال اليومي</h2><div class="legend" id="chartLegend"></div></div>
+    <div class="scroll"><svg id="chart" role="img" aria-label="نسبة الإشغال لكل ليلة"></svg></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>تقرير الليالي حسب النوع</h2></div>
+    <div class="scroll"><table id="typeTbl"></table></div>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>تقرير الليالي لكل وحدة</h2><span class="legend">مرتب حسب الليالي المتاحة للبيع في أول 15 يوم</span></div>
+    <div class="scroll"><table id="unitTbl"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <h2>التقويم</h2>
+      <div class="seg" role="group" aria-label="طريقة العرض" id="viewSeg">
+        <button type="button" data-v="cal" aria-pressed="true">تقويم لكل وحدة</button>
+        <button type="button" data-v="mx" aria-pressed="false">جدول كل الوحدات</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw f"></i>متاح</span><span><i class="sw b"></i>محجوز</span>
+      <span><i class="sw p"></i>أيام فاتت</span><span><i class="sw t"></i>النهارده</span>
+      <span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--warn)"></i>ليلة يتيمة (بين حجزين)</span>
+    </div>
+    <div id="cals" class="cals"></div>
+    <div id="mx" class="scroll" hidden></div>
+  </section>
+</div>
+
+<script>
+let DATA = /*DATA*/null;
+const TYPES = {all:'الكل','1BR':'غرفة وصالة','2BR':'غرفتين وصالة',STUDIO:'استوديو'};
+const TYPE_ORDER = ['1BR','2BR','STUDIO'];
+const WD = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const st = {type:'all', q:'', view:'cal'};
+try { const s = JSON.parse(localStorage.getItem('dhb-occ-ui')||'{}'); Object.assign(st, {type:s.type||'all', view:s.view||'cal'}); } catch(e){}
+const save = () => { try { localStorage.setItem('dhb-occ-ui', JSON.stringify({type:st.type, view:st.view})); } catch(e){} };
+const $ = id => document.getElementById(id);
+const pct = (a,b) => b ? (100*a/b).toFixed(1)+'%' : '–';
+const dObj = s => new Date(s+'T00:00:00');
+const dd = s => dObj(s).getDate();
+
+function analyse(u, ti, n){
+  const occ = u.occ, H = Math.min(15, n);
+  let booked=0, a15=0, s15=0, sRest=0; const orph=new Set(), wins=[];
+  for (let i=0;i<n;i++){
+    if (occ[i]) { booked++; continue; }
+    if (i<H) a15++;
+    if (i>=ti){ sRest++; if (i<H) s15++;
+      if (i>0 && i<n-1 && occ[i-1] && occ[i+1]) orph.add(i); }
+  }
+  for (let i=ti;i<n;i++){ if(!occ[i]){ let j=i; while(j+1<n && !occ[j+1]) j++; wins.push([i,j]); i=j; } }
+  return {booked, avail:n-booked, a15, s15, sRest, orph, wins};
+}
+
+function render(){
+  const D = DATA, n = D.dates.length, H = Math.min(15,n);
+  let ti = D.dates.findIndex(x => x >= D.asOf); if (ti<0) ti = n;
+  const q = st.q.trim().toUpperCase();
+  const units = D.units.filter(u => (st.type==='all'||u.type===st.type) && (!q || u.name.toUpperCase().includes(q)));
+  units.forEach(u => u.a = analyse(u, ti, n));
+  const first = dObj(D.dates[0]), last = dObj(D.dates[n-1]);
+  const mName = MONTHS[first.getMonth()];
+  const rng = i => `${dd(D.dates[i])} ${MONTHS[dObj(D.dates[i]).getMonth()]}`;
+  $('sub').textContent = `${D.units.length} وحدة · من ${rng(0)} إلى ${rng(n-1)} ${last.getFullYear()} · بيانات بتاريخ ${D.generated||D.asOf}`;
+
+  // type buttons
+  $('typeSeg').innerHTML = Object.entries(TYPES).filter(([k])=>k==='all'||D.units.some(u=>u.type===k))
+    .map(([k,v])=>`<button type="button" data-t="${k}" aria-pressed="${st.type===k}">${v}</button>`).join('');
+
+  // totals
+  const S = k => units.reduce((s,u)=>s+u.a[k],0);
+  const U = units.length, cap = U*n, booked = S('booked'), a15=S('a15'), s15=S('s15'), sRest=S('sRest');
+  const orph = units.reduce((s,u)=>s+u.a.orph.size,0);
+  const b15 = U*H - a15;
+  const tiTxt = ti<n ? rng(ti) : '—';
+  $('kpis').innerHTML = [
+    ['إشغال شهر '+mName, pct(booked,cap), `${booked} ليلة محجوزة من ${cap}`],
+    [`إشغال أول ${H} يوم`, pct(b15,U*H), `${b15} محجوزة · ${a15} فاضية`],
+    [`متاح للبيع في أول ${H} يوم`, s15, `ليلة من ${tiTxt} لحد ${rng(H-1)}`, 'hl'],
+    ['متاح للبيع لآخر الشهر', sRest, `ليلة من ${tiTxt} لحد ${rng(n-1)}`],
+    ['ليالي يتيمة', orph, 'ليلة لوحدها بين حجزين، صعب تتباع'],
+  ].map(([l,v,nt,c])=>`<div class="kpi ${c||''}"><span class="lbl">${l}</span><span class="val">${v}</span><span class="note">${nt}</span></div>`).join('');
+
+  // daily chart
+  const W = Math.max(720, n*30), Hh = 210, top=18, bot=36, left=34, bw = (W-left-8)/n;
+  let svg = '';
+  [0,25,50,75,100].forEach(p=>{ const y = top+(Hh-top-bot)*(1-p/100);
+    svg += `<line x1="${left}" x2="${W-4}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${left-6}" y="${y+4}" font-size="10" text-anchor="end">${p}%</text>`; });
+  const avg = cap? booked/cap : 0, ya = top+(Hh-top-bot)*(1-avg);
+  for (let i=0;i<n;i++){
+    const b = units.reduce((s,u)=>s+u.occ[i],0), p = U? b/U : 0;
+    const h = (Hh-top-bot)*p, x = left + i*bw + 3, y = top+(Hh-top-bot)-h;
+    const dw = dObj(D.dates[i]).getDay(), we = dw===5||dw===6;
+    svg += `<rect x="${x}" y="${y}" width="${bw-6}" height="${h}" rx="3" fill="${we?'var(--accent)':'var(--muted)'}" opacity="${i<ti?0.35:(we?1:0.55)}"><title>${WD[dw]} ${rng(i)}: ${(p*100).toFixed(1)}% (${b}/${U})</title></rect>`;
+    svg += `<text x="${x+(bw-6)/2}" y="${Hh-bot+14}" font-size="10" text-anchor="middle">${dd(D.dates[i])}</text>`;
+    svg += `<text x="${x+(bw-6)/2}" y="${Hh-bot+27}" font-size="9" text-anchor="middle">${WD[dw][0]}</text>`;
+  }
+  svg += `<line x1="${left}" x2="${W-4}" y1="${ya}" y2="${ya}" stroke="var(--warn)" stroke-dasharray="4 3"/><text x="${W-6}" y="${ya-4}" font-size="10" text-anchor="end" style="fill:var(--warn)">متوسط الشهر ${(avg*100).toFixed(1)}%</text>`;
+  $('chart').setAttribute('viewBox', `0 0 ${W} ${Hh}`); $('chart').setAttribute('width', W); $('chart').setAttribute('height', Hh);
+  $('chart').innerHTML = svg;
+  $('chartLegend').innerHTML = `<span><i class="sw" style="background:var(--accent)"></i>ليالي الجمعة والسبت</span><span><i class="sw" style="background:var(--muted);opacity:.55"></i>باقي الأيام</span><span>الأعمدة الباهتة = أيام فاتت</span>`;
+
+  // type table
+  const cols = `<tr><th>النوع</th><th class="n">وحدات</th><th class="n">محجوز</th><th class="n">فاضي</th><th>إشغال الشهر</th><th class="n">فاضي أول ${H} يوم</th><th class="n">متاح للبيع أول ${H} يوم</th><th class="n">متاح للبيع لآخر الشهر</th><th class="n">ليالي يتيمة</th></tr>`;
+  const row = (lbl, us, cls='') => { const s=k=>us.reduce((a,u)=>a+u.a[k],0), c=us.length*n, b=s('booked');
+    return `<tr class="${cls}"><td>${lbl}</td><td class="n">${us.length}</td><td class="n">${b}</td><td class="n">${c-b}</td><td>${pct(b,c)}<span class="bar"><i style="width:${c?100*b/c:0}%"></i></span></td><td class="n">${s('a15')}</td><td class="n"><b>${s('s15')}</b></td><td class="n">${s('sRest')}</td><td class="n">${us.reduce((a,u)=>a+u.a.orph.size,0)}</td></tr>`; };
+  const groups = TYPE_ORDER.map(t=>[t, units.filter(u=>u.type===t)]).filter(([,us])=>us.length);
+  $('typeTbl').innerHTML = `<thead>${cols}</thead><tbody>${groups.map(([t,us])=>row(TYPES[t]||t, us)).join('')}${row('الإجمالي', units, 'tot')}</tbody>`;
+
+  // notes
+  const notes = [];
+  const full = units.filter(u=>u.a.avail===0);
+  if (full.length) notes.push(`<b>${full.map(u=>u.unit).join('، ')}</b> محجوزة كل ليالي الشهر. لو دي إيجار شهري تمام، لكن لو مقفولة (صيانة أو للمالك) فهي بترفع نسبة الإشغال بشكل غير حقيقي.`);
+  const allBusy = D.dates.map((x,i)=>i).filter(i=>D.units.every(u=>u.occ[i]));
+  if (allBusy.length) notes.push(`ليلة <b>${allBusy.map(rng).join('، ')}</b> كل الوحدات محجوزة (100%). اتأكد إن ده حجز فعلي ومش أيام مقفولة في النظام.`);
+  const most = [...units].filter(u=>u.a.s15>0).sort((a,b)=>b.a.s15-a.a.s15).slice(0,3);
+  if (most.length) notes.push(`أكتر وحدات فاضية في أول ${H} يوم: <b>${most.map(u=>`${u.unit} (${u.a.s15})`).join('، ')}</b>.`);
+  $('notes').innerHTML = notes.map(x=>`<li>${x}</li>`).join('');
+
+  // unit table
+  const sorted = [...units].sort((a,b)=> b.a.s15-a.a.s15 || b.a.sRest-a.a.sRest || a.name.localeCompare(b.name));
+  const winTxt = u => u.a.wins.filter(([i])=>i<H).slice(0,3).map(([i,j])=> i===j? `${dd(D.dates[i])}` : `${dd(D.dates[i])}–${dd(D.dates[j])}`).join('، ');
+  $('unitTbl').innerHTML = `<thead><tr><th>الوحدة</th><th>النوع</th><th class="n">محجوز</th><th class="n">فاضي</th><th>إشغال الشهر</th><th class="n">متاح للبيع أول ${H} يوم</th><th>الفترات المتاحة (أول ${H} يوم)</th><th class="n">متاح لآخر الشهر</th><th class="n">يتيمة</th></tr></thead><tbody>${
+    sorted.map(u=>`<tr><td><b>${u.unit}</b></td><td><span class="chip">${TYPES[u.type]||u.type}</span></td><td class="n">${u.a.booked}</td><td class="n">${u.a.avail}</td><td>${pct(u.a.booked,n)}<span class="bar"><i style="width:${100*u.a.booked/n}%"></i></span></td><td class="n">${u.a.s15? `<span class="chip good">${u.a.s15}</span>`:'0'}</td><td>${winTxt(u)||'—'}</td><td class="n">${u.a.sRest}</td><td class="n">${u.a.orph.size? `<span class="chip warn">${u.a.orph.size}</span>`:'0'}</td></tr>`).join('')}</tbody>`;
+
+  // view toggle
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===st.view));
+  $('cals').hidden = st.view!=='cal'; $('mx').hidden = st.view!=='mx';
+  const cls = (u,i) => `${u.occ[i]?'b':'f'}${i<ti?' past':''}${i===ti?' today':''}${u.a.orph.has(i)?' orph':''}`;
+  const tip = (u,i) => `${u.unit} · ${WD[dObj(D.dates[i]).getDay()]} ${rng(i)} · ${u.occ[i]?'محجوز':'متاح'}`;
+
+  if (st.view==='cal'){
+    const lead = first.getDay();
+    const byType = TYPE_ORDER.flatMap(t=>units.filter(u=>u.type===t));
+    $('cals').innerHTML = byType.map(u=>{
+      let g = WD.map(w=>`<span class="wd">${w}</span>`).join('') + '<span></span>'.repeat(lead);
+      for (let i=0;i<n;i++) g += `<span class="d ${cls(u,i)}" title="${tip(u,i)}">${dd(D.dates[i])}</span>`;
+      return `<article class="cal"><div class="cal-h"><b>${u.unit}</b><span class="chip">${TYPES[u.type]||u.type}</span></div>
+        <div class="grid7">${g}</div>
+        <div class="cal-f"><span>إشغال <b>${pct(u.a.booked,n)}</b></span><span>متاح أول ${H} يوم <b>${u.a.s15}</b></span><span>لآخر الشهر <b>${u.a.sRest}</b></span></div></article>`;
+    }).join('') || '<p class="sub">مفيش وحدات مطابقة للبحث.</p>';
+  } else {
+    let h = `<table class="mx"><thead><tr><th class="u">الوحدة</th>${D.dates.map((x,i)=>{const w=dObj(x).getDay();return `<th class="dh${w===5||w===6?' we':''}">${WD[w][0]}<br>${dd(x)}</th>`}).join('')}</tr></thead><tbody>`;
+    groups.forEach(([t,us],gi)=>{
+      if (gi) h += `<tr class="gap"><td colspan="${n+1}"></td></tr>`;
+      us.forEach(u=>{ h += `<tr><td class="u">${u.name}</td>${u.occ.map((o,i)=>`<td class="c${i<ti?' past':''}${i===ti?' today':''}"><span class="${o?'b':'f'}${u.a.orph.has(i)?' orph':''}" title="${tip(u,i)}"></span></td>`).join('')}</tr>`; });
+    });
+    h += `<tr class="sum"><td class="u">متاح</td>${D.dates.map((x,i)=>`<td>${units.filter(u=>!u.occ[i]).length}</td>`).join('')}</tr>`;
+    h += `<tr class="sum"><td class="u">إشغال</td>${D.dates.map((x,i)=>`<td>${U?Math.round(100*units.filter(u=>u.occ[i]).length/U):0}</td>`).join('')}</tr></tbody></table>`;
+    $('mx').innerHTML = h;
+  }
+}
+
+$('typeSeg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; st.type=b.dataset.t; save(); render(); });
+$('viewSeg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; st.view=b.dataset.v; save(); render(); });
+$('q').addEventListener('input', e=>{ st.q=e.target.value; render(); });
+
+// Load a fresh "Occupancy By Room Type" export straight from the dashboard.
+$('file').addEventListener('change', async e=>{
+  const f = e.target.files[0]; if (!f) return; const msg=$('msg');
+  try {
+    if (!window.XLSX) throw new Error('مكتبة قراءة الإكسل لسه ما اتحملتش، جرب تاني بعد ثواني.');
+    const wb = XLSX.read(await f.arrayBuffer(), {type:'array', cellDates:false});
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:true, defval:''});
+    const hi = rows.findIndex(r=>r[1]==='Occ'); if (hi<1) throw new Error('الملف ده مش بنفس شكل تقرير Occupancy By Room Type.');
+    const names = rows[hi-1], cols=[];
+    for (let c=1;c<names.length;c+=2) if (names[c] && names[c]!=='Total') cols.push([c, String(names[c]).trim()]);
+    const toISO = v => typeof v==='number' ? new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10) : String(v).slice(0,10);
+    const dates=[], occ=cols.map(()=>[]);
+    for (const r of rows.slice(hi+1)){ if (r[0]==='Total') break; if (r[0]==='') continue; dates.push(toISO(r[0])); cols.forEach(([c],k)=>occ[k].push(+r[c]?1:0)); }
+    const gen = rows.slice(0,3).flat().map(String).find(x=>/\d{4}\s+\d/.test(x)) || '';
+    const gd = gen ? new Date(gen.replace(/(\d)(AM|PM)$/i,'$1 $2')) : null;
+    const asOf = gd && !isNaN(gd) ? `${gd.getFullYear()}-${String(gd.getMonth()+1).padStart(2,'0')}-${String(gd.getDate()).padStart(2,'0')}` : new Date().toISOString().slice(0,10);
+    DATA = {asOf, generated:gen, dates, units: cols.map(([c,nm],k)=>({name:nm, type:nm.split(/\s+/)[0], unit:nm.split(/\s+/).pop(), occ:occ[k]}))};
+    msg.hidden = true; render();
+  } catch(err){ msg.textContent = 'ما قدرتش أقرا الملف: '+err.message; msg.hidden=false; }
+  e.target.value='';
+});
+render();
+</script>
