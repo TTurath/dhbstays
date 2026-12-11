@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>DHB Weekly Calendar</title>
+<meta name="claude:search" content="Weekly occupancy calendar for an aparthotel: one Sunday-first month grid per unit, red for sold nights with their net price and platform letter, green for available nights with the target net, grey for past unsold nights. A cover table sums occupancy and net revenue by unit type and shows how far each booking platform prices above net.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*FONTS*/
+/* Layout: A4 sheets — cover summary, then 6 unit cards per page (2×3), each card a Sunday-first month grid with the week framed in copper. */
+:root{
+  --paper:#FBFAF8; --sheet:#FFFFFF; --ink:#2E2A27; --muted:#7A716A; --line:#E4DED7;
+  --copper:#B8693A; --copper-soft:#F3E3D6;
+  --sold:#D04A44; --sold-ink:#FFFFFF; --free:#2F9460; --free-ink:#FFFFFF;
+  --past:#D9D4CE; --past-ink:#6E6862; --strike:#9C958E;
+  --f-ui:'Tajawal','Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1B1917; --sheet:#24211E; --ink:#EFEAE5; --muted:#A79E96; --line:#3A3531;
+  --copper:#E19463; --copper-soft:#3B2C22; --past:#3A3632; --past-ink:#A39B93; --strike:#77706A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1B1917; --sheet:#24211E; --ink:#EFEAE5; --muted:#A79E96; --line:#3A3531;
+  --copper:#E19463; --copper-soft:#3B2C22; --past:#3A3632; --past-ink:#A39B93; --strike:#77706A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);direction:rtl;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.page{max-width:1120px;margin:0 auto 28px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:18px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+h2.sec{font-size:1.05rem;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+h2.sec small{font-weight:400;color:var(--muted);font-size:.8rem}
+.cover-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:2px solid var(--copper);padding-bottom:10px;margin-bottom:14px}
+.cover-head p{margin:2px 0;color:var(--muted)}
+.demo{background:var(--copper-soft);color:var(--ink);border-radius:4px;padding:6px 10px;font-weight:700;margin:0 0 12px}
+.tblwrap{overflow-x:auto}
+table.sum{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.85rem}
+table.sum th,table.sum td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+table.sum thead th{color:var(--muted);font-weight:500;font-size:.75rem}
+table.sum tbody th{text-align:right}
+table.sum tr.tot{font-weight:700;background:var(--copper-soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.two>div{min-width:0}
+h4{margin:0 0 6px;font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;margin:12px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:16px;border-radius:3px;display:inline-block}
+ul.rules{margin:0;padding-inline-start:18px;font-size:.75rem;color:var(--muted);line-height:1.6}
+.files{font-size:.7rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:8px 9px;min-width:0;break-inside:avoid}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.card h3{margin:0;font-size:1rem;display:flex;gap:6px;align-items:baseline}
+.card .code{font-weight:700;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.card .ty{font-size:.72rem;color:var(--muted);font-weight:500}
+.card .period{margin:0;font-size:.72rem;color:var(--copper);font-weight:700}
+dl.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:6px 0;font-variant-numeric:tabular-nums}
+dl.stats div{background:var(--paper);border-radius:4px;padding:2px 3px;text-align:center}
+dl.stats dt{font-size:.58rem;color:var(--muted)}
+dl.stats dd{margin:0;font-weight:700;font-size:.85rem}
+dl.stats .wkchip{background:var(--copper-soft)}
+table.cal{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-variant-numeric:tabular-nums}
+table.cal th{font-size:.55rem;color:var(--muted);font-weight:500;padding:0}
+table.cal td{position:relative;height:40px;border-radius:3px;text-align:center;vertical-align:top;padding:1px 1px 0;line-height:1.05}
+td.sold{background:var(--sold);color:var(--sold-ink)}
+td.free{background:var(--free);color:var(--free-ink)}
+td.past{background:var(--past);color:var(--past-ink);
+  background-image:linear-gradient(to top left,transparent calc(50% - .6px),var(--strike) 50%,transparent calc(50% + .6px))}
+td.past .nt{text-decoration:line-through;opacity:.8}
+td.out{opacity:.38}
+td.wk{outline:2px solid var(--copper);outline-offset:0}
+td.today .dn{background:var(--ink);color:var(--sheet);border-radius:8px;padding:0 4px;display:inline-block;margin-top:1px}
+.todaychip{background:var(--ink);color:var(--sheet);border-radius:8px;padding:0 5px;font-size:.75rem}
+.letters{color:var(--muted)}
+td .dn{display:block;font-size:.8rem;font-weight:700;line-height:1.1}
+td .nt{display:block;font-size:.74rem;font-weight:500;margin-top:1px;direction:ltr;unicode-bidi:isolate}
+td.est .nt{font-style:italic;font-weight:500}
+td .tag{position:absolute;top:1px;left:2px;font-style:normal;font-size:.48rem;font-weight:700;opacity:.9;direction:ltr}
+.cmbox{border:1px solid var(--line);border-inline-start:4px solid var(--sold);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:.78rem}
+.cmbox h4{margin:0 0 6px}
+.cmbox table.sum{width:100%;table-layout:auto}
+.cmbox table.sum td,.cmbox table.sum th{font-size:.7rem;white-space:normal;padding:3px 5px}
+td.ci::after{content:"";position:absolute;top:0;right:0;border-top:7px solid var(--sheet);border-left:7px solid transparent}
+.mk{font-size:.66rem;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 10px}
+.mk i{font-style:normal;font-weight:700;color:var(--muted)}
+.mk b{color:var(--ink)}
+.mkh{font-weight:700;color:var(--copper)}
+.warn{color:var(--sold)}
+@page{size:A4;margin:8mm}
+@media print{
+  :root{--paper:#F7F5F2;--sheet:#FFFFFF;--ink:#2E2A27;--muted:#6F6760;--line:#DDD6CE;--copper:#B8693A;--copper-soft:#F3E3D6;--past:#D9D4CE;--past-ink:#5F5953;--strike:#8E877F}
+  body{background:#fff;padding:0}
+  .page{border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page}
+  .page:last-child{break-after:auto}
+  .grid{grid-template-columns:1fr 1fr;gap:3mm}
+  .card{padding:2mm 2.2mm}
+  table.cal td{height:10.6mm}
+  .two{grid-template-columns:1fr}
+  .tblwrap{overflow:visible}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:420px){dl.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<section class="page cover">
+  <div class="cover-head">
+    <div><h1>تقويم الوحدات الأسبوعي · DHB Stays</h1>
+      <p>الشهر: <b>{{PERIOD}}</b> · الأسبوع المعلَّم: <b>{{WEEK}}</b></p></div>
+    <p>البيانات لحد: <b>{{ASOF}}</b></p>
+  </div>
+  {{LABEL}}
+  <h4>ملخص الشهر حسب النوع</h4>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th></th><th>وحدات</th><th>الإشغال</th><th>مباعة</th><th>غير مباعة</th><th>متبقية للبيع</th><th>شيك إن</th><th>متوسط صافي الليلة $</th><th>صافي المباع $</th><th>إشغال الأسبوع</th></tr></thead>
+    <tbody>{{SUMMARY}}</tbody></table></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--sold)"></i>مباعة · صافي الحجز</span>
+    <span><i class="sw" style="background:var(--free)"></i>متاحة · الصافي المستهدف</span>
+    <span><i class="sw" style="background:var(--past);background-image:linear-gradient(to top left,transparent 48%,var(--strike) 50%,transparent 52%)"></i>فاتت من غير بيع</span>
+    <span><i class="sw" style="outline:2px solid var(--copper)"></i>الأسبوع</span>
+    <span><b class="todaychip">2</b>النهارده</span>
+    <span>◤ شيك إن</span>
+    <span class="letters">B Booking · A Agoda · E Expedia · T Trip · Ab Airbnb · ك كاش</span>
+  </div>
+  {{CMNOTE}}
+  <h4 style="margin-top:14px">المعروض على المنصات فوق الصافي</h4>
+  <div class="tblwrap"><table class="sum"><thead><tr><th></th>{{MKHEAD}}</tr></thead><tbody>{{MARKUP}}</tbody></table></div>
+  <p class="files">المباع حسب المنصة: {{MIX}}</p>
+</section>
+{{PAGES}}

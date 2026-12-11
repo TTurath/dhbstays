@@ -34,3 +34,11 @@ Thumbs.db
 
 # FreeLLMAPI local install (scripts/setup-freellmapi.sh): source, .env with encryption key
 .freellmapi/
+
+# DHB desk tools (products/dhb-desk): code only. Real data and outputs stay on the laptop / Drive.
+products/dhb-desk/**/out/
+products/dhb-desk/**/config.json
+products/dhb-desk/**/*.xlsx
+products/dhb-desk/**/*.xls
+products/dhb-desk/**/*.pdf
+products/dhb-desk/**/__pycache__/

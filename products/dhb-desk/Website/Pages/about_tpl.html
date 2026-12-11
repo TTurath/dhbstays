@@ -1,0 +1,213 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-reception-2000.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-reception-1000.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+%%CSS%%
+<style>
+/* DHB Stays — About page (on top of the shared home system) */
+.dt .hero.phero{min-height:clamp(560px,82svh,820px)}
+.dt .phero h1{font-size:clamp(48px,7.4vw,104px)}
+.dt[dir=rtl] .phero h1{font-size:clamp(40px,6.2vw,84px)}
+.dt .story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media (max-width:960px){.dt .story{grid-template-columns:minmax(0,1fr)}}
+.dt .story .txt{display:grid;gap:18px}
+.dt .story .txt p{font-size:clamp(15px,1.3vw,17px);color:var(--ink-2);font-weight:300}
+.dt[dir=rtl] .story .txt p{font-weight:400}
+.dt .story .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dt .story .pics figure{border-radius:24px;overflow:hidden;aspect-ratio:3/4}
+.dt .story .pics figure:nth-child(2){margin-top:48px}
+.dt .story .pics img{width:100%;height:100%;object-fit:cover}
+.dt .vmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.dt .vmp{grid-template-columns:minmax(0,1fr)}}
+.dt .vmp article{padding:30px 26px;border-radius:24px;background:var(--paper);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.dt .vmp i{width:46px;height:46px;border-radius:14px;background:var(--copper-wash);color:var(--copper-ink);display:grid;place-items:center}
+.dt .vmp i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dt .vmp h3{font-family:var(--f-display);font-weight:500;font-size:28px;line-height:1.1}
+.dt[dir=rtl] .vmp h3{font-family:var(--f-ar-display);font-size:24px}
+.dt .vmp p{font-size:14.5px;color:var(--ink-2)}
+.dt .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:14px}
+.dt .mosaic figure{position:relative;border-radius:22px;overflow:hidden;background:var(--night)}
+.dt .mosaic figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.dt .mosaic figure:nth-child(4){grid-column:span 2}
+@media (max-width:860px){.dt .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.dt .mosaic figure:nth-child(1){grid-column:span 2;grid-row:span 1}}
+.dt .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.dt .mosaic figure:hover img{transform:scale(1.04)}
+.dt .mosaic figcaption{position:absolute;inset-inline-start:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(20,17,15,.6);color:#fff;font-size:12.5px;backdrop-filter:blur(6px)}
+.dt .owners{background:var(--night);color:var(--cream);border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:center}
+@media (max-width:900px){.dt .owners{grid-template-columns:minmax(0,1fr)}}
+.dt .owners h2 em{color:var(--copper-2)}
+.dt .owners p{color:rgba(246,239,230,.75);font-size:15.5px;margin-top:14px;max-width:560px}
+.dt .owners ul{display:grid;gap:10px}
+.dt .owners li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:rgba(246,239,230,.85)}
+.dt .owners li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--copper-2);margin-top:8px}
+.dt .owners .pill{margin-top:20px}
+.dt #services .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.dt #services .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dt #services .tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
+
+<div class="dt" id="dt" lang="en" dir="ltr">
+  <a class="skip" href="#main">Skip to content</a>
+%%HEADER%%
+  <main id="main">
+  <div class="hero phero" id="top">
+    <picture>
+      <source media="(max-width:760px)" srcset="%%UP%%2026/11/dhb-stays-reception-1000.webp">
+      <img class="bg" src="%%UP%%2026/11/dhb-stays-reception-2000.webp" width="2000" height="1333" alt="DHB Stays reception desk with the DHB logo, Downtown Cairo" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap hero-body">
+      <div class="eyebrow" data-i="aK">About DHB Stays</div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" data-i="aSub"></p>
+    </div>
+  </div>
+
+  <section id="story"><div class="wrap">
+    <div class="story">
+      <div class="txt rv">
+        <span class="sec-num">01 — <span data-i="s1K">OUR PHILOSOPHY</span></span>
+        <h2 data-i="s1H" data-html></h2>
+        <p data-i="s1P1"></p>
+        <p data-i="s1P2"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><a class="pill pill-copper" href="#book" data-i="nBook">Book direct</a><a class="pill pill-line" href="https://dhbstays.net/downtown-cairo/" data-i="seeDt">See Downtown Cairo</a></div>
+      </div>
+      <div class="pics rv">
+        <figure><img src="%%UP%%2026/11/dhb-stays-logo-wall-1200.webp" alt="DHB Stays logo wall with sculpted relief and plants" loading="lazy" decoding="async"></figure>
+        <figure><img src="%%UP%%2026/11/dhb-stays-lobby-cafe-1200.webp" alt="DHB Stays lobby café corner" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="values" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">02 — <span data-i="s2K">WHAT DRIVES US</span></span>
+      <h2 data-i="s2H" data-html></h2>
+    </div>
+    <div class="vmp rv" id="vmp"></div>
+  </div></section>
+
+  <section class="nums" id="why"><div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:0">
+      <span class="sec-num" style="color:var(--copper-2)">03 — <span data-i="wK">WHY DHB</span></span>
+      <h2 data-i="wH" data-html></h2>
+      <p class="lead" data-i="wP"></p>
+    </div>
+    <div class="numgrid rv" id="nums"></div>
+    <div class="rev-links rv">
+      <a class="pill pill-ghost" href="https://maps.google.com/?cid=10664285056057371215" target="_blank" rel="noopener" data-i="rG">Read our Google reviews</a>
+      <a class="pill pill-ghost" href="https://www.airbnb.com/users/profile/1665189531628167389" target="_blank" rel="noopener" data-i="rA">See us on Airbnb</a>
+      <a class="pill pill-ghost" href="https://www.booking.com/hotel/eg/dhb-stays-downtown-executive-suites.en-gb.html" target="_blank" rel="noopener" data-i="rB">See us on Booking.com</a>
+    </div>
+  </div></section>
+
+  <section id="inside"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">04 — <span data-i="s4K">INSIDE DHB</span></span>
+      <h2 data-i="s4H" data-html></h2>
+    </div>
+    <div class="mosaic rv" id="mosaic"></div>
+  </div></section>
+
+  <section id="services" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">05 — <span data-i="sK">SERVICES</span></span>
+      <h2 data-i="sH" data-html></h2>
+      <p class="lead" data-i="sP"></p>
+    </div>
+    <div class="tiles rv" id="tiles"></div>
+  </div></section>
+
+  <section id="locations" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">06 — <span data-i="lK">LOCATIONS</span></span>
+      <h2 data-i="lH" data-html></h2>
+    </div>
+    <div class="locs" id="locs"></div>
+  </div></section>
+
+  <section id="owners" style="padding-top:0"><div class="wrap">
+    <div class="owners rv">
+      <div>
+        <span class="sec-num" style="color:var(--copper-2)">07 — <span data-i="oK">FOR PROPERTY OWNERS</span></span>
+        <h2 data-i="oH" data-html style="margin-top:12px"></h2>
+        <p data-i="oP"></p>
+        <a class="pill pill-copper" id="ownWa" href="#" target="_blank" rel="noopener" data-i="oCta">Talk to us on WhatsApp</a>
+      </div>
+      <ul id="oList"></ul>
+    </div>
+  </div></section>
+
+%%BOOK%%
+  </main>
+%%FOOTER%%
+</div>
+
+<script src="%%LIB%%gsap.min.js"></script>
+<script src="%%LIB%%ScrollTrigger.min.js"></script>
+<script src="%%LENIS%%lenis.min.js"></script>
+<script>
+(function(){
+const root=document.getElementById('dt'); if(!root) return;
+const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', UNITS=%%UNITS%%, PAGE_TYPE='about';
+%%JS_LOCS%%
+%%JS_TILES%%
+%%JS_T%%
+const T=Object.assign({},BASE_T,{
+ aK:['About DHB Stays','عن DHB Stays'], aT:['Hotel care, <em>home</em> comfort','رعاية الفندق، <em>وراحة</em> البيت'],
+ aSub:['DHB Stays runs serviced apartments at four Cairo addresses, with a reception team, a restaurant and private drivers, so every stay feels personal and easy.','تدير DHB Stays شققًا فندقية في أربعة مواقع بالقاهرة، مع فريق استقبال ومطعم وسائقين خاصين، لتكون كل إقامة شخصية وسهلة.'],
+ s1K:['OUR PHILOSOPHY','فلسفتنا'], s1H:['The small details <em>make the stay</em>','التفاصيل الصغيرة <em>تصنع الإقامة</em>'],
+ s1P1:['At DHB Stays we focus on the small details that make hospitality feel exceptional. We go beyond a place to sleep to create a stay that is comfortable, private and genuinely cared for.','نهتم في DHB Stays بالتفاصيل الصغيرة التي تجعل الضيافة استثنائية، فنتجاوز فكرة المكان الذي تنام فيه إلى إقامة مريحة وخاصة يشعر فيها الضيف بعناية حقيقية.'],
+ s1P2:['Our approach blends understated luxury with warmth: thoughtful design, attentive service and well chosen locations, so every stay feels seamless, personal and refined.','يجمع أسلوبنا بين الفخامة الهادئة والدفء: تصميم مدروس، وخدمة يقظة، ومواقع مختارة بعناية، لتكون كل إقامة سلسة وشخصية وراقية.'],
+ seeDt:['See Downtown Cairo','اكتشف وسط البلد'],
+ s2K:['WHAT DRIVES US','ما يحركنا'], s2H:['Vision, mission <em>and partnership</em>','الرؤية والرسالة <em>والشراكة</em>'],
+ s4K:['INSIDE DHB','من داخل DHB'], s4H:['Spaces made for <em>slow mornings</em>','مساحات صُممت <em>لصباحات هادئة</em>'],
+ oK:['FOR PROPERTY OWNERS','لملاك العقارات'], oH:['Own an apartment <em>in Cairo?</em>','هل تملك شقة <em>في القاهرة؟</em>'],
+ oP:['We partner with owners to run their apartments as serviced stays, with the same team, standards and channels as our own units.','نتعاون مع الملاك لتشغيل شققهم كإقامات فندقية، بنفس الفريق والمعايير وقنوات الحجز المعتمدة لوحداتنا.'],
+ oCta:['Talk to us on WhatsApp','تحدث معنا عبر واتساب']
+});
+const VMP=[
+ ['<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>',['Vision','الرؤية'],['To become one of Egypt’s leading luxury hospitality brands and the first choice for premium stays in Cairo, for discerning travellers from around the world.','أن نصبح من أبرز علامات الضيافة الفاخرة في مصر، والخيار الأول للإقامات المميزة في القاهرة للمسافرين من مختلف أنحاء العالم.']],
+ ['<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',['Mission','الرسالة'],['To deliver elevated hospitality defined by quality, attention to detail and thoughtful service, with a local identity and global standards.','أن نقدم ضيافة راقية قوامها الجودة والاهتمام بالتفاصيل والخدمة المدروسة، بهوية محلية ومعايير عالمية.']],
+ ['<path d="M7 11l3-3a2.1 2.1 0 0 1 3 0l1 1M3 13l4 4a2 2 0 0 0 2.8 0L17 10M21 11l-4-4M14 7l3 3"/>',['Partnership','الشراكة'],['To build management partnerships with property owners: professional operations, protected asset value and steady returns through a trusted hospitality model.','أن نبني شراكات إدارة مع ملاك العقارات تقوم على تشغيل احترافي، والحفاظ على قيمة الأصل، وعائد مستدام من خلال نموذج ضيافة موثوق.']]
+];
+const MOSAIC=[
+ ['2026/11/dhb-stays-rooftop-terrace-1200.webp',['Rooftop terrace','التراس على السطح'],'DHB Stays rooftop terrace with shade sails over Downtown Cairo'],
+ ['2026/11/dhb-stays-luxury-studio-1200.webp',['Luxury studio','استوديو فاخر'],'DHB Stays luxury studio with walnut panelling and smart TV'],
+ ['2026/11/dhb-stays-restaurant-1200.webp',['Restaurant & café','المطعم والمقهى'],'DHB Stays restaurant and café dining room'],
+ ['2026/11/dhb-stays-downtown-lobby-1200.webp',['The lobby','الردهة'],'DHB Stays lobby with white sofas and warm lighting']
+];
+const OWN=[['One team for guests, cleaning and maintenance','فريق واحد للضيوف والتنظيف والصيانة'],['Listings on Airbnb, Booking.com and direct booking','عرض الوحدة على Airbnb وBooking.com والحجز المباشر'],['Hotel standards in every unit we run','معايير فندقية في كل وحدة نديرها']];
+%%JS_CORE%%
+function render(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(!v)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  $('#heroTitle').innerHTML=t('aT').split(' ').map(w=>'<span class="w"><span>'+w+'</span></span>').join(' ');
+  $('#lang').textContent=L==='ar'?'English':'العربية';
+  $('#vmp').innerHTML=VMP.map(v=>'<article><i><svg viewBox="0 0 24 24">'+v[0]+'</svg></i><h3>'+v[1][li()]+'</h3><p>'+v[2][li()]+'</p></article>').join('');
+  $('#nums').innerHTML=[[UNITS.length,'n1'],[4,'n2'],['4.6','n3'],['1,800+','n4']].map(n=>'<div class="num"><b>'+n[0]+'</b><span>'+t(n[1])+'</span></div>').join('');
+  $('#mosaic').innerHTML=MOSAIC.map(m=>'<figure><img src="'+img(m[0])+'" alt="'+m[2]+'" loading="lazy" decoding="async"><figcaption>'+m[1][li()]+'</figcaption></figure>').join('');
+  $('#tiles').innerHTML=TILES.map(x=>(x[1]?'<a href="'+x[1]+'">':'<div>')+'<i><svg viewBox="0 0 24 24">'+ICON[x[0]]+'</svg></i><b>'+x[2][li()]+'</b><span>'+x[3][li()]+'</span>'+(x[1]?'</a>':'</div>')).join('');
+  $('#locs').innerHTML=LOCS.map(l=>'<a class="loc rv'+(l.big?' big':'')+'" href="'+l.href+'" data-loc="'+l.id+'"><img src="'+img(l.img)+'" alt="'+l.name[0]+' — DHB Stays" loading="lazy" decoding="async"><span class="arrow"><svg class="ic flip-rtl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="loc-in"><span class="loc-k">'+l.k[li()]+'</span><span class="loc-name">'+l.name[li()]+'</span><p>'+l.p[li()]+'</p></span></a>').join('');
+  $('#oList').innerHTML=OWN.map(o=>'<li>'+o[li()]+'</li>').join('');
+  $('#ownWa').href=waLink(L==='ar'?'مرحبًا DHB Stays، أملك شقة في القاهرة وأود الاستفسار عن الشراكة في إدارتها.':'Hello DHB Stays, I own an apartment in Cairo and would like to ask about a management partnership.');
+  const lf=$('#lfLoc'),c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2;
+%%NAV_RENDER%%
+}
+%%NAV_BEH%%
+%%LEAD%%
+render();
+%%MOTION_BASE%%
+const tl=gsap.timeline();
+tl.from('.hero img.bg',{scale:1.12,duration:2.2,ease:'power3.out'})
+  .from('.top .bar',{opacity:0,y:-16,duration:.8},'<.2')
+  .from('.hero .eyebrow',{opacity:0,x:-20,duration:.7},'<.1')
+  .from('#heroTitle .w>span',{yPercent:110,duration:1,stagger:.08,ease:'power4.out'},'<.1')
+  .from('.hero .sub',{opacity:0,y:20,duration:.8},'<.35');
+gsap.to('.hero img.bg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+})();
+</script>

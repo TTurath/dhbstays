@@ -1,0 +1,224 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="%%UP%%2026/01/dhbstays_hero_images_3-1536x864.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+%%CSS%%
+<style>
+/* DHB Stays — Properties page (on top of the shared home system) */
+.dt .hero.phero{min-height:clamp(460px,62svh,620px)}
+.dt .phero h1{font-size:clamp(48px,7.4vw,104px)}
+.dt[dir=rtl] .phero h1{font-size:clamp(40px,6.2vw,84px)}
+.dt .phero .hcount{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.dt .phero .hcount span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:12.5px;backdrop-filter:blur(8px)}
+.dt .phero .hcount b{color:var(--copper-2)}
+.dt #list{padding-top:clamp(28px,4vw,44px)}
+.dt .fbar{position:sticky;top:84px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border-radius:22px;background:rgba(251,248,243,.94);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(35,34,32,.06)}
+body.admin-bar .dt .fbar{top:116px}
+.dt .chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chips button{padding:9px 15px;border-radius:999px;font-size:13.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.dt .chips button:hover{border-color:var(--ink)}
+.dt .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dt .chips button i{font-style:normal;opacity:.55;margin-inline-start:6px;font-size:12px}
+.dt .fbar .sep{width:1px;height:28px;background:var(--line)}
+.dt .fbar select{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 34px 9px 15px;font:inherit;font-size:13.5px;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23232220' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-size:14px;background-repeat:no-repeat}
+.dt[dir=rtl] .fbar select{padding:9px 15px 9px 34px;background-position:12px 50%}
+.dt .fbar .cnt{margin-inline-start:auto;font-size:13px;color:var(--mute);padding-inline:8px}
+@media (max-width:760px){.dt .fbar{position:static}.dt .fbar .sep{display:none}.dt .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}.dt .chips button{flex:none}.dt .fbar .cnt{margin-inline-start:0}}
+.dt .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media (max-width:1040px){.dt .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.dt .grid{grid-template-columns:minmax(0,1fr)}}
+.dt .card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:border-color .35s,transform .45s var(--ease),box-shadow .45s var(--ease)}
+.dt .card:hover{border-color:var(--copper);transform:translateY(-4px);box-shadow:0 20px 44px rgba(35,34,32,.08)}
+.dt .card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.dt .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.dt .card:hover .ph img{transform:scale(1.05)}
+.dt .card .badge{position:absolute;top:12px;inset-inline-start:12px;padding:5px 11px;border-radius:999px;background:rgba(20,17,15,.62);color:#fff;font-size:12px;backdrop-filter:blur(6px)}
+.dt .card .free{position:absolute;top:12px;inset-inline-end:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#1d7a4a;font-size:12px;font-weight:600}
+.dt .card .free i{width:7px;height:7px;border-radius:50%;background:#2fae6c}
+.dt .card .bd{padding:18px 20px 20px;display:grid;gap:8px;flex:1}
+.dt .card .lk{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper-ink)}
+.dt[dir=rtl] .card .lk{letter-spacing:0;font-size:13px}
+.dt .card h3{font-family:var(--f-display);font-weight:500;font-size:25px;line-height:1.15}
+.dt[dir=rtl] .card h3{font-family:var(--f-ar-display);font-size:21px}
+.dt .card h3 small{display:inline-block;font-family:var(--f-body);font-size:13px;font-weight:500;color:var(--mute);margin-left:8px;letter-spacing:.04em;direction:ltr;unicode-bidi:isolate}
+.dt[dir=rtl] .card h3 small{margin-left:0;margin-right:8px}
+.dt .card .sp{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--ink-2)}
+.dt .card .sp span{display:inline-flex;align-items:center;gap:6px}
+.dt .card .sp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.dt .card .ft{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.dt .card .ft .pill{padding:10px 16px;font-size:13.5px}
+.dt .card .ft .pill:first-child{flex:1}
+.dt .card.promo{background:var(--night);color:var(--cream);border-color:var(--night)}
+.dt .card.promo .lk{color:var(--copper-2)}
+.dt .card.promo p{font-size:14px;color:rgba(246,239,230,.75)}
+.dt .card.promo .badge{background:var(--copper)}
+.dt .empty{padding:40px;text-align:center;border-radius:24px;border:1px dashed var(--line);color:var(--ink-2);margin-top:22px}
+.dt .skel{border-radius:24px;background:linear-gradient(90deg,var(--paper),#efe7da,var(--paper));background-size:200% 100%;animation:sk 1.4s infinite;aspect-ratio:3/4}
+@keyframes sk{to{background-position:-200% 0}}
+.dt .dtband{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center;padding:clamp(24px,4vw,48px);border-radius:32px;background:var(--night);color:var(--cream)}
+@media (max-width:900px){.dt .dtband{grid-template-columns:minmax(0,1fr)}}
+.dt .dtband h2 em{color:var(--copper-2)}
+.dt .dtband p{color:rgba(246,239,230,.75);margin-top:12px;max-width:560px}
+.dt .dtband .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media (max-width:900px){.dt .dtband .row{justify-content:flex-start}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
+
+<div class="dt" id="dt" lang="en" dir="ltr">
+  <a class="skip" href="#list">Skip to the listings</a>
+%%HEADER%%
+  <main id="main">
+  <div class="hero phero" id="top">
+    <picture><img class="bg" src="%%UP%%2026/01/dhbstays_hero_images_3-1536x864.webp" width="1536" height="864" alt="Downtown Cairo at night" fetchpriority="high" decoding="async"></picture>
+    <div class="wrap hero-body">
+      <div class="eyebrow" data-i="pK">All properties</div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" data-i="pSub"></p>
+      <div class="hcount" id="hcount"></div>
+    </div>
+  </div>
+
+  <section id="list"><div class="wrap">
+    <div class="fbar" role="group" aria-label="Filters">
+      <div class="chips" id="fLoc"></div>
+      <span class="sep"></span>
+      <div class="chips" id="fType"></div>
+      <select id="fGuests" aria-label="Guests"></select>
+      <span class="cnt" id="cnt" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="empty" id="empty" hidden></div>
+  </div></section>
+
+  <section id="cairo" style="padding-top:0"><div class="wrap">
+    <div class="rv" style="max-width:780px">
+      <h2 data-i="cxH" data-html></h2>
+      <p data-i="cxP1" style="margin-top:16px"></p>
+      <p data-i="cxP2" style="margin-top:14px"></p>
+    </div>
+  </div></section>
+
+  <section id="dtband" style="padding-top:0"><div class="wrap">
+    <div class="dtband rv">
+      <div>
+        <span class="sec-num" style="color:var(--copper-2)" data-i="bdK">DOWNTOWN CAIRO</span>
+        <h2 data-i="bdH" data-html style="margin-top:12px"></h2>
+        <p data-i="bdP"></p>
+      </div>
+      <div class="row"><a class="pill pill-copper" href="https://dhbstays.net/downtown-cairo/#availability" data-i="bdCta">Check your dates</a><a class="pill pill-ghost" href="https://dhbstays.net/downtown-cairo/#new" data-i="bdLux">Luxury studios</a></div>
+    </div>
+  </div></section>
+
+<!--BOOKNUM 01-->
+%%BOOK%%
+  </main>
+%%FOOTER%%
+</div>
+
+<script src="%%LIB%%gsap.min.js"></script>
+<script src="%%LIB%%ScrollTrigger.min.js"></script>
+<script src="%%LENIS%%lenis.min.js"></script>
+<script>
+(function(){
+const root=document.getElementById('dt'); if(!root) return;
+const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', AV_URL='%%AVURL%%', LIST_URL='%%LISTURL%%', UNITS=%%UNITS%%, PAGE_TYPE='properties';
+%%JS_LOCS%%
+%%JS_T%%
+const T=Object.assign({},BASE_T,{
+ pK:['All properties','كل الوحدات'], pT:['Find your <em>stay</em>','اختر <em>إقامتك</em>'],
+ pSub:['Serviced apartments and studios in Cairo: Downtown apartments, Nile view suites and a Pyramids villa, all run by the same DHB team.','استوديوهات وشقق وأجنحة مطلة على النيل وفيلا بجوار الأهرامات، يديرها كلها فريق DHB نفسه.'],
+ hListings:['listings','وحدة معروضة'], hLocs:['locations','مواقع'], hFree:['free tonight in Downtown','متاحة الليلة في وسط البلد'],
+ all:['All','الكل'], tStudio:['Studios','استوديوهات'], t1br:['1 bedroom','غرفة نوم'], t2br:['2 bedrooms','غرفتا نوم'], tSuite:['Suites','أجنحة'], tVilla:['Villa','فيلا'],
+ anyG:['Any guests','أي عدد ضيوف'], gPlus:['{n}+ guests','{n} ضيوف أو أكثر'],
+ shown:['{n} of {m}','{n} من {m}'], none:['No listing matches these filters. Try another location or fewer guests.','لا توجد وحدة تطابق هذه الاختيارات. جرّب موقعًا آخر أو عددًا أقل من الضيوف.'],
+ guests:['guests','ضيوف'], g1:['guest','ضيف'], bedsL:['bedrooms','غرف نوم'], bed1:['bedroom','غرفة نوم'], bathsL:['baths','حمامات'], bath1:['bath','حمام'],
+ view:['View','عرض الوحدة'], ask:['Ask','استفسر'], freeT:['Free tonight','متاحة الليلة'],
+ nStudio:['Studio','استوديو'], n1br:['One bedroom apartment','شقة بغرفة نوم'], n2br:['Two bedroom apartment','شقة بغرفتي نوم'],
+ promoK:['NEW · BUILDING B','جديد · المبنى B'], promoH:['11 luxury studios','11 استوديو فاخرًا'], promoP:['Walnut panelling, a leather headboard wall, a smart TV and a walk in rain shower.','تكسيات من خشب الجوز، وجدار مبطن بالجلد، وتلفاز ذكي، ودُش مطري.'], promoCta:['See the luxury studios','اكتشف الاستوديوهات الفاخرة'],
+ cxH:['Serviced apartments and studios <em>in Cairo</em>','شقق واستوديوهات فندقية <em>في القاهرة</em>'],
+ cxP1:['DHB Stays runs serviced apartments and studios in Cairo at four addresses. In Downtown, two buildings in Marouf hold studios, luxury studios and one and two bedroom apartments, a short walk from Tahrir Square and the Egyptian Museum. On the Nile Corniche, our suites in the St. Regis towers have partial Nile views.','تدير DHB Stays شققًا واستوديوهات فندقية في القاهرة في أربعة عناوين. ففي وسط البلد، يضم مبنيان في حي معروف استوديوهات عادية وفاخرة وشققًا بغرفة أو غرفتين، على بُعد خطوات من ميدان التحرير والمتحف المصري. وعلى كورنيش النيل، تطل أجنحتنا في أبراج سانت ريجيس إطلالة جزئية على النيل.'],
+ cxP2:['Further out, a private three bedroom villa in Hadayek Al-Ahram sleeps up to eight guests minutes from the Giza Pyramids, while a one bedroom apartment in the Hilton Maadi residence has a balcony over the Nile. Wherever you stay, the same DHB team confirms your booking, answers your questions day and night and can arrange your airport transfer.','وبعيدًا عن وسط المدينة، تتسع فيلا خاصة بثلاث غرف نوم في حدائق الأهرام لثمانية ضيوف على بُعد دقائق من أهرامات الجيزة، بينما تطل شقة بغرفة نوم في هيلتون المعادي على النيل من شرفتها. وأينما أقمت، يؤكد فريق DHB نفسه حجزك ويجيب عن أسئلتك ليلًا ونهارًا ويرتب توصيلك من المطار.'],
+ bdK:['DOWNTOWN CAIRO','وسط البلد'], bdH:['See every unit <em>live</em>','شاهد كل الوحدات <em>مباشرة</em>'],
+ bdP:['Pick your dates on the Downtown page to see which studios and apartments are free, floor by floor, in both buildings.','اختر تواريخك في صفحة وسط البلد لتعرف الاستوديوهات والشقق المتاحة، طابقًا بطابق، في المبنيين.'],
+ bdCta:['Check your dates','اختر تواريخك'], bdLux:['Luxury studios','الاستوديوهات الفاخرة']
+});
+%%JS_CORE%%
+/* listing → location / type / display name */
+const AREA={'downtown-marouf-cairo':'downtown','nile-corniche-boulaq':'stregis','giza-pyramids-hadayek-alahram':'pyramids','nile-corniche-maadi':'maadi'};
+const locOf=l=>{for(const a of l.area)if(AREA[a])return AREA[a];const s=(l.title+' '+l.link).toLowerCase();return /regis/.test(s)?'stregis':/pyramid|ahram/.test(s)?'pyramids':/maadi/.test(s)?'maadi':'downtown'};
+const typeOf=(l,loc)=>{if(loc==='pyramids'||l.act.includes('entire-villa'))return'villa';if(loc==='stregis')return'suite';if(l.act.includes('2-br'))return'2br';if(l.act.includes('1-br'))return'1br';if(l.act.includes('studio'))return'studio';return l.beds>=2?'2br':'1br'};
+const NUM_AR=['','واحدة','بغرفتي نوم','بثلاث غرف نوم'];
+function nameOf(l){const loc=l._loc,ty=l._type;
+  if(ty==='studio')return t('nStudio');
+  if(ty==='1br'&&loc==='downtown')return t('n1br');
+  if(ty==='2br')return t('n2br');
+  if(loc==='stregis')return L==='ar'?(l.beds>=3?'جناح بثلاث غرف نوم':'جناح بغرفة نوم'):(l.beds>=3?'Three bedroom suite':'One bedroom suite');
+  if(loc==='pyramids')return L==='ar'?'فيلا بإطلالة على الأهرامات':'Pyramids view villa';
+  if(loc==='maadi')return L==='ar'?'شقة بغرفة نوم في هيلتون المعادي':'Hilton Maadi one bedroom';
+  return l.title.replace(/^DHB STAYS\s*\|\s*/i,'')}
+const ORDER={downtown:0,stregis:1,pyramids:2,maadi:3}, TORD={studio:0,'1br':1,'2br':2,suite:3,villa:4};
+let LIST=[], AVJ=null, F={loc:'all',type:'all',g:0};
+/* tonight's free Downtown units (same logic as the home page) */
+function freeSet(){const out=new Set();if(!AVJ)return out;const k=ymd(new Date()),ex=(rs,st)=>(rs||[]).forEach(r=>{for(let d=parse(r[0]);d<=parse(r[1]);d.setDate(d.getDate()+1))st.add(ymd(d))});
+  UNITS.forEach(u=>{const c=u[0],kw=AVJ.kw&&AVJ.kw[c];let st=null;if(kw){const cv=new Set();ex(kw.c,cv);if(cv.has(k)){const b=new Set();ex(kw.b,b);st=!b.has(k)}}
+    if(st===null&&AVJ.units&&AVJ.units[c]){const b=new Set();ex(AVJ.units[c],b);st=!b.has(k)}if(st)out.add(c)});return out}
+const ICS={g:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/>',b:'<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>',w:'<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 3.5-1.3M6 19l-1 2M18 19l1 2"/>'};
+const pl=(n,one,many)=>n+' '+(n===1?t(one):t(many));
+function card(l,free){const loc=LOCS.find(x=>x.id===l._loc);const isFree=l.code&&free.has(l.code);
+  const msg=L==='ar'?'مرحبًا DHB Stays، أود الاستفسار عن '+nameOf(l)+(l.code?' '+l.code:'')+' في '+loc.name[1]+'.':'Hello DHB Stays, I would like to ask about the '+nameOf(l)+(l.code?' '+l.code:'')+' in '+loc.name[0]+'.';
+  return '<article class="card rv"><a class="ph" href="'+l.link+'" data-item="'+l.id+'">'+(l.img?'<img src="'+l.img+'" alt="'+nameOf(l).replace(/"/g,'')+' — '+loc.name[0]+', DHB Stays" loading="lazy" decoding="async">':'')+
+    '<span class="badge">'+loc.name[li()]+'</span>'+(isFree?'<span class="free"><i></i>'+t('freeT')+'</span>':'')+'</a>'+
+    '<div class="bd"><span class="lk">'+loc.k[li()]+'</span><h3><a href="'+l.link+'" data-item="'+l.id+'">'+nameOf(l)+'</a>'+(l.code?'<small>'+l.code+'</small>':'')+'</h3>'+
+    '<div class="sp"><span><svg viewBox="0 0 24 24">'+ICS.g+'</svg>'+pl(l.guests||2,'g1','guests')+'</span>'+(l._type!=='studio'&&l.beds?'<span><svg viewBox="0 0 24 24">'+ICS.b+'</svg>'+pl(l.beds,'bed1','bedsL')+'</span>':'')+(l.baths?'<span><svg viewBox="0 0 24 24">'+ICS.w+'</svg>'+pl(l.baths,'bath1','bathsL')+'</span>':'')+'</div>'+
+    '<div class="ft"><a class="pill pill-ink" href="'+l.link+'" data-item="'+l.id+'">'+t('view')+'</a><a class="pill pill-line" href="'+waLink(msg)+'" target="_blank" rel="noopener">'+t('ask')+'</a></div></div></article>'}
+function promo(){return '<article class="card promo rv"><a class="ph" href="https://dhbstays.net/downtown-cairo/#new"><img src="'+img('2026/11/dhb-stays-luxury-studio-1200.webp')+'" alt="Luxury studio, DHB Stays Downtown" loading="lazy" decoding="async"><span class="badge">'+t('newB')+'</span></a><div class="bd"><span class="lk">'+t('promoK')+'</span><h3>'+t('promoH')+'</h3><p>'+t('promoP')+'</p><div class="ft"><a class="pill pill-copper" href="https://dhbstays.net/downtown-cairo/#new">'+t('promoCta')+'</a></div></div></article>'}
+function renderList(){if(!LIST.length)return;const free=freeSet();
+  const show=LIST.filter(l=>(F.loc==='all'||l._loc===F.loc)&&(F.type==='all'||l._type===F.type)&&(l.guests||2)>=F.g);
+  const withPromo=(F.loc==='all'||F.loc==='downtown')&&(F.type==='all'||F.type==='studio')&&F.g<=2;
+  const html=show.map(l=>card(l,free));if(withPromo)html.splice(Math.min(1,html.length),0,promo());
+  $('#grid').innerHTML=html.join('');$('#empty').hidden=!!show.length;$('#empty').textContent=t('none');
+  $('#cnt').textContent=t('shown').replace('{n}',show.length).replace('{m}',LIST.length);
+  if(window.gsap)gsap.set('#grid .rv',{opacity:1,y:0});
+  const fr=LIST.filter(l=>l.code&&free.has(l.code)).length;
+  $('#hcount').innerHTML='<span><b>'+LIST.length+'</b> '+t('hListings')+'</span><span><b>4</b> '+t('hLocs')+'</span>'+(AVJ?'<span><b>'+fr+'</b> '+t('hFree')+'</span>':'')}
+function renderFilters(){const cnt=k=>LIST.filter(l=>l._loc===k).length;
+  $('#fLoc').innerHTML=[['all',t('all')]].concat(LOCS.map(l=>[l.id,l.name[li()]])).map(x=>'<button type="button" data-f="loc" data-v="'+x[0]+'" aria-pressed="'+(F.loc===x[0])+'">'+x[1]+(x[0]!=='all'&&LIST.length?'<i>'+cnt(x[0])+'</i>':'')+'</button>').join('');
+  const types=[['all','all'],['studio','tStudio'],['1br','t1br'],['2br','t2br'],['suite','tSuite'],['villa','tVilla']].filter(x=>x[0]==='all'||!LIST.length||LIST.some(l=>l._type===x[0]&&(F.loc==='all'||l._loc===F.loc)));
+  if(!types.some(x=>x[0]===F.type))F.type='all';
+  $('#fType').innerHTML=types.map(x=>'<button type="button" data-f="type" data-v="'+x[0]+'" aria-pressed="'+(F.type===x[0])+'">'+t(x[1])+'</button>').join('');
+  const gs=$('#fGuests');gs.innerHTML='<option value="0">'+t('anyG')+'</option>'+[2,3,4,5,6,8].map(n=>'<option value="'+n+'">'+t('gPlus').replace('{n}',n)+'</option>').join('');gs.value=F.g}
+function render(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(!v)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  $('#heroTitle').innerHTML=t('pT').split(' ').map(w=>'<span class="w"><span>'+w+'</span></span>').join(' ');
+  $('#lang').textContent=L==='ar'?'English':'العربية';
+  const lf=$('#lfLoc'),c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2;
+  renderFilters();renderList();
+%%NAV_RENDER%%
+}
+root.addEventListener('click',e=>{const b=e.target.closest('.fbar button[data-f]');if(b){F[b.dataset.f]=b.dataset.v;if(b.dataset.f==='loc')track('select_location',{location:b.dataset.v});renderFilters();renderList();syncUrl();return}
+  const a=e.target.closest('a[data-item]');if(a){const l=LIST.find(x=>String(x.id)===a.dataset.item);if(l)track('select_item',{item_id:l.code||String(l.id),location:l._loc,unit_type:l._type})}});
+$('#fGuests').addEventListener('change',e=>{F.g=+e.target.value;renderList();syncUrl()});
+function syncUrl(){try{const q=new URLSearchParams(location.search);['loc','type','g'].forEach(k=>{const v=String(F[k]);if(v&&v!=='all'&&v!=='0')q.set(k,v);else q.delete(k)});const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}}
+(function(){const q=new URLSearchParams(location.search);if(q.get('loc'))F.loc=q.get('loc');if(q.get('type'))F.type=q.get('type');if(q.get('g'))F.g=+q.get('g')||0})();
+%%NAV_BEH%%
+%%LEAD%%
+render();
+const LISTSNAP=%%LISTSNAP%%;
+fetch(LIST_URL,{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{j=j||LISTSNAP;if(!j||!j.listings){$('#grid').innerHTML='';$('#empty').hidden=false;$('#empty').textContent=t('none');return}
+  LIST=j.listings.map(l=>{l._loc=locOf(l);l._type=typeOf(l,l._loc);return l}).sort((a,b)=>ORDER[a._loc]-ORDER[b._loc]||TORD[a._type]-TORD[b._type]||String(a.code).localeCompare(String(b.code)));
+  renderFilters();renderList()}).catch(()=>{$('#grid').innerHTML='';$('#empty').hidden=false;$('#empty').textContent=t('none')});
+if(AV_URL)fetch(AV_URL,{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{AVJ=j;renderList()}).catch(()=>{});
+%%MOTION_BASE%%
+const tl=gsap.timeline();
+tl.from('.hero img.bg',{scale:1.12,duration:2.2,ease:'power3.out'})
+  .from('.top .bar',{opacity:0,y:-16,duration:.8},'<.2')
+  .from('.hero .eyebrow',{opacity:0,x:-20,duration:.7},'<.1')
+  .from('#heroTitle .w>span',{yPercent:110,duration:1,stagger:.08,ease:'power4.out'},'<.1')
+  .from('.hero .sub,.hero .hcount',{opacity:0,y:20,duration:.8,stagger:.1},'<.35');
+gsap.to('.hero img.bg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ScrollTrigger.batch('.dt .rv:not(.card)',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+})();
+</script>

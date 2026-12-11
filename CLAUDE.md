@@ -86,6 +86,7 @@ inventory, tech. When the owner asks for something without naming an agent, run 
 | `docs/RUFLO.md` | ruflo swarms and the animated console (`/ruflo`) |
 | `hq/index.html` | Animated agency floor: every agent as a bot, live tasks from GitHub issues |
 | `products/dhb-stays-web/` | DHB Stays staff web app (Node, Express, MongoDB) → app.dhbstays.net. `npm test` inside it |
+| `products/dhb-desk/` | Owner's desk tools from the laptop: pricing, weekly calendar, daily sales, quotes, website templates and WPCode snippets. Code only; `node --test scripts/dhb-desk.test.mjs` |
 | `products/dhb-stays-pms/` | Earlier Google Sheets + Apps Script version (kept for reference and data import) |
 | `scripts/validate.mjs` | Checks agents, skills and config — run `node scripts/validate.mjs` |
 | `scripts/setup.sh` | Installs Claude Code, GitHub CLI and the agency plugins on a new machine |

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DHB Stays × OTi Openstay · Partnership Proposal</title>
+<style>
+{{ fonts|safe }}
+:root{
+  --desk:#EDE8E2; --paper:#FFFFFF; --ink:#2E2A27; --muted:#7A716A; --line:#E6DFD7;
+  --copper:#B8693A; --copper-lt:#E19463; --sand:#F6EFE7; --night:#2B2724; --on-night:#F3ECE4;
+  --f-body:'Body','Segoe UI',Tahoma,sans-serif; --f-head:'Marcellus','Times New Roman',serif; --f-it:'Cormorant',Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:9.4pt;line-height:1.42;padding:20px 16px}
+.sheet{width:min(210mm,100%);margin:0 auto 20px;background:var(--paper);padding:10mm 12mm 9mm;display:flex;flex-direction:column;gap:3.4mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.sheet>*{flex-shrink:0}
+h1,h2,h3{font-family:var(--f-head);font-weight:400;font-synthesis:none}
+.it{font-family:var(--f-it);font-style:italic;font-weight:500;font-synthesis:none}
+img{display:block;max-width:100%}
+figure{margin:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--copper);padding-bottom:3mm}
+.logo{width:48mm;max-width:45vw;height:auto}
+.doc{text-align:right;font-size:8pt;color:var(--muted);line-height:1.6}
+.doc .kind{font-family:var(--f-head);font-size:14pt;color:var(--ink);letter-spacing:.14em;display:block;line-height:1.2}
+.doc .sub{color:var(--copper);letter-spacing:.12em;font-size:7.5pt;display:block;margin-bottom:1mm}
+.doc b{color:var(--ink);font-weight:500}
+.to{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.to .who{font-size:8pt;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.to .who b{display:block;font-family:var(--f-head);font-weight:400;font-size:15pt;color:var(--ink);letter-spacing:0;text-transform:none}
+.to .who i{display:block;font-style:normal;text-transform:none;letter-spacing:0}
+.to .greet{font-size:9.2pt;color:var(--muted);max-width:100mm;text-align:right}
+.hero{position:relative;aspect-ratio:3.4/1;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;inset:auto 0 0 0;padding:10mm 6mm 3.5mm;background:linear-gradient(to top,rgba(30,26,23,.85),rgba(30,26,23,0));color:#fff}
+.hero h1{margin:0;font-size:18pt;line-height:1.15}
+.hero p{margin:.5mm 0 0;font-size:12pt}
+h2{margin:0 0 1.8mm;font-size:12pt;letter-spacing:.04em}
+h2 .it{color:var(--copper);font-size:11.5pt;margin-left:4px}
+.num{display:inline-block;width:5.2mm;height:5.2mm;line-height:5.2mm;text-align:center;background:var(--copper);color:#fff;font-family:var(--f-body);font-size:7.5pt;font-weight:700;margin-right:2mm;vertical-align:1px}
+ul.inc{list-style:none;margin:0;padding:0;display:grid;gap:1.3mm}
+ul.inc li{display:flex;gap:7px;align-items:flex-start;font-size:8.9pt;line-height:1.35}
+ul.inc li::before{content:"";flex:none;width:6px;height:6px;margin-top:4px;border:1.6px solid var(--copper);transform:rotate(45deg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+dl.terms{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1.5mm 4mm;font-size:8.7pt}
+dl.terms dt{font-weight:700;color:var(--copper)}
+dl.terms dd{margin:0}
+.offer{background:var(--sand);border-inline-start:3px solid var(--copper);padding:3.2mm 4.5mm}
+.offer .tag{display:inline-block;font-family:var(--f-head);font-size:7.5pt;letter-spacing:.18em;color:#fff;background:var(--copper);padding:1.2mm 2.6mm;margin-bottom:2mm}
+.offer.dark{background:var(--night);color:var(--on-night);border-color:var(--copper-lt)}
+.offer.dark ul.inc li::before{border-color:var(--copper-lt)}
+.tblwrap{overflow-x:auto}
+table.price{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.price th,table.price td{padding:2mm 2.2mm;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.price thead th{font-size:7.2pt;color:var(--muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase;border-bottom:1.5px solid var(--ink)}
+table.price thead th span{display:block;text-transform:none;letter-spacing:0;font-size:7pt}
+table.price tbody th{text-align:left;font-weight:700;font-size:9.8pt}
+table.price tbody th small{display:block;font-weight:400;color:var(--muted);font-size:7.8pt}
+table.price td{font-size:10pt}
+table.price td.f{font-weight:700;color:var(--copper);font-size:11pt}
+.note{font-size:7.8pt;color:var(--muted);margin:-1.6mm 0 0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:2.2mm;font-size:7.8pt;color:var(--muted)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.4mm}
+.sec h2{margin:0;font-size:13.5pt}
+.sec span{font-size:8.3pt;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+.steps div{border:1px solid var(--line);padding:3mm;position:relative}
+.steps b{display:block;font-family:var(--f-head);font-weight:400;font-size:10.5pt;margin:1mm 0 .8mm}
+.steps p{margin:0;font-size:8.2pt;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.grid figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.grid figcaption{font-size:7.8pt;color:var(--muted);padding-top:.8mm}
+.contact{background:var(--night);color:var(--on-night);padding:4.2mm 5mm;display:grid;grid-template-columns:1fr auto auto auto;gap:4.5mm;align-items:center}
+.contact .rows{display:grid;grid-template-columns:auto auto;gap:1.5mm 6mm;font-size:8.8pt}
+.contact small{display:block;color:var(--copper-lt);font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase}
+.contact .addr{grid-column:1/-1;font-size:8.3pt;border-top:1px solid rgba(255,255,255,.16);padding-top:1.6mm}
+.qr{text-align:center;font-size:6.6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-lt)}
+.qr svg{width:19mm;height:19mm;display:block;margin:0 auto 1mm;background:#fff}
+.sign{display:flex;justify-content:space-between;gap:10px;font-size:8.3pt;color:var(--muted);margin-top:2mm}
+.sign span{border-top:1px solid var(--muted);padding-top:1.4mm;min-width:60mm}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;padding:0}
+  .sheet{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page;overflow:hidden}
+  .sheet:last-child{break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:560px){
+  .two,.contact{grid-template-columns:1fr}.steps,.grid{grid-template-columns:1fr 1fr}
+  .hero{aspect-ratio:4/3}.to .greet{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <header class="head">
+    {{ logo|safe }}
+    <div class="doc">
+      <span class="sub">CREATOR &amp; DIRECT BOOKING</span>
+      <span class="kind">PARTNERSHIP PROPOSAL</span>
+      No. <b>{{ q.number }}</b> · Date <b>{{ date }}</b> · Valid until <b>{{ valid }}</b>
+    </div>
+  </header>
+
+  <div class="to">
+    <div class="who">Prepared for<b>{{ q.client }}</b><i>{{ q.client_note }}</i></div>
+    <div class="greet">{{ q.greeting }}</div>
+  </div>
+
+  <figure class="hero">
+    <img src="{{ hero }}" alt="Luxury Studio at DHB Stays">
+    <figcaption>
+      <h1>DHB Stays × Openstay</h1>
+      <p class="it">Your creators' home in the heart of Cairo</p>
+    </figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h2><span class="num">1</span>Why DHB Stays</h2>
+      <ul class="inc">{% for i in q.why %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2><span class="num">2</span>Openstay terms <span class="it">we accept</span></h2>
+      <dl class="terms">{% for k, v in q.openstay_terms %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="offer">
+      <span class="tag">FOLLOWER OFFER · CREATOR CODE</span>
+      <ul class="inc">{% for i in q.follower_offer.perks %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    <div class="offer dark">
+      <span class="tag">HOSTED CREATOR STAY</span>
+      <ul class="inc">{% for i in q.creator_stay %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>DHB Stays · {{ q.contact.address }}</span><span>{{ q.contact.phone }} · {{ q.contact.email }}</span></div>
+</section>
+
+<section class="sheet">
+  <h2 style="margin-bottom:0"><span class="num">3</span>Direct rates <span class="it">and follower prices</span></h2>
+  <div class="tblwrap"><table class="price">
+    <thead><tr>
+      <th style="text-align:left">Unit</th>
+      <th>Direct rate<span>{{ q.standard_label }}</span></th>
+      <th>Follower price<span>−{{ q.follower_offer.discount }}%</span></th>
+      <th>Direct rate<span>Peak · {{ q.peak_label }}</span></th>
+      <th>Follower price<span>−{{ q.follower_offer.discount }}%</span></th>
+    </tr></thead>
+    <tbody>
+    {% for u in units %}
+      <tr>
+        <th>{{ u.name }}<small>{{ u.desc }}</small></th>
+        <td>${{ u.std }}</td><td class="f">${{ u.std_f }}</td>
+        <td>${{ u.peak }}</td><td class="f">${{ u.peak_f }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="note">{{ q.rate_note }}</p>
+
+
+  <div class="sec"><h2>How it works</h2><span>Guests always book and pay directly with DHB Stays</span></div>
+  <div class="steps">
+    {% for t, d in q.steps %}<div><span class="num">{{ loop.index }}</span><b>{{ t }}</b><p>{{ d }}</p></div>{% endfor %}
+  </div>
+
+  <div class="sec"><h2>The Luxury Studio</h2><span>Where hosted creators stay</span></div>
+  <div class="grid">
+    {% for s, c in studio %}<figure><img src="{{ s }}" alt="{{ c }}"><figcaption>{{ c }}</figcaption></figure>{% endfor %}
+  </div>
+
+  <div class="sec"><h2>Rooftop &amp; facilities</h2><span>Content-ready spaces over Downtown Cairo</span></div>
+  <div class="grid">
+    {% for s, c in facilities %}<figure><img src="{{ s }}" alt="{{ c }}"><figcaption>{{ c }}</figcaption></figure>{% endfor %}
+  </div>
+
+
+  <footer class="contact">
+    <div class="rows">
+      <div><small>Reservations · WhatsApp</small>{{ q.contact.phone }}</div>
+      <div><small>Email</small>{{ q.contact.email }}</div>
+      <div><small>Website</small>{{ q.contact.web }}</div>
+      <div><small>Proposal</small>{{ q.number }} · valid until {{ valid }}</div>
+      <div class="addr">{{ q.contact.address }}</div>
+    </div>
+    <div class="qr">{{ qr_web|safe }}Book direct</div>
+    <div class="qr">{{ qr_wa|safe }}WhatsApp</div>
+    <div class="qr">{{ qr_maps|safe }}Location</div>
+  </footer>
+</section>
+
+</body>
+</html>

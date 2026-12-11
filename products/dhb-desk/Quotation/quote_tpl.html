@@ -1,0 +1,188 @@
+<meta charset="utf-8">
+<title>DHB Stays Quotation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+{{ fonts|safe }}
+/* Layout: two A4 sheets. Sheet 1 = letterhead, luxury-studio hero + three details, rooftop strip. Sheet 2 = package, price table, menu QR offer, terms, contact band. */
+:root{
+  --desk:#EDE8E2; --paper:#FFFFFF; --ink:#2E2A27; --muted:#7A716A; --line:#E6DFD7;
+  --copper:#B8693A; --copper-lt:#E19463; --sand:#F6EFE7; --night:#2B2724; --on-night:#F3ECE4;
+  --f-ar:'Tajawal','Segoe UI',Tahoma,sans-serif; --f-en:'Marcellus','Times New Roman',serif; --f-it:'Cormorant',Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#151311;color-scheme:dark}}
+:root[data-theme="dark"]{--desk:#151311;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-ar);direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.sheet{width:min(210mm,100%);margin:0 auto 20px;background:var(--paper);padding:10mm 12mm 9mm;display:flex;flex-direction:column;gap:4mm;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.en{font-family:var(--f-en);font-weight:400!important;font-synthesis:none;direction:ltr;unicode-bidi:isolate}
+.it{font-family:var(--f-it);font-style:italic;font-weight:500;font-synthesis:none;direction:ltr;unicode-bidi:isolate}
+.sheet>*{flex-shrink:0}
+img{display:block;max-width:100%}
+/* letterhead */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--copper);padding-bottom:4mm}
+.logo{width:52mm;max-width:45vw;height:auto}
+.doc{text-align:left;direction:ltr;font-size:.78rem;color:var(--muted);line-height:1.55}
+.doc .kind{font-family:var(--f-en);font-size:1.35rem;color:var(--ink);letter-spacing:.14em}
+.doc .kind-ar{font-family:var(--f-ar);font-weight:700;font-size:1rem;color:var(--copper);direction:rtl;display:block}
+.doc b{color:var(--ink);font-weight:500}
+.to{display:flex;gap:8px;align-items:baseline;font-size:.85rem}
+.to .blank{flex:1;border-bottom:1px dotted var(--muted);min-height:1.2em}
+.draft{position:absolute;top:4mm;left:50%;transform:translateX(-50%);background:var(--copper);color:#fff;font-weight:700;font-size:.72rem;padding:2px 10px;border-radius:2px;letter-spacing:.04em}
+/* hero */
+.hero{position:relative;aspect-ratio:2/1;max-width:100%;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;inset:auto 0 0 0;padding:10mm 6mm 4mm;background:linear-gradient(to top,rgba(30,26,23,.82),rgba(30,26,23,0));color:#fff}
+.hero h1{margin:0;font-size:1.55rem;line-height:1.25;text-wrap:balance}
+.hero p{margin:2px 0 0;font-size:1rem;opacity:.92}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.row3 img,.roof img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+.sec-t h2{margin:0;font-size:1.15rem}
+.sec-t .en{font-size:1rem;color:var(--copper)}
+.lede{margin:0;font-size:.86rem;color:var(--muted);line-height:1.6}
+.roof{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:auto auto;gap:3mm}
+.roof .big{grid-row:span 2;height:100%}
+.roof .big img{height:100%;aspect-ratio:auto}
+.roof figure{margin:0;min-width:0}
+/* sheet 2 */
+.pkg{background:var(--sand);padding:5mm 6mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm;align-items:start}
+.pkg h2{margin:0 0 1mm;font-size:1.25rem;grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pkg h2 .en{font-size:1rem;color:var(--copper)}
+.pkg ul{list-style:none;margin:0;padding:0;display:grid;gap:2.2mm;grid-column:1/-1;grid-template-columns:1fr 1fr}
+.pkg li{display:flex;gap:7px;align-items:flex-start;font-size:.88rem;line-height:1.35}
+.pkg li::before{content:"";flex:none;width:9px;height:9px;margin-top:5px;border:2px solid var(--copper);transform:rotate(45deg)}
+.pkg li small{display:block;color:var(--muted);font-size:.72rem;direction:ltr;text-align:right}
+table.price{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.price th,table.price td{padding:2.3mm 2.5mm;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.price thead th{font-size:.74rem;color:var(--muted);font-weight:500;line-height:1.35}
+table.price thead th small{display:block;direction:ltr;font-size:.68rem}
+table.price tbody th{text-align:right;font-weight:700;font-size:.95rem}
+table.price tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+table.price tbody th .en{font-weight:400;font-size:.74rem;color:var(--copper)}
+table.price td.p{font-size:1.35rem;font-weight:700}
+table.price td.p sup{font-size:.6rem;color:var(--muted);font-weight:500;margin-inline-start:2px}
+table.price tr.feat{background:var(--sand)}
+table.price tr.feat th::after{content:"جديد";font-size:.62rem;background:var(--copper);color:#fff;padding:1px 6px;margin-inline-start:6px;border-radius:2px;vertical-align:middle}
+.tblwrap{overflow-x:auto}
+.note{font-size:.72rem;color:var(--muted);margin:0}
+.menu{display:grid;grid-template-columns:auto 1fr auto;gap:6mm;align-items:center;border:1.5px solid var(--ink);padding:5mm 6mm}
+.menu .qr svg{width:30mm;height:30mm;display:block}
+.menu h3{margin:0;font-size:1.1rem}
+.menu p{margin:1mm 0 0;font-size:.82rem;color:var(--muted);line-height:1.5}
+.menu .off{text-align:center;line-height:1}
+.menu .off b{display:block;font-family:var(--f-en);font-weight:400;font-synthesis:none;font-size:3rem;color:var(--copper);direction:ltr}
+.menu .off span{font-size:.8rem;font-weight:700}
+ol.terms{margin:0;padding-inline-start:18px;font-size:.78rem;line-height:1.55;display:grid;gap:1.5mm}
+ol.terms small{display:block;color:var(--muted);direction:ltr;text-align:right;font-size:.7rem}
+.contact{margin-top:auto;background:var(--night);color:var(--on-night);padding:5mm 6mm;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:3mm 6mm;font-size:.82rem}
+.contact div{min-width:0}
+.contact small{display:block;color:var(--copper-lt);font-size:.66rem;letter-spacing:.08em}
+.contact .addr{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:2.5mm;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.74rem}
+.sign{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted)}
+.sign span{border-top:1px solid var(--line);padding-top:1.5mm;min-width:55mm}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;padding:0}
+  .sheet{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page;overflow:hidden}
+  .sheet:last-child{break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:560px){
+  .row3{grid-template-columns:1fr 1fr}
+  .roof{grid-template-columns:1fr 1fr}.roof .big{grid-column:1/-1;grid-row:auto}
+  .pkg ul{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr;text-align:center}.menu .qr svg{margin:0 auto}
+  .contact{grid-template-columns:1fr}
+  .hero{aspect-ratio:4/3}
+}
+</style>
+
+<section class="sheet">
+  {% if q.draft %}<div class="draft">مسودة للمراجعة · DRAFT</div>{% endif %}
+  <header class="head">
+    {{ logo|safe }}
+    <div class="doc">
+      <span class="kind-ar">عرض أسعار</span>
+      <span class="kind">QUOTATION</span><br>
+      No. <b>{{ q.number }}</b> · Date <b>{{ date_en }}</b><br>
+      Valid until <b>{{ valid_en }}</b>
+    </div>
+  </header>
+  <div class="to"><b>مقدَّم إلى</b>{% if q.client %}<span>{{ q.client }}</span>{% else %}<span class="blank"></span>{% endif %}<span class="en" style="color:var(--muted);font-size:.8rem">Prepared for</span></div>
+
+  <figure class="hero" style="margin:0">
+    <img src="{{ hero }}" alt="استوديو لاكشري بسريرين في DHB Stays">
+    <figcaption>
+      <h1>11 استوديو لاكشري جديد في DHB Stays</h1>
+      <p class="it">Eleven new luxury studios on the 3rd and 5th floors</p>
+    </figcaption>
+  </figure>
+  <div class="row3">
+    {% for s in lux %}<img src="{{ s }}" alt="تفاصيل الاستوديو اللاكشري">{% endfor %}
+  </div>
+  <p class="lede">سريرين منفصلين، ومكتب وشاشة سمارت، وحمام بدُش مطر، في الدور التالت والخامس في مبنانا في وسط البلد، قريب من ميدان التحرير والمتحف المصري.</p>
+
+  <div class="sec-t"><h2>الروف</h2><span class="en">The Rooftop</span></div>
+  <div class="roof">
+    <figure class="big"><img src="{{ roof[0] }}" alt="تراس الروف وفيو وسط البلد"></figure>
+    <figure><img src="{{ roof[1] }}" alt="جلسات الروف"></figure>
+    <figure><img src="{{ roof[2] }}" alt="بار الروف"></figure>
+    <figure style="grid-column:2/4"><img src="{{ roof[3] }}" alt="صالة الروف" style="aspect-ratio:3/1"></figure>
+  </div>
+  <p class="lede">تراس مفتوح على سما وسط البلد، وبار وصالة جلوس لنزلاء DHB Stays.</p>
+</section>
+
+<section class="sheet">
+  {% if q.draft %}<div class="draft">مسودة للمراجعة · DRAFT</div>{% endif %}
+  <div class="pkg">
+    <h2>باكدج الإقامة والإفطار <span class="en">Stay &amp; Breakfast Package</span></h2>
+    <ul>
+      {% for a, e in q.includes %}<li><span>{{ a }}<small>{{ e }}</small></span></li>{% endfor %}
+    </ul>
+  </div>
+
+  <div class="tblwrap"><table class="price">
+    <thead><tr>
+      <th style="text-align:right">الوحدة<small>Unit</small></th>
+      <th>أقصى عدد<small>Max guests</small></th>
+      <th>1–19 ديسمبر ومن 9 يناير<small>1–19 Dec · from 9 Jan</small></th>
+      <th>20 ديسمبر – 8 يناير<small>20 Dec – 8 Jan</small></th>
+    </tr></thead>
+    <tbody>
+    {% for u in q.units %}
+      <tr{% if u.type == 'LUXURY STUDIO' %} class="feat"{% endif %}>
+        <th>{{ u.ar }} <span class="en">{{ u.en }}</span><small>{{ u.note_ar }}</small></th>
+        <td>{{ u.guests }}</td>
+        <td class="p">${{ u.package }}<sup>/ليلة</sup></td>
+        <td class="p">${{ u.peak }}<sup>/ليلة</sup></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="note">السعر للوحدة كاملة في الليلة، شامل الإفطار لكل نزلاء الوحدة والمياه والمشروبات الساخنة{% if q.taxes_included %} والضرايب{% endif %}. · Per unit per night, breakfast for all guests included{% if q.taxes_included %}, taxes included{% endif %}.</p>
+
+  <div class="menu">
+    <div class="qr">{{ qr|safe }}</div>
+    <div>
+      <h3>منيو المطعم والبار</h3>
+      <p>امسح الكود عشان تشوف المنيو كامل. نزلاء DHB Stays ليهم خصم 50% على المطعم والبار طول إقامتهم.</p>
+      <p class="en" style="text-align:right">Scan for the restaurant &amp; bar menu. In-house guests get 50% off.</p>
+    </div>
+    <div class="off"><b>50%</b><span>خصم للنزلاء فقط</span><br><span class="en" style="font-size:.66rem;color:var(--muted)">Guests only</span></div>
+  </div>
+
+  <ol class="terms">
+    {% for a, e in q.terms %}<li>{{ a }}<small>{{ e }}</small></li>{% endfor %}
+    <li>العرض ساري لحد {{ valid_ar }}.<small>This offer is valid until {{ valid_en }}.</small></li>
+  </ol>
+
+  <div class="sign"><span>توقيع واعتماد DHB Stays</span><span>موافقة العميل</span></div>
+
+  <footer class="contact">
+    <div><small>واتساب / تليفون</small><span class="en">{{ q.contact.phone }}</span></div>
+    <div><small>إيميل</small><span class="en">{{ q.contact.email }}</span></div>
+    <div><small>الموقع</small><span class="en">{{ q.contact.web }}</span></div>
+    <div class="addr"><span>{{ q.contact.address_ar }}</span><span class="en">{{ q.contact.address_en }}</span></div>
+  </footer>
+</section>

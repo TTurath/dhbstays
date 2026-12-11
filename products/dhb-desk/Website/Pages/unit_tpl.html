@@ -1,0 +1,292 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+%%CSS%%
+<style>
+/* DHB Stays — single unit page (data comes from #dhb-unit-data, printed by WPCode 6148) */
+.dt .top .bar{background:rgba(20,17,15,.88)}
+.dt .u-top{padding-top:96px}
+body.admin-bar .dt .u-top{padding-top:128px}
+.dt .u-crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);margin-bottom:14px}
+.dt .u-crumb a{color:var(--copper-ink)}
+.dt .u-gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px;border-radius:28px;overflow:hidden;position:relative}
+.dt .u-gal button{position:relative;overflow:hidden;background:var(--paper);padding:0;border:0;cursor:zoom-in}
+.dt .u-gal button:first-child{grid-row:span 2}
+.dt .u-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.dt .u-gal button:hover img{transform:scale(1.04)}
+.dt .u-gal .all{position:absolute;bottom:14px;inset-inline-end:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(251,248,243,.95);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer;border:0}
+@media (max-width:760px){.dt .u-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;grid-template-rows:none;scrollbar-width:none}.dt .u-gal button{flex:0 0 88%;height:260px;scroll-snap-align:start}.dt .u-gal button:first-child{grid-row:auto}.dt .u-gal .all{position:sticky;inset-inline-end:auto;flex:none;align-self:flex-end;margin:0 10px 10px}}
+.dt .u-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:26px}
+@media (max-width:760px){.dt .u-head{grid-template-columns:minmax(0,1fr)}}
+.dt .u-k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-ink)}
+.dt[dir=rtl] .u-k{letter-spacing:0;font-size:14px}
+.dt .u-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.05;margin-top:8px}
+.dt[dir=rtl] .u-h1{font-family:var(--f-ar-display);font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.25}
+.dt .u-h1 small{display:inline-block;font-family:var(--f-body);font-size:.36em;font-weight:500;color:var(--mute);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate;margin-left:12px;vertical-align:middle}
+.dt[dir=rtl] .u-h1 small{margin-left:0;margin-right:12px}
+.dt .u-specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dt .u-specs span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px}
+.dt .u-specs svg,.dt .u-hl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dt .u-free{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#e7f5ec;color:#1d7a4a;font-size:13.5px;font-weight:600;white-space:nowrap}
+.dt .u-free i{width:8px;height:8px;border-radius:50%;background:#2fae6c}
+.dt .u-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+@media (max-width:1000px){.dt .u-main{grid-template-columns:minmax(0,1fr)}}
+.dt .u-sec{padding-block:26px;border-top:1px solid var(--line)}
+.dt .u-sec:first-child{border-top:0;padding-top:0}
+.dt .u-sec h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15;margin-bottom:14px}
+.dt[dir=rtl] .u-sec h2{font-family:var(--f-ar-display);font-weight:500;font-size:clamp(22px,2.6vw,28px)}
+.dt .u-sec p{color:var(--ink-2);font-size:15.5px}
+.dt[dir=rtl] .u-sec p{font-size:16px}
+.dt .u-hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.dt .u-hl{grid-template-columns:minmax(0,1fr)}}
+.dt .u-hl div{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:14.5px}
+.dt .u-hl i{width:38px;height:38px;border-radius:12px;background:var(--copper-wash);color:var(--copper-ink);display:grid;place-items:center;flex:none}
+.dt .u-am{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+@media (max-width:560px){.dt .u-am{grid-template-columns:minmax(0,1fr)}}
+.dt .u-am span{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.dt .u-am span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--copper-2);flex:none}
+.dt .u-am.short span:nth-child(n+11){display:none}
+.dt .u-more{margin-top:14px}
+.dt .u-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.dt .u-rules{grid-template-columns:minmax(0,1fr)}}
+.dt .u-rules div{padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.dt .u-rules small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.dt[dir=rtl] .u-rules small{letter-spacing:0;font-size:13px}
+.dt .u-rules b{font-weight:500;font-size:15px}
+.dt .u-map{border-radius:22px;overflow:hidden;border:1px solid var(--line);height:320px;background:var(--paper);margin-top:14px}
+.dt .u-map iframe{width:100%;height:100%;border:0}
+.dt .u-cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:560px){.dt .u-cal{grid-template-columns:minmax(0,1fr)}}
+.dt .u-cal h4{font-weight:600;font-size:14.5px;margin-bottom:8px}
+.dt .u-cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12.5px;text-align:center}
+.dt .u-cal .g b{font-weight:500;color:var(--mute);font-size:11px}
+.dt .u-cal .g span{padding:7px 0;border-radius:8px;background:#e7f5ec;color:#1d7a4a}
+.dt .u-cal .g span.x{background:var(--sand);color:var(--mute);text-decoration:line-through}
+.dt .u-cal .g span.p{background:transparent;color:#c9bfb2}
+.dt .u-cal .g span.e{background:transparent}
+.dt .u-calnote{font-size:12.5px;color:var(--mute);margin-top:10px}
+/* booking card */
+.dt .u-book{position:sticky;top:96px;background:var(--night);color:var(--cream);border-radius:28px;padding:24px;display:grid;gap:12px}
+body.admin-bar .dt .u-book{top:128px}
+@media (max-width:1000px){.dt .u-book{position:static}}
+.dt .u-book h3{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1}
+.dt[dir=rtl] .u-book h3{font-family:var(--f-ar-display);font-weight:500;font-size:24px}
+.dt .u-book p.s{font-size:13.5px;color:rgba(246,239,230,.7)}
+.dt .u-book .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dt .u-book label{display:grid;gap:5px;font-size:12px;color:rgba(246,239,230,.7)}
+.dt .u-book input,.dt .u-book select{width:100%;font:inherit;font-size:14.5px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(246,239,230,.18);border-radius:12px;padding:11px 12px;outline:none}
+.dt .u-book select option{color:#232220}
+.dt .u-book input:focus,.dt .u-book select:focus{border-color:var(--copper-2)}
+.dt .u-book .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+.dt .u-book .send{width:100%;padding:14px;font-size:15px}
+.dt .u-book .send[aria-busy=true]{opacity:.6;pointer-events:none}
+.dt .u-book .or{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dt .u-book .or a{justify-content:center;padding:11px;font-size:13.5px}
+.dt .u-book .fine{font-size:11.5px;color:rgba(246,239,230,.5)}
+.dt .u-book .lead-ok h3{font-size:26px}
+.dt .u-book .lead-err{font-size:13px;color:#ffb38a}
+.dt .u-mbar{display:none}
+@media (max-width:1000px){.dt footer .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}.dt .u-mbar{display:flex;position:fixed;z-index:44;inset-inline:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:10px;background:rgba(251,248,243,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}.dt .u-mbar a{flex:1;padding:13px}.dt .wa-fab{display:none}}
+/* similar */
+.dt .u-sim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.dt .u-sim{grid-template-columns:minmax(0,1fr)}}
+.dt .u-sim a{display:block;border-radius:22px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:border-color .35s,transform .45s var(--ease)}
+.dt .u-sim a:hover{border-color:var(--copper);transform:translateY(-4px)}
+.dt .u-sim img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dt .u-sim div{padding:14px 18px 18px;display:grid;gap:4px}
+.dt .u-sim small{font-size:12px;color:var(--copper-ink)}
+.dt .u-sim b{font-weight:500;font-size:16.5px}
+.dt .u-sim span{font-size:13px;color:var(--ink-2)}
+/* lightbox */
+.dt .u-lb{position:fixed;inset:0;z-index:200;background:rgba(10,8,7,.96);display:none;flex-direction:column}
+.dt .u-lb.on{display:flex}
+.dt .u-lb .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#fff;font-size:14px}
+.dt .u-lb .bar button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:20px}
+.dt .u-lb .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.dt .u-lb .track figure{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 10px 20px}
+.dt .u-lb .track img{max-width:100%;max-height:calc(100svh - 110px);object-fit:contain;border-radius:10px}
+.dt .u-lb .nav{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;transform:translateY(-50%)}
+.dt .u-lb .prev{inset-inline-start:16px}.dt .u-lb .next{inset-inline-end:16px}
+@media (max-width:760px){.dt .u-lb .nav{display:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
+
+<div class="dt" id="dt" lang="en" dir="ltr">
+  <a class="skip" href="#ubook">Skip to booking</a>
+%%HEADER%%
+  <main id="main">
+  <div class="u-top" id="top"><div class="wrap">
+    <nav class="u-crumb" id="crumb" aria-label="Breadcrumb"></nav>
+    <div class="u-gal" id="gal"></div>
+    <div class="u-head">
+      <div><div class="u-k" id="uK"></div><h1 class="u-h1" id="uH"></h1><div class="u-specs" id="uSpecs"></div></div>
+      <div id="uFree"></div>
+    </div>
+    <div class="u-main">
+      <div>
+        <section class="u-sec" id="about"><h2 data-i="uAbout">About this place</h2><p id="uDesc"></p></section>
+        <section class="u-sec" id="hl"><h2 data-i="uHl">What you get</h2><div class="u-hl" id="uHl"></div></section>
+        <section class="u-sec" id="cal" hidden><h2 data-i="uCal">Availability</h2><div class="u-cal" id="uCal"></div><p class="u-calnote" data-i="uCalN"></p></section>
+        <section class="u-sec" id="am"><h2 data-i="uAm">Amenities</h2><div class="u-am short" id="uAm"></div><button class="pill pill-line u-more" type="button" id="amMore"></button></section>
+        <section class="u-sec" id="rules"><h2 data-i="uRules">Good to know</h2><div class="u-rules" id="uRules"></div></section>
+        <section class="u-sec" id="where"><h2 data-i="uWhere">Where you’ll be</h2><p id="uWhereP"></p><div class="u-map"><iframe id="uMap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+      </div>
+      <aside id="ubook">
+        <form class="u-book" id="leadForm" novalidate>
+          <div id="leadBody" style="display:grid;gap:12px">
+            <h3 data-i="bkH">Request this stay</h3>
+            <p class="s" data-i="bkS">Send your dates. Our reservations team replies on WhatsApp with availability and the direct price.</p>
+            <div class="row2">
+              <label><span data-i="lfIn">Check-in</span><input name="checkin" type="date" id="bIn"></label>
+              <label><span data-i="lfOut">Check-out</span><input name="checkout" type="date" id="bOut"></label>
+            </div>
+            <label><span data-i="lfGuests">Guests</span><select name="guests" id="bG"></select></label>
+            <label><span data-i="lfName">Full name</span><input name="name" required autocomplete="name" maxlength="80"></label>
+            <label><span data-i="lfPhone">WhatsApp number</span><input name="phone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="+20 1xx xxx xxxx" dir="ltr"></label>
+            <input type="hidden" name="type" id="bType"><input type="hidden" name="unit" id="bUnit"><input type="hidden" name="message" id="bMsg">
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="lead-err" id="leadErr" hidden></p>
+            <button class="pill pill-copper send" type="submit" id="leadSend" data-i="lfSend">Send request</button>
+            <div class="or"><a class="pill pill-ghost" id="bWa" href="#" target="_blank" rel="noopener" data-i="waFab">WhatsApp</a><a class="pill pill-ghost" href="tel:+201065390088" data-i="k2">Call</a></div>
+            <span class="fine" data-i="lfFine">We only use your details to answer this request.</span>
+          </div>
+          <div class="lead-ok" id="leadOk" hidden></div>
+        </form>
+      </aside>
+    </div>
+  </div></div>
+
+  <section id="similar"><div class="wrap">
+    <div class="sec-head rv"><h2 data-i="uSim" data-html></h2></div>
+    <div class="u-sim" id="uSim"></div>
+  </div></section>
+  </main>
+%%FOOTER%%
+  <div class="u-mbar" id="mbar"><a class="pill pill-copper" href="#ubook" data-i="bkCta">Request dates</a><a class="pill pill-line" id="mWa" href="#" target="_blank" rel="noopener" data-i="waFab">WhatsApp</a></div>
+  <div class="u-lb" id="lb" role="dialog" aria-modal="true" aria-label="Photos"><div class="bar"><span id="lbN"></span><button type="button" id="lbX" aria-label="Close">×</button></div><div class="track" id="lbT"></div><button class="nav prev" type="button" id="lbP" aria-label="Previous">‹</button><button class="nav next" type="button" id="lbNx" aria-label="Next">›</button></div>
+</div>
+
+<script src="%%LIB%%gsap.min.js"></script>
+<script src="%%LIB%%ScrollTrigger.min.js"></script>
+<script src="%%LENIS%%lenis.min.js"></script>
+<script>
+(function(){
+const root=document.getElementById('dt'); if(!root) return;
+const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', AV_URL='%%AVURL%%', LIST_URL='%%LISTURL%%', UNITS=%%UNITS%%, PAGE_TYPE='unit';
+const dEl=document.getElementById('dhb-unit-data');const U=dEl?JSON.parse(dEl.textContent):%%UNITSNAP%%;if(!U)return;
+%%JS_LOCS%%
+%%JS_T%%
+const T=Object.assign({},BASE_T,{
+ allP:['All properties','كل الوحدات'], uAbout:['About this place','عن الوحدة'], uHl:['What you get','ما ستحصل عليه'], uCal:['Availability','التوافر'],
+ uCalN:['Live from our booking calendar. Crossed days are taken; we confirm every request on WhatsApp.','من تقويم الحجوزات مباشرة. الأيام المشطوبة محجوزة، ونؤكد كل طلب عبر واتساب.'],
+ uAm:['Amenities','المرافق والتجهيزات'], amAll:['Show all {n} amenities','اعرض كل المرافق ({n})'], amLess:['Show fewer','اعرض أقل'],
+ uRules:['Good to know','معلومات مهمة'], rIn:['Check in','تسجيل الوصول'], rOut:['Check out','تسجيل المغادرة'], rSmoke:['Smoking','التدخين'], rSmokeV:['Not allowed inside','غير مسموح داخل الوحدة'], rParty:['Parties','الحفلات'], rPartyV:['Not allowed','غير مسموح بها'],
+ uWhere:['Where you’ll be','الموقع'], uSim:['You may <em>also like</em>','وحدات <em>قد تعجبك</em>'],
+ bkH:['Request this stay','اطلب هذه الإقامة'], bkS:['Send your dates. Our reservations team replies on WhatsApp with availability and the direct price.','أرسل تواريخك، وسيرد عليك فريق الحجوزات عبر واتساب بالتوافر والسعر المباشر.'], bkCta:['Request dates','اطلب التواريخ'],
+ freeT:['Free tonight','متاحة الليلة'], photos:['Show all {n} photos','اعرض كل الصور ({n})'],
+ guests:['guests','ضيوف'], g1:['guest','ضيف'], bedsL:['bedrooms','غرف نوم'], bed1:['bedroom','غرفة نوم'], bathsL:['baths','حمامات'], bath1:['bath','حمام'], bedN:['beds','أسرّة'], bedN1:['bed','سرير'],
+ nStudio:['Studio','استوديو'], n1br:['One bedroom apartment','شقة بغرفة نوم'], n2br:['Two bedroom apartment','شقة بغرفتي نوم'],
+ bldg:['Building','المبنى']
+});
+const AM_AR={'6-seater dining table':'طاولة طعام لستة أشخاص','Air conditioning':'تكييف','Bathtub':'حوض استحمام','Bed linens':'مفارش سرير','Bidet':'شطاف','Board games':'ألعاب لوحية','Body soap':'صابون للجسم','Books and reading material':'كتب ومواد للقراءة','Branded DHB Stays towels':'مناشف DHB Stays','Building staff':'فريق عمل في المبنى','Carbon monoxide alarm':'جهاز إنذار أول أكسيد الكربون','Cleaning available during stay':'تنظيف متاح أثناء الإقامة','Cleaning products':'مواد تنظيف','Close to the Pyramids of Giza':'بالقرب من أهرامات الجيزة','Clothing storage':'مساحة لتخزين الملابس','Clothing storage: closet':'خزانة ملابس','Conditioner':'بلسم','Cooking basics':'أساسيات الطهي','Dedicated entrance hallway':'مدخل خاص','Dedicated workspace':'مساحة عمل مخصصة','Dishes and silverware':'أطباق وأدوات مائدة','Elevator':'مصعد','Ethernet connection':'اتصال إنترنت سلكي','Exterior security cameras on property':'كاميرات مراقبة خارجية','Extra pillows and blankets':'وسائد وبطانيات إضافية','Fire extinguisher':'طفاية حريق','Fire pit':'موقد نار خارجي','First aid kit':'حقيبة إسعافات أولية','Free parking on premises':'موقف سيارات مجاني','Free street parking':'موقف مجاني في الشارع','Fully equipped kitchen':'مطبخ مجهز بالكامل','Hair dryer':'مجفف شعر','Hangers':'شماعات','Heating':'تدفئة','Hot water':'مياه ساخنة','Hot water kettle':'غلاية مياه','Iron':'مكواة','King-size beds':'أسرّة كبيرة (كينج)','Kitchen':'مطبخ','Kitchenette':'مطبخ صغير','L-shaped sectional sofa':'كنبة على شكل حرف L','LED ambient ceiling lighting':'إضاءة سقف LED هادئة','LED backlit mirrors':'مرايا بإضاءة LED','Laundromat nearby':'مغسلة قريبة','Long term stays allowed':'متاحة للإقامات الطويلة','Luggage dropoff allowed':'حفظ الأمتعة متاح','Microwave':'ميكروويف','Mini fridge':'ثلاجة صغيرة','Near the Grand Egyptian Museum':'بالقرب من المتحف المصري الكبير','Oven':'فرن','Paid parking on premises':'موقف سيارات مدفوع','Premium bed linens':'مفارش سرير فاخرة','Refrigerator':'ثلاجة','Room-darkening shades':'ستائر معتمة','Self check-in':'تسجيل وصول ذاتي','Shampoo':'شامبو','Shampoo & body wash':'شامبو وصابون للجسم','Shared pool':'حمام سباحة مشترك','Shower gel':'جل استحمام','Smart TV':'تلفاز ذكي','Smart TV with streaming apps':'تلفاز ذكي بتطبيقات البث','Smoke alarm':'جهاز إنذار دخان','Stove':'موقد','Stove / cooktop':'موقد طهي','TV':'تلفاز','Trash compactor':'ضاغطة نفايات','Twin beds':'سريران منفصلان','Walk-in rain shower':'دُش مطري','Wardrobe / closet':'خزانة ملابس','Washer':'غسالة','Wifi':'واي فاي'};
+const HIDE_AM=/smoking allowed/i;
+const HL=[[/wifi/i,'<path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/>'],[/air condition/i,'<path d="M3 6h18v6H3zM7 16v2M12 16v4M17 16v2"/>'],[/smart tv|^tv$/i,'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>'],[/kitchen|kitchenette/i,'<path d="M4 3h16v18H4zM4 9h16M8 6h.01M12 6h.01"/>'],[/self check/i,'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>'],[/workspace/i,'<path d="M4 18h16M6 18V8h12v10M9 21h6"/>'],[/rain shower|bathtub/i,'<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 3.5-1.3"/>'],[/elevator/i,'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/>'],[/washer/i,'<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13" r="4.5"/>'],[/cleaning available/i,'<path d="M5 21l4-9 6 6-9 4zM14 10l6-6"/>']];
+%%JS_CORE%%
+const AREA={'downtown-marouf-cairo':'downtown','nile-corniche-boulaq':'stregis','giza-pyramids-hadayek-alahram':'pyramids','nile-corniche-maadi':'maadi'};
+const locOf=l=>{for(const a of l.area||[])if(AREA[a])return AREA[a];const s=(l.title+' '+l.link).toLowerCase();return /regis/.test(s)?'stregis':/pyramid|ahram/.test(s)?'pyramids':/maadi/.test(s)?'maadi':'downtown'};
+const typeOf=(l,loc)=>{if(loc==='pyramids'||(l.act||[]).includes('entire-villa'))return'villa';if(loc==='stregis')return'suite';if((l.act||[]).includes('2-br'))return'2br';if((l.act||[]).includes('1-br'))return'1br';if((l.act||[]).includes('studio'))return'studio';return l.beds>=2?'2br':'1br'};
+function nameOf(l){const loc=l._loc,ty=l._type;
+  if(ty==='studio')return t('nStudio');if(ty==='1br'&&loc==='downtown')return t('n1br');if(ty==='2br')return t('n2br');
+  if(loc==='stregis')return L==='ar'?(l.beds>=3?'جناح بثلاث غرف نوم':'جناح بغرفة نوم'):(l.beds>=3?'Three bedroom suite':'One bedroom suite');
+  if(loc==='pyramids')return L==='ar'?'فيلا بإطلالة على الأهرامات':'Pyramids view villa';
+  if(loc==='maadi')return L==='ar'?'شقة بغرفة نوم في هيلتون المعادي':'Hilton Maadi one bedroom';
+  return l.title.replace(/^DHB STAYS\s*\|\s*/i,'')}
+U._loc=locOf(U);U._type=typeOf(U,U._loc);
+const LOC=LOCS.find(x=>x.id===U._loc);
+const bedsN=(()=>{const m=/(\d+)\s*Beds?/i.exec(U.bedsLabel||'');return m?+m[1]:0})();
+const pl=(n,one,many)=>n+' '+(n===1?t(one):t(many));
+const IC={g:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/>',b:'<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>',w:'<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 3.5-1.3M6 19l-1 2M18 19l1 2"/>',bd:'<path d="M2 18V8M2 13h20v5M22 18v-3a3 3 0 0 0-3-3H10v1M6 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>'};
+function descOf(){const g=U.guests||2,b=U.code?U.code[0]:'';
+  const D={
+   studio:['A serviced studio in Building '+b+' of DHB Stays Downtown, a few minutes’ walk from Tahrir Square and the Egyptian Museum. It sleeps '+g+' guests, with '+(bedsN>1?bedsN+' beds':'a bed')+', a private bathroom and a kitchenette corner, and our reception team, café and drivers are one message away.','استوديو فندقي في المبنى '+b+' من DHB Stays وسط البلد، على بُعد دقائق سيرًا من ميدان التحرير والمتحف المصري. يتسع لـ'+g+' '+(g>=3&&g<=10?'ضيوف':'ضيف')+'، ويضم '+(bedsN>1?bedsN+' أسرّة':'سريرًا')+' وحمامًا خاصًا وركن مطبخ، وفريق الاستقبال والمطعم والسائقون على بُعد رسالة.'],
+   '1br':['A one bedroom serviced apartment in Building '+b+' of DHB Stays Downtown, with a separate living area, a kitchen and a private bathroom. It sleeps '+g+' guests, a short walk from Tahrir Square and the Egyptian Museum.','شقة فندقية بغرفة نوم في المبنى '+b+' من DHB Stays وسط البلد، مع صالة منفصلة ومطبخ وحمام خاص. تتسع لـ'+g+' '+(g>=3&&g<=10?'ضيوف':'ضيف')+'، على بُعد خطوات من ميدان التحرير والمتحف المصري.'],
+   '2br':['A two bedroom serviced apartment in Building '+b+' of DHB Stays Downtown, made for families and small groups: two bedrooms, a living area and a kitchen, for up to '+g+' guests.','شقة فندقية بغرفتي نوم في المبنى '+b+' من DHB Stays وسط البلد، مناسبة للعائلات والمجموعات الصغيرة: غرفتا نوم وصالة ومطبخ، وتتسع حتى '+g+' ضيوف.'],
+   suite:['A '+(U.beds>=3?'three':'one')+' bedroom suite inside the St. Regis towers on the Nile Corniche, with partial Nile views and hotel facilities, for up to '+g+' guests.','جناح '+(U.beds>=3?'بثلاث غرف نوم':'بغرفة نوم')+' داخل أبراج سانت ريجيس على كورنيش النيل، بإطلالة جزئية على النيل ومرافق فندقية، ويتسع حتى '+g+' ضيوف.'],
+   villa:['A private three bedroom villa in Hadayek Al-Ahram with views towards the Giza Pyramids, for up to '+g+' guests, minutes from the Pyramids and the Grand Egyptian Museum.','فيلا خاصة بثلاث غرف نوم في حدائق الأهرام بإطلالة نحو أهرامات الجيزة، تتسع حتى '+g+' ضيوف، على بُعد دقائق من الأهرامات والمتحف المصري الكبير.']};
+  if(U._loc==='maadi')return L==='ar'?'شقة بغرفة نوم داخل هيلتون المعادي على كورنيش النيل، مع شرفة مطلة على النيل، وتتسع حتى '+g+' ضيوف.':'A one bedroom apartment inside the Hilton Maadi residence on the Nile Corniche, with a balcony over the Nile, for up to '+g+' guests.';
+  const d=D[U._type]||D['1br'];return d[li()]}
+const WHERE={downtown:['43 Abd El-Hameed Saeed St, Marouf, Downtown Cairo. About 7 minutes on foot to the Egyptian Museum and Tahrir Square.','43 شارع عبد الحميد سعيد، معروف، وسط البلد. نحو 7 دقائق سيرًا إلى المتحف المصري وميدان التحرير.'],
+ stregis:['St. Regis towers, Nile Corniche, Boulaq. On the river, close to Zamalek and Downtown.','أبراج سانت ريجيس، كورنيش النيل، بولاق. على النيل، بالقرب من الزمالك ووسط البلد.'],
+ pyramids:['Hadayek Al-Ahram, Giza. Minutes from the Giza Pyramids and the Grand Egyptian Museum.','حدائق الأهرام، الجيزة. على بُعد دقائق من أهرامات الجيزة والمتحف المصري الكبير.'],
+ maadi:['Hilton Maadi, Nile Corniche, Maadi. A quiet riverside district in south Cairo.','هيلتون المعادي، كورنيش النيل، المعادي. حي هادئ على النيل جنوب القاهرة.']};
+let AVJ=null,AMOPEN=false;
+const amName=a=>L==='ar'&&AM_AR[a]?AM_AR[a]:a;
+function freeTonight(){if(!AVJ||!U.code)return null;const k=ymd(new Date());return !bookedSet().has(k)}
+function bookedSet(){const st=new Set();if(!AVJ||!U.code)return st;const ex=rs=>(rs||[]).forEach(r=>{for(let d=parse(r[0]);d<=parse(r[1]);d.setDate(d.getDate()+1))st.add(ymd(d))});const kw=AVJ.kw&&AVJ.kw[U.code];if(kw)ex(kw.b);if(AVJ.units&&AVJ.units[U.code])ex(AVJ.units[U.code]);return st}
+function renderCal(){if(!AVJ||!U.code||!(AVJ.units&&AVJ.units[U.code]||AVJ.kw&&AVJ.kw[U.code])){$('#cal').hidden=true;return}$('#cal').hidden=false;
+  const bs=bookedSet(),now=new Date(),loc=L==='ar'?'ar-EG-u-nu-latn':'en-GB',wd=L==='ar'?['ن','ث','ر','خ','ج','س','ح']:['M','T','W','T','F','S','S'];let h='';
+  for(let mo=0;mo<2;mo++){const f=new Date(now.getFullYear(),now.getMonth()+mo,1),days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),off=(f.getDay()+6)%7;
+    h+='<div><h4>'+new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(f)+'</h4><div class="g">'+wd.map(x=>'<b>'+x+'</b>').join('')+'<span class="e"></span>'.repeat(off);
+    for(let d=1;d<=days;d++){const dt=new Date(f.getFullYear(),f.getMonth(),d),k=ymd(dt),past=dt<new Date(now.getFullYear(),now.getMonth(),now.getDate());h+='<span class="'+(past?'p':bs.has(k)?'x':'')+'">'+d+'</span>'}
+    h+='</div></div>'}
+  $('#uCal').innerHTML=h}
+function render(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(!v)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  $('#lang').textContent=L==='ar'?'English':'العربية';
+  const nm=nameOf(U);
+  $('#crumb').innerHTML='<a href="https://dhbstays.net/properties/">'+t('allP')+'</a><span>›</span><a href="https://dhbstays.net/properties/?loc='+U._loc+'">'+LOC.name[li()]+'</a>';
+  const G=U.gallery||[];
+  $('#gal').innerHTML=G.slice(0,5).map((g,i)=>'<button type="button" data-ph="'+i+'"><img src="'+(i?g[1]:g[0])+'" alt="'+nm.replace(/"/g,'')+(U.code?' '+U.code:'')+' — DHB Stays, photo '+(i+1)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+' decoding="async"></button>').join('')+(G.length>5?'<button class="all" type="button" data-ph="0">'+t('photos').replace('{n}',G.length)+'</button>':'');
+  $('#uK').textContent=LOC.k[li()];
+  $('#uH').innerHTML=nm+(U.code?'<small>'+U.code+'</small>':'');
+  $('#uSpecs').innerHTML='<span><svg viewBox="0 0 24 24">'+IC.g+'</svg>'+pl(U.guests||2,'g1','guests')+'</span>'+(U._type!=='studio'&&U.beds?'<span><svg viewBox="0 0 24 24">'+IC.b+'</svg>'+pl(U.beds,'bed1','bedsL')+'</span>':'')+(bedsN?'<span><svg viewBox="0 0 24 24">'+IC.bd+'</svg>'+pl(bedsN,'bedN1','bedN')+'</span>':'')+(U.baths?'<span><svg viewBox="0 0 24 24">'+IC.w+'</svg>'+pl(U.baths,'bath1','bathsL')+'</span>':'')+(U.code?'<span>'+t('bldg')+' '+U.code[0]+'</span>':'');
+  const ft=freeTonight();$('#uFree').innerHTML=ft?'<span class="u-free"><i></i>'+t('freeT')+'</span>':'';
+  $('#uDesc').textContent=descOf();
+  const AM=(U.features||[]).filter(a=>!HIDE_AM.test(a));
+  const hl=[];HL.forEach(h=>{const a=AM.find(x=>h[0].test(x));if(a&&hl.length<6)hl.push('<div><i><svg viewBox="0 0 24 24">'+h[1]+'</svg></i>'+amName(a)+'</div>')});
+  $('#hl').hidden=!hl.length;$('#uHl').innerHTML=hl.join('');
+  $('#am').hidden=!AM.length;$('#uAm').innerHTML=AM.map(a=>'<span>'+amName(a)+'</span>').join('');$('#uAm').classList.toggle('short',!AMOPEN);
+  $('#amMore').hidden=AM.length<=10;$('#amMore').textContent=AMOPEN?t('amLess'):t('amAll').replace('{n}',AM.length);
+  const hm=s=>{const m=/(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(s||'');if(!m)return s||'';if(L!=='ar')return m[1]+':'+m[2]+' '+m[3].toUpperCase();const pm=/pm/i.test(m[3]);return m[1]+':'+m[2]+(pm?(+m[1]>=5&&+m[1]<12?' مساءً':' عصرًا'):' صباحًا').replace(' عصرًا',+m[1]===12?' ظهرًا':' عصرًا')};
+  $('#uRules').innerHTML=(U.checkin?'<div><small>'+t('rIn')+'</small><b>'+(L==='ar'?'بعد الساعة ':'After ')+hm(U.checkin)+'</b></div>':'')+(U.checkout?'<div><small>'+t('rOut')+'</small><b>'+(L==='ar'?'قبل الساعة ':'Before ')+hm(U.checkout)+'</b></div>':'')+'<div><small>'+t('rSmoke')+'</small><b>'+t('rSmokeV')+'</b></div><div><small>'+t('rParty')+'</small><b>'+t('rPartyV')+'</b></div>';
+  $('#uWhereP').textContent=WHERE[U._loc][li()];
+  const mf=$('#uMap'),src='https://maps.google.com/maps?q='+(U._loc==='downtown'?'30.0516531,31.2370675':U.lat+','+U.lng)+'&z=15&hl='+(L==='ar'?'ar':'en')+'&output=embed';if(U.lat&&mf.getAttribute('src')!==src)mf.setAttribute('src',src);
+  const gs=$('#bG'),gv=gs.value;gs.innerHTML=Array.from({length:Math.max(1,U.guests||2)},(_,i)=>'<option'+(i===1||(U.guests===1&&i===0)?' selected':'')+'>'+(i+1)+'</option>').join('');if(gv)gs.value=gv;
+  $('#bType').value=U._loc;$('#bUnit').value=(U.code||nm)+' (#'+U.id+')';
+  const hi=(L==='ar'?'مرحبًا DHB Stays، أود الاستفسار عن '+nm+(U.code?' '+U.code:'')+' في '+LOC.name[1]+'.':'Hello DHB Stays, I would like to ask about the '+nm+(U.code?' '+U.code:'')+' in '+LOC.name[0]+'.');
+  $('#bWa').href=waLink(hi);$('#mWa').href=waLink(hi);
+  $('#lbT').innerHTML=G.map((g,i)=>'<figure><img src="'+g[0]+'" alt="" loading="lazy" decoding="async"></figure>').join('');
+  renderCal();renderSim();
+%%NAV_RENDER%%
+}
+let LIST=null;
+function renderSim(){if(!LIST){$('#similar').hidden=true;return}const others=LIST.filter(l=>l.id!==U.id).map(l=>{l._loc=locOf(l);l._type=typeOf(l,l._loc);return l});
+  const pick=others.filter(l=>l._loc===U._loc&&l._type===U._type).concat(others.filter(l=>l._loc===U._loc&&l._type!==U._type)).concat(others.filter(l=>l._loc!==U._loc)).slice(0,3);
+  $('#similar').hidden=!pick.length;
+  $('#uSim').innerHTML=pick.map(l=>{const lc=LOCS.find(x=>x.id===l._loc);return '<a href="'+l.link+'">'+(l.img?'<img src="'+l.img+'" alt="" loading="lazy" decoding="async">':'')+'<div><small>'+lc.name[li()]+'</small><b>'+nameOf(l)+(l.code?' · '+l.code:'')+'</b><span>'+pl(l.guests||2,'g1','guests')+'</span></div></a>'}).join('')}
+/* gallery lightbox */
+const lb=$('#lb'),lbT=$('#lbT');let lbI=0;
+const lbGo=i=>{const n=(U.gallery||[]).length;lbI=(i+n)%n;lbT.scrollTo({left:lbT.clientWidth*lbI*(root.dir==='rtl'?-1:1),behavior:'instant'});$('#lbN').textContent=(lbI+1)+' / '+n};
+root.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){lb.classList.add('on');document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>lbGo(+b.dataset.ph));track('gallery_open',{item_id:U.code||String(U.id)});return}
+  if(e.target.closest('#amMore')){AMOPEN=!AMOPEN;render()}});
+const lbClose=()=>{lb.classList.remove('on');document.documentElement.style.overflow=''};
+$('#lbX').onclick=lbClose;$('#lbP').onclick=()=>lbGo(lbI-1);$('#lbNx').onclick=()=>lbGo(lbI+1);
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbGo(lbI+(root.dir==='rtl'?-1:1));if(e.key==='ArrowLeft')lbGo(lbI+(root.dir==='rtl'?1:-1))});
+lbT.addEventListener('scroll',()=>{const i=Math.round(Math.abs(lbT.scrollLeft)/lbT.clientWidth);if(i!==lbI){lbI=i;$('#lbN').textContent=(i+1)+' / '+(U.gallery||[]).length}},{passive:true});
+/* booking dates */
+const td=ymd(new Date());$('#bIn').min=td;$('#bOut').min=td;
+$('#bIn').addEventListener('change',()=>{const a=parse($('#bIn').value);if(a){const n=new Date(a);n.setDate(n.getDate()+1);$('#bOut').min=ymd(n);if(!$('#bOut').value||$('#bOut').value<=$('#bIn').value)$('#bOut').value=ymd(n)}});
+%%NAV_BEH%%
+%%LEAD%%
+render();
+track('view_item',{item_id:U.code||String(U.id),location:U._loc,unit_type:U._type});
+fetch(LIST_URL,{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{LIST=j&&j.listings?j.listings:null;renderSim()});
+if(AV_URL&&U.code)fetch(AV_URL,{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{AVJ=j;render()}).catch(()=>{});
+%%MOTION_BASE%%
+gsap.from('.u-gal',{opacity:0,y:20,duration:.9,ease:'power3.out'});
+ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+})();
+</script>
