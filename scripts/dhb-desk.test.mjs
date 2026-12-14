@@ -59,3 +59,43 @@ test('php snippets parse', { skip: !has('php') && 'php not installed' }, () => {
     assert.equal(r.status, 0, `${relative(ROOT, f)}: ${r.stdout}${r.stderr}`);
   }
 });
+
+// Availability page: the pure logic between /*AVCORE*/ markers in Pages/availability_tpl.html.
+function loadAvCore() {
+  const tpl = readFileSync(join(ROOT, 'Website/Pages/availability_tpl.html'), 'utf8');
+  const core = tpl.slice(tpl.indexOf('/*AVCORE*/'), tpl.indexOf('/*/AVCORE*/'));
+  assert.ok(core.length > 100, 'AVCORE block not found');
+  return new Function(core + '\nreturn {makeAV, groupsOf, countGroups, dkey, parseD};')();
+}
+
+test('availability: Kwentra wins where it covers a night, website calendar otherwise, else unknown', () => {
+  const { makeAV, parseD } = loadAvCore();
+  const av = makeAV({
+    units: { 'G-102': [['2027-01-02', '2027-01-02']], 'G-103': [['2027-01-01', '2027-01-03']] },
+    kw: { 'G-103': { c: [['2027-01-01', '2027-01-31']], b: [] }, 'G-104': { c: [['2027-01-01', '2027-01-31']], b: [['2027-01-03', '2027-01-03']] } },
+  });
+  const a = parseD('2027-01-01'), b = parseD('2027-01-03'); // nights of 1 and 2 Jan
+  assert.equal(av.status('G-102', a, b), 'booked'); // website calendar books 2 Jan
+  assert.equal(av.status('G-103', a, b), 'free'); // Kwentra says free, overrides website calendar
+  assert.equal(av.status('G-104', a, b), 'free'); // booked night 3 Jan is the check-out day, not a night
+  assert.equal(av.status('G-104', a, parseD('2027-01-04')), 'booked');
+  assert.equal(av.status('B-307', a, b), 'unknown'); // no data at all
+});
+
+test('availability: groups cover all 44 units and split luxury studios only when balcony codes are set', () => {
+  const { groupsOf } = loadAvCore();
+  const units = JSON.parse(readFileSync(join(ROOT, 'Website/Downtown Page/units.json'), 'utf8'));
+  const one = groupsOf(units, []);
+  assert.deepEqual(one.map((g) => g.id), ['studio', 'lux', '1br', '2br']);
+  assert.equal(one.reduce((n, g) => n + g.units.length, 0), units.length);
+  const two = groupsOf(units, ['B-307', 'B-308']);
+  assert.deepEqual(two.map((g) => [g.id, g.units.length]), [['studio', 11], ['luxB', 2], ['luxN', 9], ['1br', 16], ['2br', 6]]);
+});
+
+test('availability: counts free, booked and unknown units per group', () => {
+  const { makeAV, groupsOf, countGroups, parseD } = loadAvCore();
+  const units = [['G-102', 'studio'], ['G-103', 'studio'], ['G-302', 'studio']];
+  const av = makeAV({ units: { 'G-102': [] }, kw: { 'G-103': { c: [['2027-01-01', '2027-01-09']], b: [['2027-01-01', '2027-01-01']] } } });
+  const [r] = countGroups(groupsOf(units, []), av, parseD('2027-01-01'), parseD('2027-01-02'));
+  assert.deepEqual([r.free, r.booked, r.unknown], [['G-102'], ['G-103'], ['G-302']]);
+});
