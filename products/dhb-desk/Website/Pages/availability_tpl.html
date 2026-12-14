@@ -137,8 +137,9 @@ function countGroups(groups,av,a,b){
   return groups.map(g=>{const r={id:g.id,name:g.name,total:g.units.length,free:[],booked:[],unknown:[]};
     g.units.forEach(c=>r[av.status(c,a,b)].push(c));return r});
 }
-/* Kwentra online booking engine (same link its form widget opens). KW_BOOK=false hides the Book now button. */
-const KW_BOOK=true, KW_COMPANY='323', KW_URL='https://manage.kwentra.com/reservation/online/#/filter?';
+/* Kwentra online booking engine (same link its form widget opens). KW_BOOK=false hides the Book now button:
+   off until Kwentra Online Booking returns rooms (it returned none on 14 Dec 2026). */
+const KW_BOOK=false, KW_COMPANY='323', KW_URL='https://manage.kwentra.com/reservation/online/#/filter?';
 function obLink(a,b,lang,adults){const dmy=d=>pad2(d.getDate())+'-'+pad2(d.getMonth()+1)+'-'+d.getFullYear();
   const q=[['arrival',dmy(a)],['departure',dmy(b)],['selling_type','rooms'],['selling_types','Rooms'],
     ['rooms_info',JSON.stringify([{id:0,adults:adults||1,children:0,children_ages:[]}])],['promo',''],['voucher',''],['profile_id',''],
