@@ -26,6 +26,9 @@
 .dt .avt .big b{font-size:52px;line-height:1;font-weight:500;color:var(--ink)}
 .dt .avt .big span{font-size:14px;color:var(--ink-2)}
 .dt .avt.none .big b{color:var(--mute)}
+.dt .avt .big:has(b.req){display:grid;gap:4px}
+.dt .avt .big b.req{font-family:var(--f-display);font-size:30px;line-height:36px;font-weight:600;white-space:nowrap;color:var(--copper-ink)}
+.dt[dir=rtl] .avt .big b.req{font-family:var(--f-ar-display);font-size:28px;line-height:36px}
 .dt .avt .meter{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .dt .avt .meter i{display:block;height:100%;background:var(--tc)}
 .dt .avt small{font-size:13px;color:var(--ink-2)}
@@ -90,6 +93,7 @@ const T=Object.assign({},BASE_T,{
  avIn:['Check-in','الوصول'], avOut:['Check-out','المغادرة'], qTonight:['Tonight','الليلة'], qWeekend:['This weekend','نهاية الأسبوع'], qWeek:['Next 7 nights','7 ليالٍ قادمة'],
  avFree:['free','متاحة'], avOf:['of {n} units','من {n} وحدة'], avNights:['{n} nights','{n} ليالٍ'], avNight1:['1 night','ليلة واحدة'],
  avAsk:['{n} more on request','{n} وحدة أخرى عند الطلب'], avNone:['Fully booked for these dates','محجوز بالكامل في هذه التواريخ'],
+ avReq:['On request','عند الطلب'], avReqP:['Message us and reception checks these dates for you.','راسلنا وسيتأكد الاستقبال من هذه التواريخ لك.'],
  avBook:['Request on WhatsApp','اطلب عبر واتساب'], avBookNow:['Book now','احجز الآن'], avWaShort:['WhatsApp','واتساب'], avAskBtn:['Ask on WhatsApp','اسأل عبر واتساب'],
  avBad:['Check-out must be after check-in.','تاريخ المغادرة لازم يكون بعد الوصول.'],
  avLoading:['Loading live availability…','جارٍ تحميل الإتاحة…'],
@@ -168,6 +172,11 @@ function draw(){
   if(S.mode!=='live'){$('#avTypes').innerHTML=groups.map(g=>'<article class="avt" style="--tc:'+TC[g.id]+'"><h3>'+t(g.name)+'</h3><a class="pill pill-copper" href="'+waFor(t(g.name))+'" target="_blank" rel="noopener">'+t('avAskBtn')+'</a></article>').join('');return}
   const rows=countGroups(groups,S.av,S.a,S.b),n=Math.round((S.b-S.a)/864e5);
   $('#avTypes').innerHTML=rows.map(r=>{const f=r.free.length,k=r.unknown.length,name=t(r.name);
+    /* no live data for any unit of this type (e.g. Lux not mapped in Kwentra yet): say "on request", never a grey "0 free" */
+    if(!f&&k===r.total)return '<article class="avt" style="--tc:'+TC[r.id]+'"><h3>'+name+'</h3>'+
+      '<div class="big"><b class="req">'+t('avReq')+'</b><span>'+t('avOf').replace('{n}',r.total)+'</span></div>'+
+      '<small class="ask">'+t('avReqP')+'</small>'+
+      '<a class="pill pill-copper" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t('avAskBtn')+'</a></article>';
     return '<article class="avt'+(f?'':' none')+'" style="--tc:'+TC[r.id]+'"><h3>'+name+'</h3>'+
       '<div class="big"><b>'+f+'</b><span>'+t('avFree')+' · '+t('avOf').replace('{n}',r.total)+'</span></div>'+
       '<div class="meter"><i style="width:'+Math.round(100*f/r.total)+'%"></i></div>'+

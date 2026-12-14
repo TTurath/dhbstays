@@ -57,7 +57,8 @@ if ( ! function_exists( 'dhb_props_takeover' ) ) {
 	function dhb_props_takeover() {
 		if ( ! is_post_type_archive( 'estate_property' ) || is_search() ) { return false; }
 		// keep the old WP Rentals archive for its own search / filter URLs
-		$ok = array( 'loc', 'type', 'g', 'lang', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'nc' );
+		$ok = array( 'loc', 'type', 'g', 'lang', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid', 'fbclid', 'nc',
+			'srsltid', 'gad_source', 'gad_campaignid', 'gbraid', 'wbraid', 'msclkid', 'ttclid', 'twclid', 'igshid', '_gl', 'ref' ); // ad / Google click tags (14 Dec 2026)
 		foreach ( array_keys( $_GET ) as $k ) { if ( ! in_array( $k, $ok, true ) ) { return false; } }
 		$p = get_post( DHB_PROPS_PAGE );
 		return ( $p && 'page' === $p->post_type ) ? $p : false;

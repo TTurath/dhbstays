@@ -40,7 +40,7 @@ def build(fonts, lib, lenis, out, wrap=None, avurl=LIVE, avsnap="null", img="img
         # even inside <script> (e.g. "i<n … a&&b … '<rect …>'"), which breaks the JS.
         # So inline scripts ship as base64 (no "<" or "&") and are decoded + run in the browser.
         import re, base64
-        s = ssr(s, "heroT")
+        s = ssr(s, "heroT", hero_words=True)
         loader = ('<script>(function(){var b=atob("%s"),u=new Uint8Array(b.length);'
                   'for(var i=0;i!==b.length;i++)u[i]=b.charCodeAt(i);(0,eval)(new TextDecoder().decode(u))})()</script>')
         s = re.sub(r"<script>(.*?)</script>",

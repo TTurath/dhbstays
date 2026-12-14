@@ -1,10 +1,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap">
 <style>
 /* DHB Stays — Downtown Cairo (Marouf) location page. Same design system as /menu/ and /dhb-services/. Structure phase: no photos. */
-@font-face{font-family:"PP-Pangaia";src:url("%%FONTS%%PPPangaia-Ultralight.woff") format("woff");font-weight:200;font-display:swap}
-@font-face{font-family:"PP-Pangaia";src:url("%%FONTS%%PPPangaia-Medium.woff") format("woff");font-weight:500;font-display:swap}
 :root{
   --sand:#F3EEE6;--paper:#FBF8F3;--ink:#232220;--ink-2:#5D6475;--mute:#8D8478;--line:#E3DACD;
   --copper:#DA7535;--copper-2:#E19463;--copper-ink:#A9561F;--copper-wash:rgba(218,117,53,.10);
@@ -524,6 +522,62 @@ body.admin-bar .dt .bbar{top:32px}
 
 .dt.js .rv{opacity:0;transform:translateY(32px)}
 @media (prefers-reduced-motion:reduce){.dt .marquee .track{animation:none}.dt.js .rv{opacity:1;transform:none}}
+
+/* ===== landing-page-design spec layer (14 Dec 2026): one typeface (Poppins; Tajawal for Arabic script), no italics,
+   named text styles on the Tailwind scale, flat backgrounds, 44px touch targets. Remove this block to roll back. */
+.dt{--f-display:var(--f-body);--f-ar-display:var(--f-ar);line-height:1.5}
+.dt[dir=rtl]{--f-display:var(--f-ar)}
+.dt em,.dt i,.dt .amap .lbl-nile{font-style:normal}
+/* hero: flat background, Heading 1 with the dark theme text gradient */
+.dt .hero{background:var(--night)}
+.dt .hero .grid{background-image:none}
+.dt .hero h1,.dt[dir=rtl] .hero h1{font-weight:600;font-size:60px;line-height:60px;letter-spacing:-.01em;max-width:680px}
+.dt .hero h1 .w>span{background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.dt .hero h1 em{color:var(--copper-2);-webkit-text-fill-color:var(--copper-2);font-weight:600}
+.dt .hero .sub{max-width:680px;font-size:16px;line-height:24px;font-weight:400}
+.dt .stat b{font-weight:600;font-size:48px;line-height:48px}
+.dt .stat span{font-size:12px;line-height:16px}
+/* Heading 2, captions, titles */
+.dt h2,.dt[dir=rtl] h2{font-weight:600;font-size:48px;line-height:48px;letter-spacing:-.01em}
+.dt h2 em{font-weight:600}
+.dt .sec-num{font-family:var(--f-body);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.12em}
+.dt[dir=rtl] .sec-num{font-family:var(--f-ar);letter-spacing:0}
+.dt .alt-d,.dt[dir=rtl] .alt-d{font-size:20px;line-height:28px;font-weight:500}
+.dt .tc-alt,.dt[dir=rtl] .tc-alt{font-size:18px;line-height:28px;font-weight:500}
+.dt .lead{font-size:16px;line-height:24px;font-weight:400}
+.dt .tc-name{font-weight:600;font-size:30px;line-height:36px}
+.dt .nights b{font-weight:600;font-size:60px;line-height:60px}
+.dt .meter b{font-weight:600;font-size:30px;line-height:36px}
+.dt .mcard h4,.dt .lux-facts b{font-weight:600;font-size:20px;line-height:28px}
+.dt .contact b{font-weight:600;font-size:24px;line-height:32px}
+.dt .lead-ok h3{font-weight:600;font-size:30px;line-height:36px}
+.dt footer .ba{font-weight:600;font-size:96px;line-height:96px;letter-spacing:-.02em}
+.dt .marquee .track{font-size:30px;line-height:36px;font-weight:500}
+.dt .lockup b{font-weight:600;font-size:16px;line-height:24px;letter-spacing:.08em}
+.dt .mnav a.m-main{font-weight:600;font-size:30px;line-height:36px}
+.dt .field b{font-size:14px;line-height:20px}
+.dt .field small,.dt[dir=rtl] .field small{font-size:12px;line-height:16px}
+.dt .bmap-note{font-size:14px;line-height:20px}
+.dt .floor-l,.dt .tower-name{font-size:12px;line-height:16px}
+.dt .vid-cover::after{background:rgba(20,17,15,.28)}
+/* skip link */
+.dt .skip{position:fixed;top:8px;inset-inline-start:16px;z-index:130;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;transform:translateY(-200%);opacity:0;pointer-events:none}
+.dt .skip:focus{transform:none;opacity:1;pointer-events:auto}
+/* building map: one roof row across both buildings; phones stack B above G with 40px rows */
+.dt .flr.roof.span2{grid-column:2 / 4}
+.dt .towers2.stack{grid-template-columns:auto minmax(0,1fr);gap:6px 8px}
+.dt .towers2.stack .flr{height:40px;gap:3px;padding:4px}
+.dt .towers2.stack .floor-l{height:40px}
+.dt .towers2.stack .u{font-size:10px}
+.dt .towers2.stack .flr.roof{font-size:12px;letter-spacing:.08em}
+@media (max-width:760px){
+  .dt .hero h1,.dt[dir=rtl] .hero h1{font-size:48px;line-height:48px}
+  .dt h2,.dt[dir=rtl] h2{font-size:30px;line-height:36px}
+  .dt footer .ba{font-size:48px;line-height:48px}
+  .dt .nights b{font-size:48px;line-height:48px}
+  /* the bottom date sheet is the mobile action; the back-to-top button sat on top of headings */
+  .dt .totop.totop{display:none}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
@@ -538,6 +592,7 @@ body.admin-bar .dt .bbar{top:32px}
     <a class="m-main" href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a class="m-main" href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a class="m-main" href="https://dhbstays.net/blog/" data-i="nBlog">Journal</a><a class="m-main" href="#book" data-i="nContact">Contact</a>
   </nav>
 
+  <a class="skip" href="#main" data-i="skip">Skip to content</a>
   <header class="hero" id="top">
     <div class="grid" aria-hidden="true"></div>
     <svg class="towers" id="towersArt" viewBox="0 0 560 520" aria-hidden="true"></svg>
@@ -589,6 +644,7 @@ body.admin-bar .dt .bbar{top:32px}
   <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
   <!-- NEW luxury studios -->
+  <main id="main">
   <section id="new"><div class="wrap">
     <div class="sec-head rv">
       <span class="sec-num"><span data-i="newK">NEW · JUST OPENED</span></span>
@@ -628,7 +684,7 @@ body.admin-bar .dt .bbar{top:32px}
     <div class="hotel">
       <div class="rv">
         <div class="sec-head" style="margin-bottom:0">
-          <span class="sec-num">01 — <span data-i="hK">THE HOTEL</span></span>
+          <span class="sec-num">01 · <span data-i="hK">THE HOTEL</span></span>
           <h2 data-i="hH" data-html>Two buildings, <em>one team</em></h2>
           <div class="alt-d" data-i="hAlt">مبنيان وفريق واحد</div>
           <p class="lead" data-i="hP">Every unit is a private, serviced apartment run by DHB Stays. Reception, housekeeping, the café and the laundry desk are shared across both buildings.</p>
@@ -646,7 +702,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 02 services -->
   <section id="services" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">02 — <span data-i="sK">SERVICES</span></span>
+      <span class="sec-num">02 · <span data-i="sK">SERVICES</span></span>
       <h2 data-i="sH" data-html>Included in <em>the stay</em></h2>
       <p class="lead" data-i="sP">Order from the café, send your laundry or book a driver from your apartment, all through one reception.</p>
     </div>
@@ -656,7 +712,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 03 availability -->
   <section id="availability"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">03 — <span data-i="aK">AVAILABILITY</span></span>
+      <span class="sec-num">03 · <span data-i="aK">AVAILABILITY</span></span>
       <h2 data-i="aH" data-html>Pick your <em>dates</em></h2>
       <p class="lead" data-i="aP">Choose check-in and check-out. Every unit type below updates to show what is free for those nights.</p>
     </div>
@@ -680,7 +736,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 04 unit types -->
   <section id="types"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">04 — <span data-i="tK">UNIT TYPES</span></span>
+      <span class="sec-num">04 · <span data-i="tK">UNIT TYPES</span></span>
       <h2 data-i="tH" data-html>Find your <em>space</em></h2>
       <p class="lead" data-i="tP">Four kinds of unit, from a compact studio to a two-bedroom apartment for families. Tap a unit number to see it on the building map.</p>
     </div>
@@ -692,7 +748,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 05 compare -->
   <section id="compare" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">05 — <span data-i="cK">COMPARE</span></span>
+      <span class="sec-num">05 · <span data-i="cK">COMPARE</span></span>
       <h2 data-i="cH" data-html>Side by <em>side</em></h2>
     </div>
     <div class="cmp-w rv"><table class="cmp" id="cmp"></table></div>
@@ -701,7 +757,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 06 area -->
   <section id="area" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">06 — <span data-i="arK">THE AREA</span></span>
+      <span class="sec-num">06 · <span data-i="arK">THE AREA</span></span>
       <h2 data-i="arH" data-html>In the middle of <em>Downtown</em></h2>
       <p class="lead" data-i="arP">Marouf sits between Tahrir Square and Ramses Street, with the Egyptian Museum, cafés and the metro within walking distance.</p>
     </div>
@@ -763,7 +819,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 07 faq -->
   <section id="faq" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">07 — <span data-i="fK">GOOD TO KNOW</span></span>
+      <span class="sec-num">07 · <span data-i="fK">GOOD TO KNOW</span></span>
       <h2 data-i="fH" data-html>Questions <em>&amp; policies</em></h2>
     </div>
     <div class="faq" id="faqList"></div>
@@ -778,6 +834,7 @@ body.admin-bar .dt .bbar{top:32px}
     </div>
   </div></section>
 
+  </main>
   <footer>
     <svg class="wm" aria-hidden="true"><use href="#dhb-mono"/></svg>
     <div class="wrap">
@@ -854,7 +911,7 @@ const T={
  heroSub:['An aparthotel in the heart of Downtown: serviced studios and apartments in two buildings, with a café, a rooftop and a reception team that handles the rest.','شقق فندقية في قلب وسط البلد: استوديوهات وشقق مخدومة في مبنيين، مع مقهى وتراس على السطح وفريق استقبال يتولى كل التفاصيل.'],
  ctaDates:['Choose your dates','اختر تواريخك'], ctaTypes:['See the unit types','تصفّح أنواع الوحدات'],
  sUnits:['units','وحدة'], sBld:['buildings','مبنيان'], sTypes:['unit types','أنواع وحدات'], sWalk:['min walk to the Egyptian Museum','دقائق سيرًا إلى المتحف المصري'],
- fDates:['Dates','التواريخ'], guests:['Guests','الضيوف'], search:['Show units','اعرض الوحدات'], addDates:['Add check-in and check-out','اختر تاريخَي الوصول والمغادرة'],
+ fDates:['Dates','التواريخ'], guests:['Guests','الضيوف'], search:['Show units','اعرض الوحدات'], skip:['Skip to content','انتقل إلى المحتوى'], addDates:['Add your dates','اختر التواريخ'],
  hK:['THE HOTEL','الفندق'], hH:['Two buildings, <em>one team</em>','مبنيان، <em>وفريق واحد</em>'], hAlt:['مبنيان وفريق واحد','Two buildings, one team'],
  hP:['Every unit is a private, serviced apartment run by DHB Stays. Reception, housekeeping, the café and the laundry desk are shared across both buildings.','كل وحدة شقة خاصة مخدومة تديرها DHB Stays، ويشترك المبنيان في الاستقبال والتنظيف والمقهى والمغسلة.'],
  fa1:['Address','العنوان'], fa1v:['43 Abd El-Hameed Saeed St, Marouf','43 شارع عبد الحميد سعيد، معروف'], fa2:['Buildings','المباني'], fa2v:['B and G · 8 floors + rooftop','B و G · ثمانية طوابق وسطح'],
@@ -1169,17 +1226,24 @@ const AM={ready:false,vb:null,home:null,
 const LAYOUT={B:[1,2,3,4,5,6,7,8,9,10,11],G:[4,'core',1,2,3]}; // physical order per floor (G: 2BR | lift | 1BR, studio, studio)
 const FLOORS=[8,7,6,5,4,3,2,1];
 const LIFT='<svg viewBox="0 0 12 12"><path d="M3.5 4.5L6 2l2.5 2.5M3.5 7.5L6 10l2.5-2.5"/></svg>';
-function renderTowers(){
-  let h='<div></div><div class="tower-name" style="border:0;padding:0 0 4px">'+t('bld')+' B</div><div class="tower-name" style="border:0;padding:0 0 4px">'+t('bld')+' G</div>';
-  h+='<div class="floor-l">'+t('roofS')+'</div><div class="flr roof">'+t('roofL')+'</div><div class="flr roof">'+t('roofL')+'</div>';
-  FLOORS.forEach(f=>{h+='<div class="floor-l">'+(L==='ar'?'د ':'F')+f+'</div>';
-    ['B','G'].forEach(b=>{h+='<div class="flr" dir="ltr">'+LAYOUT[b].map(sl=>{
+const STACK=matchMedia('(max-width:560px)');
+function towerRow(b,f){return '<div class="flr" dir="ltr">'+LAYOUT[b].map(sl=>{
       if(sl==='core')return '<span class="core" title="'+t('core')+'" aria-hidden="true">'+LIFT+'</span>';
       const code=b+'-'+f+pad(sl);const u=UNITS.find(x=>x[0]===code);
       if(!u)return '<span class="u0" title="'+code+' · '+t('notDhb')+'"></span>';
       const st=stat(u[0]);const ty=TYPES.find(x=>x.id===u[1]);const dim=(S.type!=='all'&&S.type!==u[1])||u[4]<S.g;
-      return '<button type="button" class="u'+(st==='booked'?' booked':st==='ask'?' ask':'')+(dim?' dim':'')+(S.hl===u[0]?' hl':'')+'" data-t="'+u[1]+'" data-code="'+u[0]+'" aria-label="'+u[0]+' · '+ty.name[li()]+' · '+stTxt(st)+'"><span class="lbl">'+u[0].slice(2)+'</span></button>'}).join('')+'</div>'})});
-  h+='<div></div><div class="tower-name">B</div><div class="tower-name">G</div>';
+      return '<button type="button" class="u'+(st==='booked'?' booked':st==='ask'?' ask':'')+(dim?' dim':'')+(S.hl===u[0]?' hl':'')+'" data-t="'+u[1]+'" data-code="'+u[0]+'" aria-label="'+u[0]+' · '+ty.name[li()]+' · '+stTxt(st)+'"><span class="lbl">'+u[0].slice(2)+'</span></button>'}).join('')+'</div>'}
+function renderTowers(){
+  const tw=$('#towers2');let h='';
+  if(STACK.matches){tw.classList.add('stack');
+    ['B','G'].forEach((b,k)=>{h+='<div></div><div class="tower-name" style="border:0;padding:'+(k?'16px':'0')+' 0 4px">'+t('bld')+' '+b+'</div>';
+      h+='<div class="floor-l">'+t('roofS')+'</div><div class="flr roof">'+t('roofL')+'</div>';
+      FLOORS.forEach(f=>{h+='<div class="floor-l">'+(L==='ar'?'د ':'F')+f+'</div>'+towerRow(b,f)})});
+  }else{tw.classList.remove('stack');
+    h='<div></div><div class="tower-name" style="border:0;padding:0 0 4px">'+t('bld')+' B</div><div class="tower-name" style="border:0;padding:0 0 4px">'+t('bld')+' G</div>';
+    h+='<div class="floor-l">'+t('roofS')+'</div><div class="flr roof span2">'+t('roofL')+'</div>';
+    FLOORS.forEach(f=>{h+='<div class="floor-l">'+(L==='ar'?'د ':'F')+f+'</div>'+towerRow('B',f)+towerRow('G',f)});
+    h+='<div></div><div class="tower-name">B</div><div class="tower-name">G</div>';}
   $('#towers2').innerHTML=h;
 }
 /* ---------- calendar ---------- */
@@ -1255,6 +1319,7 @@ function nearbyHTML(x){const n=nights();const out=[];for(const sh of [1,-1,2,-2,
   if(!out.length)return '';return '<div class="near-sug"><span>'+t('tryDates')+'</span>'+out.map(o=>'<button type="button" data-shift="'+ymd(o[1])+'|'+ymd(o[2])+'">'+fmt(o[1])+' → '+fmt(o[2])+' · '+o[3]+' '+t('mFree')+'</button>').join('')+'</div>'}
 function renderSheet(){const has=S.a&&S.b;const tot=has?UNITS.filter(u=>(S.type==='all'||u[1]===S.type)&&u[4]>=S.g&&isFree(u[0])).length:0;
   $('#msheet').innerHTML='<div><b>'+(has?fmt(S.a)+' → '+fmt(S.b)+' · '+S.g+' '+t('gst'):t('mPick'))+'</b>'+(has?tot+' '+t('mFree'):'')+'</div>'+(has?'<a class="pill pill-copper" href="#types">'+t('seeUnits')+'</a>':'<a class="pill pill-copper" href="#availability">'+t('fDates')+'</a>')}
+STACK.addEventListener&&STACK.addEventListener('change',()=>renderTowers());
 function update(){renderSheet();renderDatesTxt();renderSummary();renderFilters();renderTypes();renderTowers();}
 function flipTypes(fn){
   if(window.Flip&&window.gsap&&root.classList.contains('js')){const st=Flip.getState('#typesGrid .tc');fn();Flip.from(st,{duration:.6,ease:'power3.inOut',absolute:true,onEnter:el=>gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:.5}),onLeave:el=>gsap.to(el,{opacity:0,duration:.3})})}else fn();

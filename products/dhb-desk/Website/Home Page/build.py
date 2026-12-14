@@ -20,7 +20,7 @@ def build(up, fonts, lib, lenis, avurl, leadurl, out, wrap):
         s = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
              '<title>DHB Stays — Home (preview)</title></head><body>' + s + '</body></html>')
     else:
-        s = ssr(s, "heroT")
+        s = ssr(s, "heroT", hero_words=True)
         # wptexturize rewrites "&" inside any "<…>" span, even in <script>: ship inline scripts as base64
         loader = ('<script>(function(){var b=atob("%s"),u=new Uint8Array(b.length);'
                   'for(var i=0;i!==b.length;i++)u[i]=b.charCodeAt(i);(0,eval)(new TextDecoder().decode(u))})()</script>')

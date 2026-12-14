@@ -145,6 +145,7 @@ add_filter( 'wp_nav_menu_objects', function ( $items ) {
 		'pyramids view villa · giza'        => 'فيلا بإطلالة على الأهرامات · الجيزة',
 		'hilton maadi · nile corniche'      => 'هيلتون المعادي · كورنيش النيل',
 		'all properties'                    => 'كل الوحدات',
+		'availability'                      => 'المتاح الآن',
 		'services'                          => 'الخدمات',
 		'restaurant & bar menu'             => 'منيو المطعم والبار',
 		'about'                             => 'من نحن',
@@ -174,6 +175,7 @@ add_action( 'wp_footer', function () {
 		array( 's', '/area/nile-corniche-boulaq/', 'St. Regis Towers', 'أبراج سانت ريجيس' ),
 		array( 's', '/properties/dhb-stays-3br-pyramids-view-villa-at-hadayek-al-ahram/', 'Pyramids View Villa', 'فيلا الأهرامات' ),
 		array( 's', '/properties/hilton-maadi-urban-apartment/', 'Hilton Maadi', 'هيلتون المعادي' ),
+		array( 'm', '/availability/', 'Availability', 'المتاح الآن' ),
 		array( 'm', '/dhb-services/', 'Services', 'الخدمات' ),
 		array( 'm', '/menu/', 'Restaurant & Bar Menu', 'منيو المطعم والبار' ),
 		array( 'm', '/about/', 'About', 'من نحن' ),
@@ -265,6 +267,10 @@ if ( ! function_exists( 'dhb_page_seo' ) ) {
 			6179 => array(
 				array( 'Two-Bedroom Apartments in Downtown Cairo | DHB Stays', 'Two-bedroom apartments in Downtown Cairo for families and groups of up to four, with a living room, kitchen and 24/7 reception. Daily or monthly stays.' ),
 				array( 'شقق فندقية بغرفتي نوم في وسط البلد للعائلات | DHB Stays', 'شقق فندقية مفروشة بغرفتي نوم في وسط البلد للعائلات والمجموعات الصغيرة حتى 4 ضيوف، بصالة معيشة ومطبخ واستقبال على مدار الساعة. إقامة يومية أو شهرية، احجز مباشرة.' ),
+			),
+			6252 => array(
+				array( 'Live Availability: Serviced Apartments in Downtown Cairo | DHB Stays', 'See which studios, luxury studios and 1–2 bedroom apartments are free in Downtown Cairo for your dates, live from our booking system. Reception confirms on WhatsApp.' ),
+				array( 'الوحدات المتاحة الآن: شقق فندقية في وسط البلد بالقاهرة | DHB Stays', 'اعرف الاستوديوهات العادية والفاخرة والشقق بغرفة أو غرفتين المتاحة في وسط البلد لتواريخك، مباشرة من نظام الحجز لدينا، ويؤكد لك الاستقبال عبر واتساب.' ),
 			),
 			6182 => array(
 				array( 'Cairo Airport to Downtown Cairo: Uber, Taxi, Bus or Private Transfer | DHB Stays', 'How to get from Cairo International Airport to Downtown Cairo: private transfer, Uber or Careem, taxi or bus, travel times and tips for landing before check-in.' ),

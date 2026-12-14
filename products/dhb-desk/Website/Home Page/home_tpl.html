@@ -2,11 +2,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-downtown-lobby-2400.webp" media="(min-width:761px)" fetchpriority="high">
 <link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-downtown-lobby-1200.webp" media="(max-width:760px)" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap">
 <style>
 /* DHB Stays — Home. Same design system as /downtown-cairo/, /menu/, /dhb-services/. */
-@font-face{font-family:"PP-Pangaia";src:url("%%FONTS%%PPPangaia-Ultralight.woff") format("woff");font-weight:200;font-display:swap}
-@font-face{font-family:"PP-Pangaia";src:url("%%FONTS%%PPPangaia-Medium.woff") format("woff");font-weight:500;font-display:swap}
 :root{--sand:#F3EEE6;--paper:#FBF8F3;--ink:#232220;--ink-2:#5D6475;--mute:#8D8478;--line:#E3DACD;--copper:#DA7535;--copper-2:#E19463;--copper-ink:#A9561F;--copper-wash:rgba(218,117,53,.10);--night:#14110F;--cream:#F6EFE6;
   --f-display:"PP-Pangaia","Cormorant Garamond",Georgia,serif;--f-body:"Poppins","Segoe UI",system-ui,sans-serif;--f-ar-display:"El Messiri","Tajawal","Segoe UI",sans-serif;--f-ar:"Tajawal","Segoe UI","Noto Sans Arabic",sans-serif;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
 body{background:var(--sand);margin:0}
@@ -82,7 +80,8 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 .dt .dd-panel small{display:block;font-size:12px;opacity:.6;margin-top:2px}
 .dt .dd-panel a.all{justify-content:center;margin-top:4px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 12px 12px;font-size:13px;color:var(--copper-2)}
 .dt .mnav .x{position:absolute;top:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,239,230,.3);font-size:22px}
-@media (max-width:900px){.dt .nav{display:none}.dt .burger{display:grid}}
+@media (max-width:1100px){.dt .nav{display:none}.dt .burger{display:grid}}
+.dt .nav a,.dt .top .book-btn{white-space:nowrap}
 @media (max-width:480px){.dt .top .book-btn{display:none}.dt .lockup small{display:none}}
 .dt .burger svg path{transition:transform .5s var(--ease),opacity .3s var(--ease);transform-origin:center}
 /* hero */
@@ -103,7 +102,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 .dt .hero h1 .w>span{display:inline-block}
 .dt .hero .sub{max-width:560px;margin-top:16px;font-size:clamp(15px,1.4vw,17px);color:rgba(255,255,255,.82);font-weight:300}
 .dt .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.dt .trust span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:12.5px;backdrop-filter:blur(8px)}
+.dt .trust>span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:12.5px;backdrop-filter:blur(8px)}
 .dt .trust b{color:var(--copper-2)}
 /* search */
 .dt .search{margin-top:26px;display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr auto;gap:8px;padding:8px;border-radius:22px;background:rgba(251,248,243,.96);color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.35);max-width:1040px}
@@ -114,6 +113,8 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 .dt .search select,.dt .search input{border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:0;outline:none;width:100%;min-width:0}
 .dt .search .go{border-radius:16px;padding:0 26px;font-size:15px}
 @media (max-width:900px){.dt .search{grid-template-columns:1fr 1fr}.dt .search label:first-child{grid-column:1/-1}.dt .search .go{grid-column:1/-1;padding:14px}}
+.dt .live[hidden]{display:none}
+.dt a.live:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .dt .live{display:inline-flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.8)}
 .dt .live i{width:8px;height:8px;border-radius:50%;background:#46c38b;box-shadow:0 0 0 0 rgba(70,195,139,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(70,195,139,0)}100%{box-shadow:0 0 0 0 rgba(70,195,139,0)}}
@@ -268,6 +269,86 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 .dt .wa-fab{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;left:auto;height:52px;padding:0 18px;border-radius:999px;background:#1f9d58;color:#fff;display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(120%);transition:transform .5s var(--ease)}
 .dt .wa-fab.on{transform:none}
 .dt .wa-fab svg{width:20px;height:20px;fill:currentColor}
+
+/* ===== landing-page-design spec layer (14 Dec 2026): one typeface (Poppins; Tajawal only for Arabic script),
+   named text styles on the Tailwind scale, flat overlays, Tailwind radii, 44px touch targets. Remove this block to roll back. */
+.dt{--f-display:var(--f-body);--f-ar-display:var(--f-ar);line-height:1.5}
+.dt[dir=rtl]{--f-display:var(--f-ar)}
+.dt .eyebrow,.dt .sec-num,.dt .loc-k,.dt .post small,.dt .contact .k,.dt .search small,.dt .m-label{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.12em}
+.dt[dir=rtl] :is(.eyebrow,.sec-num,.loc-k,.post small,.contact .k,.search small,.m-label){font-size:12px;line-height:16px;letter-spacing:0}
+/* Heading 1 (hero) with the dark theme text gradient */
+.dt .hero h1,.dt[dir=rtl] .hero h1{font-weight:600;font-size:60px;line-height:60px;letter-spacing:-.01em;max-width:680px}
+.dt .hero h1 .w>span{background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.dt .hero h1 em{color:var(--copper-2);-webkit-text-fill-color:var(--copper-2);font-weight:600}
+.dt .hero .sub{max-width:680px;font-size:16px;line-height:24px;font-weight:400}
+.dt .trust>span{font-size:12px;line-height:16px;font-weight:500;padding:8px 12px}
+/* Heading 2 / tagline / numbers / footer mark */
+.dt h2,.dt[dir=rtl] h2{font-weight:600;font-size:48px;line-height:48px;letter-spacing:-.01em}
+.dt h2 em{font-weight:600}
+.dt .tag p,.dt[dir=rtl] .tag p{font-weight:600;font-size:48px;line-height:56px;letter-spacing:-.01em;max-width:880px}
+.dt .num b{font-weight:600;font-size:48px;line-height:48px}
+.dt footer .ba{font-weight:600;font-size:48px;line-height:48px;letter-spacing:-.01em}
+.dt footer .ba em{font-weight:600}
+.dt footer .ba-ar{font-size:24px;line-height:32px;font-weight:600}
+.dt .alt-d,.dt[dir=rtl] .alt-d{font-size:20px;line-height:28px;font-weight:500}
+.dt .lead,.dt[dir=rtl] .lead{font-size:16px;line-height:24px;font-weight:400}
+/* Heading 4/5 and titles */
+.dt .loc-name{font-weight:600;font-size:30px;line-height:36px}
+.dt .loc.big .loc-name{font-size:36px;line-height:40px}
+.dt .loc p,.dt .tiles span,.dt .steps span,.dt .faq .a,.dt footer .cols{font-size:14px;line-height:20px}
+.dt .loc .chip,.dt .feat span,.dt .num span,.dt .lux figure b,.dt .lform label,.dt .lform .fine,.dt .vid-cover .cap span,.dt .dd-panel small,.dt .m-locs small{font-size:12px;line-height:16px}
+.dt .lux figure b{font-weight:600}
+.dt .tiles b,.dt .post b,.dt .faq summary{font-size:16px;line-height:24px;font-weight:500}
+.dt .steps b,.dt .vid-cover .cap,.dt .m-locs b{font-size:18px;line-height:28px;font-weight:500}
+.dt .steps li::before{font-weight:600;font-size:48px;line-height:48px}
+.dt .contact b{font-weight:600;font-size:24px;line-height:32px}
+.dt .contact b[style]{font-size:20px!important;line-height:28px}
+.dt .lead-ok h3{font-size:24px;line-height:32px;font-weight:600}
+.dt .lead-err{font-size:14px;line-height:20px}
+.dt .mnav a.m-main,.dt[dir=rtl] .mnav a.m-main{font-size:30px;line-height:36px;font-weight:600;padding:8px 0}
+.dt .dd-panel b{font-size:14px;line-height:20px;font-weight:600}
+.dt .lockup b{font-weight:600;font-size:16px;line-height:24px;letter-spacing:.08em}
+.dt .lockup small{font-size:12px;line-height:16px;letter-spacing:.2em;margin-top:0}
+.dt .live{font-size:12px;line-height:16px}
+/* buttons: Button-sm / Button-md, 8px 12px padding, 44px touch target */
+.dt .pill{font-size:14px;line-height:20px;font-weight:600;padding:8px 16px;min-height:44px}
+.dt .lang,.dt .top .book-btn{font-size:14px;line-height:20px;font-weight:600;padding:8px 12px;min-height:40px}
+.dt .search .go,.dt .lform .send{font-size:16px;line-height:24px;font-weight:600;padding:8px 24px;min-height:48px}
+.dt .wa-fab{font-size:14px;font-weight:600}
+/* form fields: 16px stops iOS from zooming on focus */
+.dt .search select,.dt .search input,.dt .lform input,.dt .lform select,.dt .lform textarea{font-size:16px;line-height:24px}
+.dt .search label{padding:8px 12px;min-height:56px;align-content:center}
+/* Tailwind radii + nested radius rule */
+.dt .search{border-radius:24px;padding:8px}.dt .search label,.dt .search .go{border-radius:16px}
+.dt .loc,.dt .lux figure,.dt .svc figure,.dt .lform,.dt .tiles a,.dt .tiles div,.dt .post,.dt .film-main,.dt .dd-panel{border-radius:24px}
+.dt .dd-panel{padding:8px}.dt .dd-panel a{border-radius:16px}
+.dt .contact a{border-radius:16px}.dt .tiles i{border-radius:12px}
+/* flat overlays instead of background gradients */
+.dt .hero::after,.dt[dir=rtl] .hero::after{background:rgba(20,17,15,.58)}
+@media (max-width:760px){.dt .hero::after,.dt[dir=rtl] .hero::after{background:rgba(20,17,15,.66)}}
+.dt .loc::after{background:rgba(20,17,15,.48)}
+.dt .vid-cover::after{background:rgba(20,17,15,.28)}
+/* spacing tokens */
+.dt section{padding-block:96px}
+.dt .tag{padding-block:96px}
+.dt .sec-head{gap:12px;margin-bottom:48px}
+.dt .hero-body{padding-top:96px;padding-bottom:48px}
+.dt .trust{gap:8px;margin-top:24px}.dt .search{margin-top:24px}
+.dt .tiles a,.dt .tiles div{padding:24px}
+.dt .post div{padding:16px 24px 24px}
+/* footer links: 44px touch targets */
+.dt footer .cols a{padding-block:12px;margin-bottom:0;line-height:20px}
+.dt footer .cols b{margin-bottom:4px}
+@media (max-width:760px){
+ .dt .hero h1,.dt[dir=rtl] .hero h1{font-size:36px;line-height:40px}
+ .dt h2,.dt[dir=rtl] h2,.dt .num b,.dt .steps li::before{font-size:30px;line-height:36px}
+ .dt footer .ba{font-size:36px;line-height:40px}
+ .dt .tag p,.dt[dir=rtl] .tag p{font-size:30px;line-height:36px}
+ .dt .loc-name,.dt .loc.big .loc-name{font-size:24px;line-height:32px}
+ .dt section,.dt .tag{padding-block:64px}
+ .dt .sec-head{margin-bottom:32px}
+ .dt .hero-body{padding-top:96px;padding-bottom:32px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
@@ -279,7 +360,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
       <a class="lockup" href="https://dhbstays.net/" aria-label="DHB Stays"><svg aria-hidden="true"><use href="#dhb-mono"/></svg><span><b>DHB STAYS</b><small data-i="lux">Luxury Apartments</small></span></a>
       <nav class="nav" aria-label="Main">
         <div class="dd" id="locDD"><button class="dd-btn" id="locBtn" type="button" aria-expanded="false" aria-controls="locPanel"><span data-i="nLoc">Locations</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="dd-panel" id="locPanel" role="menu"></div></div><a href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a href="#journal" data-i="nBlog">Journal</a><a href="#book" data-i="nContact">Contact</a>
+          <div class="dd-panel" id="locPanel" role="menu"></div></div><a href="https://dhbstays.net/availability/" data-i="nAv">Availability</a><a href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a href="#journal" data-i="nBlog">Journal</a><a href="#book" data-i="nContact">Contact</a>
       </nav>
       <button class="lang" id="lang" type="button" data-no-translation>العربية</button>
       <a class="pill pill-copper book-btn" href="#book" data-i="nBook">Book direct</a>
@@ -289,7 +370,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
   <nav class="mnav" id="mnav" aria-label="Mobile">
     <button class="x" id="mnavX" type="button" aria-label="Close">×</button>
     <div class="m-group"><div class="m-label" data-i="nLoc">Locations</div><div class="m-locs" id="mLocs"></div></div>
-    <a class="m-main" href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a class="m-main" href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a class="m-main" href="#journal" data-i="nBlog">Journal</a><a class="m-main" href="#book" data-i="nContact">Contact</a>
+    <a class="m-main" href="https://dhbstays.net/availability/" data-i="nAv">Availability</a><a class="m-main" href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a class="m-main" href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a class="m-main" href="#journal" data-i="nBlog">Journal</a><a class="m-main" href="#book" data-i="nContact">Contact</a>
   </nav>
 
   <main id="main">
@@ -302,21 +383,21 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
       <div class="eyebrow" data-i="heroK">Serviced apartments · Cairo</div>
       <h1 id="heroTitle"></h1>
       <p class="sub" data-i="heroSub">Serviced apartments in Cairo with hotel service: studios and apartments in Downtown, on the Nile at St. Regis, by the Pyramids and in Maadi. A reception team, a café and drivers are one message away.</p>
-      <div class="trust" id="trust"></div>
+      <div class="trust" id="trust"><span><b>★ 4.6</b> <span data-i="tG"></span> · <span data-i="tGr"></span></span><span><b>★</b> <span data-i="tA"></span> · <span data-i="tAr"></span></span><span data-i="t24"></span></div>
       <form class="search" id="search">
         <label><small data-i="sLoc">Where</small><select name="loc" id="sLoc"></select></label>
-        <label><small data-i="sIn">Check-in</small><input type="date" name="in" id="sIn"></label>
-        <label><small data-i="sOut">Check-out</small><input type="date" name="out" id="sOut"></label>
+        <label><small data-i="sIn">Check in</small><input type="date" name="in" id="sIn"></label>
+        <label><small data-i="sOut">Check out</small><input type="date" name="out" id="sOut"></label>
         <label><small data-i="sG">Guests</small><select name="g" id="sG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
         <button class="pill pill-copper go" type="submit" data-i="sGo">See availability</button>
       </form>
-      <div class="live" id="live" hidden><i></i><span id="liveTxt"></span></div>
+      <a class="live" id="live" href="https://dhbstays.net/availability/" hidden><i></i><span id="liveTxt"></span></a>
     </div>
   </div>
 
   <section id="locations"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">01 — <span data-i="lK">LOCATIONS</span></span>
+      <span class="sec-num">01 · <span data-i="lK">LOCATIONS</span></span>
       <h2 data-i="lH" data-html>Serviced apartments in Cairo, <em>four addresses</em></h2>
       <div class="alt-d" data-i="lAlt">أربعة عناوين، ومستوى واحد</div>
     </div>
@@ -328,7 +409,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
       <figure class="rv"><img src="%%UP%%2026/11/dhb-downtown-luxury-studio-05-1024x768.webp" alt="New luxury studio in Downtown Cairo" loading="lazy" decoding="async"><b data-i="newB">NEW</b></figure>
       <div class="rv">
         <div class="sec-head" style="margin-bottom:0">
-          <span class="sec-num">02 — <span data-i="nK">JUST OPENED</span></span>
+          <span class="sec-num">02 · <span data-i="nK">JUST OPENED</span></span>
           <h2 data-i="nH" data-html>Luxury <em>Studios</em></h2>
           <p class="lead" data-i="nP">Eleven new studios in Building B, finished to a hotel standard: walnut panelling, a leather headboard wall, a smart TV, a work desk and a walk in rain shower.</p>
         </div>
@@ -354,9 +435,9 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 
   <section id="services" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">03 — <span data-i="sK">SERVICES</span></span>
+      <span class="sec-num">03 · <span data-i="sK">SERVICES</span></span>
       <h2 data-i="sH" data-html>A hotel team, <em>an apartment’s space</em></h2>
-      <p class="lead" data-i="sP">Every one of our serviced apartments in Cairo comes with smart self check-in from 3 PM and a reception team that answers day and night. Everything else is one message away.</p>
+      <p class="lead" data-i="sP">Every one of our serviced apartments in Cairo comes with smart self check in from 3 PM and a reception team that answers day and night. Everything else is one message away.</p>
     </div>
     <div class="svc">
       <figure class="rv"><img src="%%UP%%2026/01/uniform-768x576.webp" alt="DHB Stays team member at an apartment door" loading="lazy" decoding="async"></figure>
@@ -366,9 +447,9 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 
   <section class="nums" id="why"><div class="wrap">
     <div class="sec-head rv" style="margin-bottom:0">
-      <span class="sec-num" style="color:var(--copper-2)">04 — <span data-i="wK">WHY DHB</span></span>
+      <span class="sec-num" style="color:var(--copper-2)">04 · <span data-i="wK">WHY DHB</span></span>
       <h2 data-i="wH" data-html>Trusted by guests <em>from everywhere</em></h2>
-      <p class="lead" data-i="wP">Families, business travellers and long-stay guests choose our serviced apartments in Cairo for the location and the cleanliness. Above all, they value a team that is always reachable.</p>
+      <p class="lead" data-i="wP">Families, business travellers and long stay guests choose our serviced apartments in Cairo for the location and the cleanliness. Above all, they value a team that is always reachable.</p>
     </div>
     <div class="numgrid rv" id="nums"></div>
     <div class="rev-links rv">
@@ -380,7 +461,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 
   <section id="how"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">05 — <span data-i="hK">HOW IT WORKS</span></span>
+      <span class="sec-num">05 · <span data-i="hK">HOW IT WORKS</span></span>
       <h2 data-i="hH" data-html>Booked in <em>three steps</em></h2>
     </div>
     <ol class="steps rv" id="steps"></ol>
@@ -388,7 +469,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 
   <section id="journal"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">06 — <span data-i="jK">JOURNAL</span></span>
+      <span class="sec-num">06 · <span data-i="jK">JOURNAL</span></span>
       <h2 data-i="jH" data-html>Plan your <em>Cairo stay</em></h2>
     </div>
     <div class="posts rv" id="posts"></div>
@@ -396,7 +477,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 
   <section id="faq" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">07 — <span data-i="fK">QUESTIONS</span></span>
+      <span class="sec-num">07 · <span data-i="fK">QUESTIONS</span></span>
       <h2 data-i="fH" data-html>Good to <em>know</em></h2>
     </div>
     <div class="faq rv" id="faqList"></div>
@@ -404,7 +485,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
 
   <section id="book" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">08 — <span data-i="bK">BOOK DIRECT</span></span>
+      <span class="sec-num">08 · <span data-i="bK">BOOK DIRECT</span></span>
       <h2 data-i="bH" data-html>Send us your <em>dates</em></h2>
       <p class="lead" data-i="bP">Tell us where and when. Our reservations team replies on WhatsApp with availability and the direct price.</p>
     </div>
@@ -421,8 +502,8 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
             <label><span data-i="lfPhone">WhatsApp number</span><input name="phone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="+20 1xx xxx xxxx" dir="ltr"></label>
           </div>
           <div class="row2" style="margin-top:12px">
-            <label><span data-i="lfIn">Check-in</span><input name="checkin" type="date"></label>
-            <label><span data-i="lfOut">Check-out</span><input name="checkout" type="date"></label>
+            <label><span data-i="lfIn">Check in</span><input name="checkin" type="date"></label>
+            <label><span data-i="lfOut">Check out</span><input name="checkout" type="date"></label>
           </div>
           <div class="row2" style="margin-top:12px">
             <label><span data-i="lfGuests">Guests</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7+">7+</option></select></label>
@@ -452,9 +533,9 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
   <a class="wa-fab" id="waFab" href="https://wa.me/201202984444" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="waFab">WhatsApp</span></a>
 </div>
 
-<script src="%%LIB%%gsap.min.js"></script>
-<script src="%%LIB%%ScrollTrigger.min.js"></script>
-<script src="%%LENIS%%lenis.min.js"></script>
+<script defer src="%%LIB%%gsap.min.js"></script>
+<script defer src="%%LIB%%ScrollTrigger.min.js"></script>
+<script defer src="%%LENIS%%lenis.min.js"></script>
 <script>
 (function(){
 const root=document.getElementById('dt'); if(!root) return;
@@ -479,31 +560,31 @@ const POSTS=[
 ];
 const ICON={cafe:'<path d="M4 11h13a3 3 0 0 1 0 6h-1M4 11v4a5 5 0 0 0 5 5h3a5 5 0 0 0 5-5v-4M8 3v4M12 3v4"/>',wash:'<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h.01M11 6.5h.01"/>',car:'<path d="M3 16V11l2-5h14l2 5v5M3 16h18M6.5 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM5 11h14"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>'};
 const TILES=[
- ['cafe','https://dhbstays.net/menu/',['Restaurant & bar','المطعم والبار'],['Breakfast, Egyptian classics and coffee, in-house or to your door.','إفطار وأطباق مصرية وقهوة، في المطعم أو حتى باب شقتك.']],
+ ['cafe','https://dhbstays.net/menu/',['Restaurant & bar','المطعم والبار'],['Breakfast, Egyptian classics and coffee, in house or to your door.','إفطار وأطباق مصرية وقهوة، في المطعم أو حتى باب شقتك.']],
  ['wash','https://dhbstays.net/dhb-services/#laundry',['Laundry & ironing','الغسيل والكي'],['Standard or express, priced per piece.','خدمة عادية أو مستعجلة، والسعر بالقطعة.']],
  ['car','https://dhbstays.net/dhb-services/#cars',['Private driver','سيارة خاصة بسائق'],['Airport transfers, Pyramids trips and hourly hire.','توصيل من وإلى المطار، ورحلات إلى الأهرامات، وتأجير بالساعة.']],
  ['key',null,['Smart check in · 24/7 team','دخول ذكي · فريق على مدار الساعة'],['Self check in from 3 PM, free luggage storage and a team that answers day and night.','تسجيل وصول ذاتي من الساعة 3 عصرًا، وحفظ مجاني للأمتعة، وفريق يجيب ليلًا ونهارًا.']]
 ];
 const T={
- lux:['Luxury Apartments','شقق فندقية فاخرة'], nLoc:['Locations','المواقع'], nDt:['Downtown Cairo','وسط البلد'], nSvc:['Services','الخدمات'], nMenu:['Restaurant & Bar Menu','منيو المطعم والبار'], nAll:['All properties','كل الوحدات'], nBlog:['Journal','المدونة'], nContact:['Contact','تواصل معنا'],
+ lux:['Luxury Apartments','شقق فندقية فاخرة'], nLoc:['Locations','المواقع'], nAv:['Availability','المتاح الآن'], nDt:['Downtown Cairo','وسط البلد'], nSvc:['Services','الخدمات'], nMenu:['Restaurant & Bar Menu','منيو المطعم والبار'], nAll:['All properties','كل الوحدات'], nBlog:['Journal','المدونة'], nContact:['Contact','تواصل معنا'],
  heroK:['Serviced apartments · Cairo','شقق فندقية · القاهرة'], heroT:['Stay in the <em>heart</em> of Cairo','إقامتك في <em>قلب</em> القاهرة'],
  heroSub:['Serviced apartments in Cairo with hotel service: studios and apartments in Downtown, on the Nile at St. Regis, by the Pyramids and in Maadi. A reception team, a café and drivers are one message away.','استوديوهات وشقق بخدمة فندقية في وسط البلد، وعلى كورنيش النيل في أبراج سانت ريجيس، وبجوار الأهرامات، وفي المعادي. فريق الاستقبال والمطعم والسائقون على بُعد رسالة واحدة.'],
  tG:['Google','جوجل'], tGr:['311 reviews','311 تقييمًا'], tA:['Airbnb Superhost','مضيف متميز على Airbnb'], tAr:['1,800+ reviews','أكثر من 1,800 تقييم'], t24:['24/7 team','فريق متاح على مدار الساعة'],
- sLoc:['Where','الوجهة'], sIn:['Check-in','تاريخ الوصول'], sOut:['Check-out','تاريخ المغادرة'], sG:['Guests','عدد الضيوف'], sGo:['See availability','اعرض المتاح'],
+ sLoc:['Where','الوجهة'], sIn:['Check in','تاريخ الوصول'], sOut:['Check out','تاريخ المغادرة'], sG:['Guests','عدد الضيوف'], sGo:['See availability','اعرض المتاح'],
  live:['Tonight in Downtown: {n} of {m} units free{u}','الليلة في وسط البلد: {n} {u} من أصل {m}'],
  lK:['LOCATIONS','مواقعنا'], lH:['Serviced apartments in Cairo, <em>four addresses</em>','شقق فندقية في القاهرة، <em>بأربعة عناوين</em>'], lAlt:['أربعة عناوين، ومستوى واحد','Four addresses, one standard'], units:['units','وحدة'], view:['View','عرض'],
  vfK:['SHORT FILM','فيلم قصير'], vfH:['Our services <em>on film</em>','خدماتنا <em>بالفيديو</em>'], vfP:['Reception, our restaurant, smart rooms and the airport car, filmed at our Downtown Cairo hotel. Seven more short films show the rooms, housekeeping and the kitchen.','الاستقبال والمطعم والغرف الذكية وسيارة المطار، مصوَّرة في فندقنا بوسط البلد. وسبعة أفلام قصيرة أخرى تعرض الغرف وخدمة التنظيف والمطبخ.'], vfCta:['Watch all eight films','شاهد الأفلام الثمانية'], vfCap:['Our services','خدماتنا'], vfPlay:['Play','تشغيل'],
  newB:['NEW','جديد'], nK:['JUST OPENED','افتُتحت حديثًا'], nH:['Luxury <em>Studios</em>','استوديوهات <em>فاخرة</em>'],
  nP:['Eleven new studios in Building B, finished to a hotel standard: walnut panelling, a leather headboard wall, a smart TV, a work desk and a walk in rain shower.','11 استوديو جديدًا في المبنى B بتشطيبات فندقية: تكسيات من خشب الجوز، وجدار مبطن بالجلد خلف الأسرّة، وتلفاز ذكي، ومكتب للعمل، ودُش مطري.'],
  nCta:['See the luxury studios','اكتشف الاستوديوهات الفاخرة'], nWa:['Ask on WhatsApp','استفسر عبر واتساب'],
- sK:['SERVICES','الخدمات'], sH:['A hotel team, <em>an apartment’s space</em>','خدمة فندقية، <em>ومساحة شقة</em>'], sP:['Every one of our serviced apartments in Cairo comes with smart self check-in from 3 PM and a reception team that answers day and night. Everything else is one message away.','تسجيل وصول ذاتي ذكي بدءًا من الساعة 3 عصرًا، وفريق استقبال يجيب على مدار الساعة، وكل ما تحتاجه برسالة واحدة.'], more:['Learn more','المزيد'],
- wK:['WHY DHB','لماذا DHB'], wH:['Trusted by guests <em>from everywhere</em>','ضيوف من كل مكان <em>يثقون بنا</em>'], wP:['Families, business travellers and long-stay guests choose our serviced apartments in Cairo for the location and the cleanliness. Above all, they value a team that is always reachable.','تختار العائلات ورجال الأعمال وضيوف الإقامات الطويلة DHB Stays لموقعها المتميز ونظافتها وفريقها المتاح دائمًا.'],
+ sK:['SERVICES','الخدمات'], sH:['A hotel team, <em>an apartment’s space</em>','خدمة فندقية، <em>ومساحة شقة</em>'], sP:['Every one of our serviced apartments in Cairo comes with smart self check in from 3 PM and a reception team that answers day and night. Everything else is one message away.','تسجيل وصول ذاتي ذكي بدءًا من الساعة 3 عصرًا، وفريق استقبال يجيب على مدار الساعة، وكل ما تحتاجه برسالة واحدة.'], more:['Learn more','المزيد'],
+ wK:['WHY DHB','لماذا DHB'], wH:['Trusted by guests <em>from everywhere</em>','ضيوف من كل مكان <em>يثقون بنا</em>'], wP:['Families, business travellers and long stay guests choose our serviced apartments in Cairo for the location and the cleanliness. Above all, they value a team that is always reachable.','تختار العائلات ورجال الأعمال وضيوف الإقامات الطويلة DHB Stays لموقعها المتميز ونظافتها وفريقها المتاح دائمًا.'],
  n1:['units in Downtown','وحدة في وسط البلد'], n2:['locations in Cairo','مواقع في القاهرة'], n3:['Google rating · 311 reviews','تقييم جوجل · 311 تقييمًا'], n4:['Airbnb reviews · Superhost','تقييم على Airbnb · مضيف متميز'],
  rG:['Read our Google reviews','اقرأ تقييماتنا على جوجل'], rA:['See us on Airbnb','صفحتنا على Airbnb'], rB:['See us on Booking.com','صفحتنا على Booking.com'],
  jK:['JOURNAL','المدونة'], jH:['Plan your <em>Cairo stay</em>','خطّط <em>لإقامتك في القاهرة</em>'], guide:['Guide','دليل'], read:['Read','اقرأ'],
  bK:['BOOK DIRECT','احجز مباشرة'], bH:['Send us your <em>dates</em>','أرسل لنا <em>تواريخك</em>'], bP:['Tell us where and when. Our reservations team replies on WhatsApp with availability and the direct price.','أخبرنا بالمكان والموعد، وسيرد عليك فريق الحجوزات عبر واتساب بالوحدات المتاحة والسعر المباشر.'],
  k1:['Reservations · WhatsApp','الحجوزات · واتساب'], k2:['Call','اتصال هاتفي'], k3:['Email','البريد الإلكتروني'],
- lfName:['Full name','الاسم الكامل'], lfPhone:['WhatsApp number','رقم واتساب'], lfIn:['Check-in','تاريخ الوصول'], lfOut:['Check-out','تاريخ المغادرة'], lfGuests:['Guests','عدد الضيوف'], lfLoc:['Location','الموقع'], lfAny:['Any location','أي موقع'],
+ lfName:['Full name','الاسم الكامل'], lfPhone:['WhatsApp number','رقم واتساب'], lfIn:['Check in','تاريخ الوصول'], lfOut:['Check out','تاريخ المغادرة'], lfGuests:['Guests','عدد الضيوف'], lfLoc:['Location','الموقع'], lfAny:['Any location','أي موقع'],
  lfMsg:['Anything else? (optional)','ملاحظات إضافية (اختياري)'], lfSend:['Send request','أرسل الطلب'], lfFine:['We only use your details to answer this request.','نستخدم بياناتك للرد على هذا الطلب فقط.'],
  lfNeed:['Please add your name and a WhatsApp number.','يُرجى كتابة الاسم ورقم واتساب.'], lfFail:['Could not send right now. Please message us on WhatsApp.','تعذّر الإرسال الآن، يُرجى مراسلتنا عبر واتساب.'],
  lfOkH:['Thank you, {n}','شكرًا لك يا {n}'], lfOkP:['We received your request and will reply on WhatsApp. For a faster answer, send it to us now:','استلمنا طلبك وسنرد عليك عبر واتساب. وللحصول على رد أسرع، أرسله إلينا الآن:'], lfOkWa:['Continue on WhatsApp','المتابعة عبر واتساب'], lfDemo:['Preview only: the request was not sent.','معاينة فقط: لم يُرسَل الطلب.'],
@@ -554,7 +635,7 @@ function render(){
   $('#trust').innerHTML='<span><b>★ 4.6</b> '+t('tG')+' · '+t('tGr')+'</span><span><b>★</b> '+t('tA')+' · '+t('tAr')+'</span><span>'+t('t24')+'</span>';
   const sl=$('#sLoc'),cur=sl.value;sl.innerHTML=LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');if(cur)sl.value=cur;
   const lf=$('#lfLoc'),c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2;
-  $('#locs').innerHTML=LOCS.map(l=>'<a class="loc rv'+(l.big?' big':'')+'" href="'+l.href+'" data-loc="'+l.id+'"><img src="'+img(l.img)+'" alt="'+l.name[0]+' — DHB Stays" loading="lazy" decoding="async">'+(l.vid?'<video class="loc-v" src="'+img(l.vid)+'" poster="'+img(l.img)+'" muted loop playsinline preload="none" aria-hidden="true"></video>':'')+'<span class="arrow"><svg class="ic flip-rtl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="loc-in"><span class="loc-k">'+l.k[li()]+'</span><span class="loc-name">'+l.name[li()]+'</span><p>'+l.p[li()]+'</p><span class="row">'+(l.id==='downtown'?'<span class="chip">'+UNITS.length+' '+t('units')+'</span>':'')+l.chips.map(c=>'<span class="chip'+(c[0]==='Live availability'?' live':'')+'">'+c[li()]+'</span>').join('')+'</span></span></a>').join('');
+  $('#locs').innerHTML=LOCS.map(l=>'<a class="loc rv'+(l.big?' big':'')+'" href="'+l.href+'" data-loc="'+l.id+'"><img src="'+img(l.img)+'" alt="'+l.name[0]+' · DHB Stays" loading="lazy" decoding="async">'+(l.vid?'<video class="loc-v" src="'+img(l.vid)+'" poster="'+img(l.img)+'" muted loop playsinline preload="none" aria-hidden="true"></video>':'')+'<span class="arrow"><svg class="ic flip-rtl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="loc-in"><span class="loc-k">'+l.k[li()]+'</span><span class="loc-name">'+l.name[li()]+'</span><p>'+l.p[li()]+'</p><span class="row">'+(l.id==='downtown'?'<span class="chip">'+UNITS.length+' '+t('units')+'</span>':'')+l.chips.map(c=>'<span class="chip'+(c[0]==='Live availability'?' live':'')+'">'+c[li()]+'</span>').join('')+'</span></span></a>').join('');
   locVid();
   $('#feat').innerHTML=FEAT.map(f=>'<span>'+f[li()]+'</span>').join('');
   $('#luxWa').href=waLink(L==='ar'?'مرحبًا DHB Stays، أود الاستفسار عن الاستوديوهات الفاخرة في وسط البلد.':'Hello DHB Stays, I would like to ask about the luxury studios in Downtown.');
@@ -564,7 +645,7 @@ function render(){
   const lk=(l,img)=>'<a role="menuitem" href="'+l.href+'">'+(img?'<img src="%%UP%%'+l.img.replace(/-1536x864/,'-768x432')+'" alt="" loading="lazy" width="56" height="42">':'')+'<span><b>'+l.name[li()]+'</b><small>'+l.k[li()]+'</small></span></a>';
   $('#locPanel').innerHTML=LOCS.map(l=>lk(l,1)).join('')+'<a class="all" role="menuitem" href="https://dhbstays.net/properties/">'+t('nAll')+'</a>';
   $('#mLocs').innerHTML=LOCS.map(l=>lk(l,0)).join('')+'<a class="all" href="https://dhbstays.net/properties/"><b>'+t('nAll')+'</b></a>';
-  $('#fcols').innerHTML='<div><b>'+t('fCo')+'</b><span>'+t('fAddr')+'</span></div><div><b>'+t('fLoc')+'</b>'+LOCS.map(l=>'<a href="'+l.href+'">'+l.name[li()]+'</a>').join('')+'</div><div><b>'+t('fSvc')+'</b><a href="https://dhbstays.net/dhb-services/">'+t('nSvc')+'</a><a href="https://dhbstays.net/menu/">'+t('nMenu')+'</a><a href="https://dhbstays.net/blog/">'+t('nBlog')+'</a></div><div><b>'+t('nContact')+'</b><a href="https://wa.me/201202984444">WhatsApp</a><a href="tel:+201065390088" dir="ltr">+20 106 539 0088</a><a href="https://dhbstays.net/privacy-policy/">Privacy</a></div>';
+  $('#fcols').innerHTML='<div><b>'+t('fCo')+'</b><span>'+t('fAddr')+'</span></div><div><b>'+t('fLoc')+'</b>'+LOCS.map(l=>'<a href="'+l.href+'">'+l.name[li()]+'</a>').join('')+'</div><div><b>'+t('fSvc')+'</b><a href="https://dhbstays.net/availability/">'+t('nAv')+'</a><a href="https://dhbstays.net/dhb-services/">'+t('nSvc')+'</a><a href="https://dhbstays.net/menu/">'+t('nMenu')+'</a><a href="https://dhbstays.net/blog/">'+t('nBlog')+'</a></div><div><b>'+t('nContact')+'</b><a href="https://wa.me/201202984444">WhatsApp</a><a href="tel:+201065390088" dir="ltr">+20 106 539 0088</a><a href="https://dhbstays.net/privacy-policy/">Privacy</a></div>';
   $('#steps').innerHTML=['st1','st2','st3'].map(k=>'<li><b>'+t(k)+'</b><span>'+t(k+'p')+'</span></li>').join('');
   $('#faqList').innerHTML=FAQ.map(f=>'<details><summary>'+f[0][li()]+'<i><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="a">'+f[1][li()]+'</div></details>').join('');
   renderFilm();
@@ -629,18 +710,22 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.
 
 render();
 
-/* motion */
-if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+/* motion: GSAP/Lenis load with defer so the copy above renders without waiting for them */
+const motion=()=>{
+if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const late=performance.now()>2000; // slow connection: the hero is already on screen, do not hide and replay it
 root.classList.add('js');gsap.registerPlugin(ScrollTrigger);
 if(window.Lenis&&!matchMedia('(pointer:coarse)').matches){const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(x=>lenis.raf(x*1000));gsap.ticker.lagSmoothing(0);
   root.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1){const tg=document.querySelector(a.getAttribute('href'));if(tg){e.preventDefault();lenis.scrollTo(tg,{offset:-10})}}})}
-const tl=gsap.timeline();
+if(!late){const tl=gsap.timeline();
 tl.from('.hero img.bg',{scale:1.12,duration:2.2,ease:'power3.out'})
   .from('.top .bar',{opacity:0,y:-16,duration:.8},'<.2')
   .from('.hero .eyebrow',{opacity:0,x:-20,duration:.7},'<.1')
   .from('#heroTitle .w>span',{yPercent:110,duration:1,stagger:.08,ease:'power4.out'},'<.1')
-  .from('.hero .sub,.hero .trust,.hero .search',{opacity:0,y:20,duration:.8,stagger:.12},'<.35');
+  .from('.hero .sub,.hero .trust,.hero .search',{opacity:0,y:20,duration:.8,stagger:.12},'<.35');}
 gsap.to('.hero img.bg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+};
+if(window.gsap) motion(); else window.addEventListener('DOMContentLoaded',motion,{once:true});
 })();
 </script>
