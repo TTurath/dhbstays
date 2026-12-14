@@ -31,6 +31,7 @@
 .dt .avt small{font-size:13px;color:var(--ink-2)}
 .dt .avt .ask{color:var(--copper-ink)}
 .dt .avt .pill{justify-self:start}
+.dt .avt .acts{display:flex;flex-wrap:wrap;gap:8px}
 .dt .avt .units{display:flex;flex-wrap:wrap;gap:6px}
 .dt .avt .units span{font-size:12px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);direction:ltr;unicode-bidi:isolate}
 .dt .avstaff{margin-top:18px}
@@ -89,7 +90,7 @@ const T=Object.assign({},BASE_T,{
  avIn:['Check-in','الوصول'], avOut:['Check-out','المغادرة'], qTonight:['Tonight','الليلة'], qWeekend:['This weekend','نهاية الأسبوع'], qWeek:['Next 7 nights','7 ليالٍ قادمة'],
  avFree:['free','متاحة'], avOf:['of {n} units','من {n} وحدة'], avNights:['{n} nights','{n} ليالٍ'], avNight1:['1 night','ليلة واحدة'],
  avAsk:['{n} more on request','{n} وحدة أخرى عند الطلب'], avNone:['Fully booked for these dates','محجوز بالكامل في هذه التواريخ'],
- avBook:['Request on WhatsApp','اطلب عبر واتساب'], avAskBtn:['Ask on WhatsApp','اسأل عبر واتساب'],
+ avBook:['Request on WhatsApp','اطلب عبر واتساب'], avBookNow:['Book now','احجز الآن'], avWaShort:['WhatsApp','واتساب'], avAskBtn:['Ask on WhatsApp','اسأل عبر واتساب'],
  avBad:['Check-out must be after check-in.','تاريخ المغادرة لازم يكون بعد الوصول.'],
  avLoading:['Loading live availability…','جارٍ تحميل الإتاحة…'],
  avLive:['Live from our booking system. Updated {t}.','مباشر من نظام الحجز. آخر تحديث {t}.'],
@@ -136,6 +137,15 @@ function countGroups(groups,av,a,b){
   return groups.map(g=>{const r={id:g.id,name:g.name,total:g.units.length,free:[],booked:[],unknown:[]};
     g.units.forEach(c=>r[av.status(c,a,b)].push(c));return r});
 }
+/* Kwentra online booking engine (same link its form widget opens). KW_BOOK=false hides the Book now button:
+   off until Kwentra Online Booking returns rooms (it returned none on 14 Dec 2026). */
+const KW_BOOK=false, KW_COMPANY='323', KW_URL='https://manage.kwentra.com/reservation/online/#/filter?';
+function obLink(a,b,lang,adults){const dmy=d=>pad2(d.getDate())+'-'+pad2(d.getMonth()+1)+'-'+d.getFullYear();
+  const q=[['arrival',dmy(a)],['departure',dmy(b)],['selling_type','rooms'],['selling_types','Rooms'],
+    ['rooms_info',JSON.stringify([{id:0,adults:adults||1,children:0,children_ages:[]}])],['promo',''],['voucher',''],['profile_id',''],
+    ['currency','USD'],['date_format','DD-MM-YYYY'],['room_type',''],['selected_hotel',''],['lang',lang==='ar'?'ar':'en-us'],
+    ['company',KW_COMPANY],['max_num_rooms','10'],['instances',''],['specific_rooms_selling','false']];
+  return KW_URL+q.map(x=>x[0]+'='+encodeURIComponent(x[1])).join('&')}
 /*/AVCORE*/
 
 const TC={studio:'var(--t-studio)',lux:'var(--t-lux)',luxB:'var(--t-lux)',luxN:'var(--t-lux)','1br':'var(--t-1br)','2br':'var(--t-2br)'};
@@ -163,7 +173,8 @@ function draw(){
       '<div class="meter"><i style="width:'+Math.round(100*f/r.total)+'%"></i></div>'+
       '<small>'+(n===1?t('avNight1'):t('avNights').replace('{n}',n))+(f||k?'':' · '+t('avNone'))+'</small>'+
       (k?'<small class="ask">'+t('avAsk').replace('{n}',k)+'</small>':'')+
-      (f||k?'<a class="pill pill-copper" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t(f?'avBook':'avAskBtn')+'</a>':'')+
+      (f&&KW_BOOK?'<div class="acts"><a class="pill pill-copper" href="'+obLink(S.a,S.b,L)+'" target="_blank" rel="noopener">'+t('avBookNow')+'</a><a class="pill pill-line" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t('avWaShort')+'</a></div>'
+        :f||k?'<a class="pill pill-copper" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t(f?'avBook':'avAskBtn')+'</a>':'')+
       '<div class="units" hidden>'+r.free.map(c=>'<span>'+c+'</span>').join('')+'</div></article>'}).join('');
   $$('#avTypes .units').forEach(u=>u.hidden=!$('#avStaff').open);
 }
