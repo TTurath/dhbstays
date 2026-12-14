@@ -6,7 +6,7 @@
 @font-face{font-family:"PP-Pangaia";src:url("https://dhbstays.net/wp-content/uploads/2026/01/PPPangaia-Ultralight.woff") format("woff");font-weight:200;font-display:swap}
 @font-face{font-family:"PP-Pangaia";src:url("https://dhbstays.net/wp-content/uploads/2026/01/PPPangaia-Medium.woff") format("woff");font-weight:500;font-display:swap}
 :root{
-  --sand:#F3EEE6;--paper:#FBF8F3;--ink:#232220;--ink-2:#5D6475;--mute:#8D8478;--line:#E3DACD;
+  --sand:#F3EEE6;--paper:#FBF8F3;--ink:#232220;--ink-2:#5D6475;--mute:#736A5E;--line:#E3DACD;
   --copper:#DA7535;--copper-2:#E19463;--copper-ink:#A9561F;--copper-wash:rgba(218,117,53,.10);
   --night:#14110F;--night-2:#201B18;--cream:#F6EFE6;
   --f-display:"PP-Pangaia","Cormorant Garamond",Georgia,serif;
@@ -61,7 +61,7 @@ body{background:var(--sand);margin:0}
 .ds .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .ds .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),border-color .35s}
 .ds .pill:hover{transform:translateY(-2px)}
-.ds .pill-copper{background:var(--copper);color:#fff}.ds .pill-copper:hover{background:#c4642a}
+.ds .pill-copper{background:#B85B22;color:#fff}.ds .pill-copper:hover{background:#c4642a}
 .ds .pill-ghost{border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
 .ds .pill-ghost:hover{background:#fff;color:var(--ink)}
 .ds .pill-ink{background:var(--ink);color:#fff}.ds .pill-ink:hover{background:var(--copper)}
@@ -253,7 +253,7 @@ body.rtl .ds :is(.h2-alt,.lockup b,footer .ba,.contact b,.spec b,.num,.step i,.m
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
 
-<div class="ds" id="ds" lang="en" dir="ltr">
+<div class="ds" id="ds" lang="en" dir="ltr"><script>(function(){var r=document.getElementById('ds');if(!r)return;var L=null;try{L=localStorage.getItem('dhb-lang')}catch(e){}L=L||(/^ar/i.test(navigator.language||'')?'ar':'en');if(/\blang=ar/.test(location.search)||/\/ar\//.test(location.pathname))L='ar';r.lang=L;r.dir=L==='ar'?'rtl':'ltr'})()</script>
   <div class="intro" id="intro" hidden><svg aria-hidden="true"><use href="#dhb-mono"/></svg><span class="ln"></span></div>
 
   <header class="hero" id="top">
@@ -263,7 +263,7 @@ body.rtl .ds :is(.h2-alt,.lockup b,footer .ba,.contact b,.spec b,.num,.step i,.m
         <svg aria-hidden="true"><use href="#dhb-mono"/></svg>
         <span><b>DHB STAYS</b><small data-i="lux">Luxury Apartments</small></span>
       </a>
-      <button class="pill pill-ghost" id="langTop" type="button">العربية</button>
+      <button class="pill pill-ghost" id="langTop" type="button" data-no-translation>العربية</button>
     </div>
     <div class="wrap hero-body">
       <div class="eyebrow" data-i="heroK">Guest services · Downtown Cairo</div>
@@ -287,7 +287,7 @@ body.rtl .ds :is(.h2-alt,.lockup b,footer .ba,.contact b,.spec b,.num,.step i,.m
         <a class="tab" href="#cars" data-i="tCars">Transport</a>
       </nav>
       <span class="spacer"></span>
-      <button class="lang" id="lang" type="button">العربية</button>
+      <button class="lang" id="lang" type="button" data-no-translation>العربية</button>
     </div></div>
   </div>
 

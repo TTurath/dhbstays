@@ -99,3 +99,17 @@ test('availability: counts free, booked and unknown units per group', () => {
   const [r] = countGroups(groupsOf(units, []), av, parseD('2027-01-01'), parseD('2027-01-02'));
   assert.deepEqual([r.free, r.booked, r.unknown], [['G-102'], ['G-103'], ['G-302']]);
 });
+
+test('availability: Kwentra booking link carries the dates in its DD-MM-YYYY format and our company id', () => {
+  const core = readFileSync(join(ROOT, 'Website/Pages/availability_tpl.html'), 'utf8');
+  const block = core.slice(core.indexOf('/*AVCORE*/'), core.indexOf('/*/AVCORE*/'));
+  const { obLink, parseD } = new Function(block + '\nreturn {obLink, parseD};')();
+  const u = obLink(parseD('2027-01-05'), parseD('2027-01-08'), 'ar');
+  assert.ok(u.startsWith('https://manage.kwentra.com/reservation/online/#/filter?'));
+  const q = new URLSearchParams(u.split('?')[1]);
+  assert.equal(q.get('arrival'), '05-01-2027');
+  assert.equal(q.get('departure'), '08-01-2027');
+  assert.equal(q.get('company'), '323');
+  assert.equal(q.get('lang'), 'ar');
+  assert.equal(JSON.parse(q.get('rooms_info'))[0].adults, 1);
+});

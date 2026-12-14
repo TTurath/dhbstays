@@ -85,9 +85,26 @@ def bi(en, ar):
     return "[dhb_en]" + en + "[/dhb_en][dhb_ar]" + ar + "[/dhb_ar]"
 
 
-def ssr(o, hero_key=None, faq_id="faqList"):
+# Sets lang/dir on the page root as soon as the parser reaches it (same rule as the page JS: saved choice,
+# browser language, /ar/ path or ?lang=ar). Without it /ar/ paints left to right until the main script runs,
+# then everything jumps (CLS 0.38 on /ar/ on 14 Dec 2026).
+EARLY_DIR = ("<script>(function(){var r=document.getElementById('dt');if(!r)return;var L=null;"
+             "try{L=localStorage.getItem('dhb-lang')}catch(e){}L=L||(/^ar/i.test(navigator.language||'')?'ar':'en');"
+             "if(/[?&]lang=ar/.test(location.search)||/\\/ar\\//.test(location.pathname))L='ar';"
+             "r.lang=L;r.dir=L==='ar'?'rtl':'ltr'})()</script>")
+# Arabic font preloads live in WPCode 6248 (wp_head), picked by device because Google serves phones other file names.
+
+
+def words(h):
+    """same markup the page JS builds for the hero title: every word in <span class="w"><span>…</span></span>"""
+    return " ".join('<span class="w"><span>' + w + "</span></span>" for w in h.split(" "))
+
+
+def ssr(o, hero_key=None, faq_id="faqList", hero_words=False):
     T = parse_T(o)
     n = [0]
+    o, k = re.subn(r'(<div class="dt" id="dt"[^>]*>)', lambda m: m.group(1) + EARLY_DIR, o, count=1)
+    n[0] += k
 
     def fill(m):
         tag, attrs, key = m.group(1), m.group(2), m.group(3)
@@ -102,7 +119,7 @@ def ssr(o, hero_key=None, faq_id="faqList"):
     # empty elements, or elements holding a static fallback (no nested element of the same tag)
     o = re.sub(r'<(\w+)((?:\s[^>]*?)?\sdata-i="(\w+)"[^>]*)>((?:(?!<\1[\s>]).)*?)</\1>', fill, o, flags=re.S)
     if hero_key and hero_key in T:
-        o, k = re.subn(r'(<h1 id="heroTitle">)[^<]*(</h1>)', lambda m: m.group(1) + bi(*T[hero_key]) + m.group(2), o, count=1)
+        o, k = re.subn(r'(<h1 id="heroTitle">)[^<]*(</h1>)', lambda m: m.group(1) + (bi(words(T[hero_key][0]), words(T[hero_key][1])) if hero_words else bi(*T[hero_key])) + m.group(2), o, count=1)
         n[0] += k
     faq = parse_FAQ(o)
     if faq:
