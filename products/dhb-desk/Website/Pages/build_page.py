@@ -74,7 +74,9 @@ assert "%%CSS%%" not in s and "%%HEADER%%" not in s
 if TYPE:
     import type_pages
     _req = urllib.request.Request("https://dhbstays.net/wp-json/dhb/v1/listings", headers={"User-Agent": "Mozilla/5.0"})
-    _tmap, _cp = type_pages.make(TYPE, __import__("json").loads(units), urllib.request.urlopen(_req, timeout=60).read().decode("utf-8"))
+    # DHB_LISTINGS=<file>: use a saved copy of /wp-json/dhb/v1/listings (offline builds, or when the API is not reachable)
+    _lj = open(os.environ["DHB_LISTINGS"], encoding="utf-8").read() if os.environ.get("DHB_LISTINGS") else urllib.request.urlopen(_req, timeout=60).read().decode("utf-8")
+    _tmap, _cp = type_pages.make(TYPE, __import__("json").loads(units), _lj)
     for k, v in _tmap.items():
         s = s.replace(k, v)
 

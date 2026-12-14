@@ -4,7 +4,7 @@
 <style>
 /* DHB Stays — Downtown Cairo (Marouf) location page. Same design system as /menu/ and /dhb-services/. Structure phase: no photos. */
 :root{
-  --sand:#F3EEE6;--paper:#FBF8F3;--ink:#232220;--ink-2:#5D6475;--mute:#8D8478;--line:#E3DACD;
+  --sand:#F3EEE6;--paper:#FBF8F3;--ink:#232220;--ink-2:#5D6475;--mute:#736A5E;--line:#E3DACD;
   --copper:#DA7535;--copper-2:#E19463;--copper-ink:#A9561F;--copper-wash:rgba(218,117,53,.10);
   --night:#14110F;--night-2:#201B18;--cream:#F6EFE6;
   --t-studio:#DA7535;--t-lux:#201B18;--t-lux-ink:#E3BE7A;--t-1br:#2C7A80;--t-2br:#7E3F5C;
@@ -40,7 +40,7 @@ body.rtl .dt :is(.alt-d,.lockup b,footer .ba,.stat b,.sec-num,.meter b,.nights b
 .dt .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),border-color .35s,opacity .3s}
 .dt .pill:hover{transform:translateY(-2px)}
 .dt .pill[disabled]{opacity:.4;pointer-events:none}
-.dt .pill-copper{background:var(--copper);color:#fff}.dt .pill-copper:hover{background:#c4642a}
+.dt .pill-copper{background:#B85B22;color:#fff}.dt .pill-copper:hover{background:#c4642a}
 .dt .pill-ghost{border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.06)}.dt .pill-ghost:hover{background:#fff;color:var(--ink)}
 .dt .pill-ink{background:var(--ink);color:#fff}.dt .pill-ink:hover{background:var(--copper)}
 .dt .pill-line{border:1px solid var(--line);background:var(--paper);color:var(--ink)}.dt .pill-line:hover{border-color:var(--ink)}
@@ -58,6 +58,7 @@ body.rtl .dt :is(.alt-d,.lockup b,footer .ba,.stat b,.sec-num,.meter b,.nights b
 .dt .hero-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px;position:relative;z-index:5}
 .dt .hero-top .lockup{margin-inline-end:auto}
 .dt .hnav{display:flex;align-items:center;gap:22px;font-size:14px;color:#fff}
+.dt .hnav>a{white-space:nowrap}
 .dt .hnav>a,.dt .hnav .dd-btn{opacity:.85;transition:opacity .3s var(--ease),color .3s var(--ease)}
 .dt .hnav>a:hover{opacity:1;color:var(--copper-2)}
 .dt .hnav>a[aria-current]{opacity:1;color:var(--copper-2)}
@@ -91,7 +92,7 @@ body.rtl .dt :is(.alt-d,.lockup b,footer .ba,.stat b,.sec-num,.meter b,.nights b
 .dt .m-locs small{display:block;font-size:13px;opacity:.65;margin-top:2px}
 .dt .m-locs a.all b{font-size:15px;color:var(--copper-2)}
 @media (max-width:1100px){.dt .hnav{gap:16px;font-size:13.5px}}
-@media (max-width:960px){.dt .hnav{display:none}.dt .burger{display:grid}}
+@media (max-width:1180px){.dt .hnav{display:none}.dt .burger{display:grid}}
 .dt .lockup{display:flex;align-items:center;gap:12px}
 .dt .lockup svg{width:34px;height:38px;color:#fff}
 .dt .lockup b{display:block;font-family:var(--f-display);font-weight:500;font-size:19px;letter-spacing:.04em;line-height:1}
@@ -589,7 +590,7 @@ body.admin-bar .dt .bbar{top:32px}
     <button class="x" id="mnavX" type="button" aria-label="Close">×</button>
     <a class="m-main" href="https://dhbstays.net/" data-i="nHome">Home</a>
     <div class="m-group"><div class="m-label" data-i="nLoc">Locations</div><div class="m-locs" id="mLocs"></div></div>
-    <a class="m-main" href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a class="m-main" href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a class="m-main" href="https://dhbstays.net/blog/" data-i="nBlog">Journal</a><a class="m-main" href="#book" data-i="nContact">Contact</a>
+    <a class="m-main" href="https://dhbstays.net/availability/" data-i="nAv">Availability</a><a class="m-main" href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a><a class="m-main" href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a><a class="m-main" href="https://dhbstays.net/blog/" data-i="nBlog">Journal</a><a class="m-main" href="#book" data-i="nContact">Contact</a>
   </nav>
 
   <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -601,6 +602,7 @@ body.admin-bar .dt .bbar{top:32px}
       <nav class="hnav" aria-label="Main">
         <a href="https://dhbstays.net/" data-i="nHome">Home</a>
         <div class="dd" id="locDD"><button class="dd-btn" id="locBtn" type="button" aria-expanded="false" aria-controls="locPanel"><span data-i="nLoc">Locations</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel" id="locPanel" role="menu"></div></div>
+        <a href="https://dhbstays.net/availability/" data-i="nAv">Availability</a>
         <a href="https://dhbstays.net/dhb-services/" data-i="nSvc">Services</a>
         <a href="https://dhbstays.net/menu/" data-i="nMenu">Restaurant &amp; Bar Menu</a>
         <a href="https://dhbstays.net/blog/" data-i="nBlog">Journal</a>
@@ -987,7 +989,7 @@ const MQ=[['Studios','استوديوهات'],['One bedroom','غرفة نوم'],[
 let L=(()=>{try{return localStorage.getItem('dhb-lang')}catch(e){return null}})()||(/^ar/i.test(navigator.language||'')?'ar':'en');
 if(/[?&]lang=ar/.test(location.search)||/\/ar\//.test(location.pathname)) L='ar';
 const t=k=>T[k]?T[k][L==='ar'?1:0]:''; const li=()=>L==='ar'?1:0;
-const NAVT={nHome:['Home','الرئيسية'],nLoc:['Locations','المواقع'],nSvc:['Services','الخدمات'],nMenu:['Restaurant & Bar Menu','منيو المطعم والبار'],nBlog:['Journal','المدونة'],nContact:['Contact','تواصل معنا'],nAll:['All properties','كل الوحدات']};
+const NAVT={nHome:['Home','الرئيسية'],nAv:['Availability','المتاح الآن'],nLoc:['Locations','المواقع'],nSvc:['Services','الخدمات'],nMenu:['Restaurant & Bar Menu','منيو المطعم والبار'],nBlog:['Journal','المدونة'],nContact:['Contact','تواصل معنا'],nAll:['All properties','كل الوحدات']};
 for(const k in NAVT){if(!T[k])T[k]=NAVT[k]}
 const NAVLOCS=[
  {cur:1,img:'https://dhbstays.net/wp-content/uploads/2026/01/dhbstays_hero_images_3-768x432.webp',href:'https://dhbstays.net/downtown-cairo/',name:['Downtown Cairo','وسط البلد'],k:['Marouf · Qasr El Nil','معروف · قصر النيل']},
@@ -995,7 +997,7 @@ const NAVLOCS=[
  {img:'https://dhbstays.net/wp-content/uploads/2026/02/hadayek-alhram-768x499.webp',href:'https://dhbstays.net/properties/dhb-stays-3br-pyramids-view-villa-at-hadayek-al-ahram/',name:['Pyramids View Villa','فيلا بإطلالة على الأهرامات'],k:['Hadayek Al-Ahram · Giza','حدائق الأهرام · الجيزة']},
  {img:'https://dhbstays.net/wp-content/uploads/2026/01/DHBStays_Hotel_Cairo_Hilton_Maadi_01-768x512.webp',href:'https://dhbstays.net/properties/hilton-maadi-urban-apartment/',name:['Hilton Maadi','هيلتون المعادي'],k:['Nile Corniche · Maadi','كورنيش النيل · المعادي']}];
 function renderNav(){
-  const lk=(l,img)=>'<a role="menuitem" href="'+l.href+'"'+(l.cur?' aria-current="page"':'')+'>'+(img?'<img src="'+l.img+'" alt="" loading="lazy" width="56" height="42">':'')+'<span><b>'+l.name[li()]+'</b><small>'+l.k[li()]+'</small></span></a>';
+  const lk=(l,img)=>'<a'+(img?' role="menuitem"':'')+' href="'+l.href+'"'+(l.cur?' aria-current="page"':'')+'>'+(img?'<img src="'+l.img+'" alt="" loading="lazy" width="56" height="42">':'')+'<span><b>'+l.name[li()]+'</b><small>'+l.k[li()]+'</small></span></a>';
   $('#locPanel').innerHTML=NAVLOCS.map(l=>lk(l,1)).join('')+'<a class="all" role="menuitem" href="https://dhbstays.net/properties/">'+t('nAll')+'</a>';
   $('#mLocs').innerHTML=NAVLOCS.map(l=>lk(l,0)).join('')+'<a class="all" href="https://dhbstays.net/properties/"><b>'+t('nAll')+'</b></a>';
 }
