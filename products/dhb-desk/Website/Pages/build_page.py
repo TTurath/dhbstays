@@ -7,7 +7,7 @@ import os, re, sys, shutil, base64, urllib.request
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, ".."))
 from _ssr import ssr
-HERO = {"about": "aT", "contact": "cT", "properties": "pT"}
+HERO = {"about": "aT", "contact": "cT", "properties": "pT", "availability": "avT"}
 page, mode, monof = sys.argv[1], sys.argv[2], sys.argv[3]
 TYPE = page[5:] if page.startswith("type-") else None  # type-studio | type-lux | type-1br | type-2br
 home = open(os.path.join(here, "..", "Home Page", "home_tpl.html"), encoding="utf-8").read()
@@ -31,7 +31,10 @@ parts = {
     "JS_LOCS": cut("const LOCS=[", "const POSTS=["),
     "JS_TILES": cut("const ICON=", "const T={"),
     "JS_T": cut("const T={", "const FAQ=[").replace("const T={", "const BASE_T={", 1),
-    "JS_CORE": cut("let L=(()=>", "function render(){").replace("page_type:'home'", "page_type:PAGE_TYPE"),
+    # the home film block is not on inner pages: guard it so a missing #filmCover does not stop the page script
+    "JS_CORE": cut("let L=(()=>", "function render(){").replace("page_type:'home'", "page_type:PAGE_TYPE")
+        .replace("function renderFilm(){", "function renderFilm(){if(!$('#filmCover'))return;", 1)
+        .replace("$('#filmCover').addEventListener(", "$('#filmCover')&&$('#filmCover').addEventListener(", 1),
     "NAV_RENDER": cut("  const lk=(l,img)=>", "  $('#steps')"),
     "NAV_BEH": cut("/* menu, lang, fab */", "/* lead form"),
     "LEAD": cut("/* lead form", "render();\n\n/* motion */").replace("unit_type:'home'", "unit_type:PAGE_TYPE"),

@@ -1,0 +1,202 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+%%CSS%%
+<style>
+/* DHB Stays — Availability page (on top of the shared home system).
+   Live free-unit counts per unit type, from GET /wp-json/dhb/v1/availability (Kwentra webhook + WP Rentals calendars). */
+.dt .hero.phero{min-height:clamp(380px,52svh,560px);background:var(--night)}
+.dt .phero h1{font-size:clamp(44px,6.6vw,92px)}
+.dt[dir=rtl] .phero h1{font-size:clamp(38px,5.6vw,76px)}
+.dt .avbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:18px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.dt .avbar label{display:grid;gap:6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.dt[dir=rtl] .avbar label{letter-spacing:0;font-size:13px}
+.dt .avbar input{font:inherit;font-size:15px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);min-width:170px}
+.dt .avbar .quick{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+.dt .avbar .quick button{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.dt .avbar .quick button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dt .avnote{margin-top:12px;font-size:13.5px;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.dt .avnote .dot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}
+.dt .avnote[data-mode=live] .dot{background:#1f9d58;box-shadow:0 0 0 4px rgba(31,157,88,.15)}
+.dt .avtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.dt .avt{display:grid;gap:12px;align-content:start;padding:24px 22px;border-radius:24px;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--tc)}
+.dt .avt h3{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.1}
+.dt[dir=rtl] .avt h3{font-family:var(--f-ar-display);font-size:22px}
+.dt .avt .big{display:flex;align-items:baseline;gap:8px}
+.dt .avt .big b{font-size:52px;line-height:1;font-weight:500;color:var(--ink)}
+.dt .avt .big span{font-size:14px;color:var(--ink-2)}
+.dt .avt.none .big b{color:var(--mute)}
+.dt .avt .meter{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.dt .avt .meter i{display:block;height:100%;background:var(--tc)}
+.dt .avt small{font-size:13px;color:var(--ink-2)}
+.dt .avt .ask{color:var(--copper-ink)}
+.dt .avt .pill{justify-self:start}
+.dt .avt .units{display:flex;flex-wrap:wrap;gap:6px}
+.dt .avt .units span{font-size:12px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);direction:ltr;unicode-bidi:isolate}
+.dt .avstaff{margin-top:18px}
+.dt .avstaff summary{cursor:pointer;font-size:13.5px;color:var(--ink-2)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
+
+<div class="dt" id="dt" lang="en" dir="ltr">
+  <a class="skip" href="#main">Skip to content</a>
+%%HEADER%%
+  <main id="main">
+  <div class="hero phero" id="top">
+    <div class="wrap hero-body">
+      <div class="eyebrow" data-i="avK">Live availability · Downtown Cairo</div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" data-i="avSub"></p>
+    </div>
+  </div>
+
+  <section id="avail"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">01 — <span data-i="av1K">WHAT IS FREE</span></span>
+      <h2 data-i="av1H" data-html></h2>
+    </div>
+    <form class="avbar" id="avForm" onsubmit="return false">
+      <label><span data-i="avIn">Check-in</span><input type="date" id="avA" required></label>
+      <label><span data-i="avOut">Check-out</span><input type="date" id="avB" required></label>
+      <div class="quick" id="avQuick"></div>
+    </form>
+    <p class="avnote" id="avNote" data-mode="loading" aria-live="polite"><span class="dot"></span><span id="avNoteT"></span></p>
+    <div class="avtypes" id="avTypes" aria-live="polite"></div>
+    <details class="avstaff" id="avStaff"><summary data-i="avShow">Show unit codes</summary></details>
+  </div></section>
+
+<!--BOOKNUM 02-->
+%%BOOK%%
+  </main>
+%%FOOTER%%
+</div>
+
+<script src="%%LIB%%gsap.min.js"></script>
+<script src="%%LIB%%ScrollTrigger.min.js"></script>
+<script src="%%LENIS%%lenis.min.js"></script>
+<script>
+(function(){
+const root=document.getElementById('dt'); if(!root) return;
+const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', UNITS=%%UNITS%%, PAGE_TYPE='availability', AV_URL='%%AVURL%%';
+%%JS_LOCS%%
+%%JS_T%%
+const T=Object.assign({},BASE_T,{
+ avK:['Live availability · Downtown Cairo','الإتاحة المباشرة · وسط البلد'], avT:['What is <em>free</em> now','المتاح <em>الآن</em>'],
+ avSub:['Free units by type, straight from our booking system. Pick your dates; reception confirms on WhatsApp before anything is charged.','الوحدات المتاحة حسب النوع، مباشرة من نظام الحجز لدينا. اختر تواريخك وسيؤكد لك الاستقبال عبر واتساب قبل أي دفع.'],
+ av1K:['WHAT IS FREE','المتاح'], av1H:['Free units <em>by type</em>','الوحدات المتاحة <em>حسب النوع</em>'],
+ avIn:['Check-in','الوصول'], avOut:['Check-out','المغادرة'], qTonight:['Tonight','الليلة'], qWeekend:['This weekend','نهاية الأسبوع'], qWeek:['Next 7 nights','7 ليالٍ قادمة'],
+ avFree:['free','متاحة'], avOf:['of {n} units','من {n} وحدة'], avNights:['{n} nights','{n} ليالٍ'], avNight1:['1 night','ليلة واحدة'],
+ avAsk:['{n} more on request','{n} وحدة أخرى عند الطلب'], avNone:['Fully booked for these dates','محجوز بالكامل في هذه التواريخ'],
+ avBook:['Request on WhatsApp','اطلب عبر واتساب'], avAskBtn:['Ask on WhatsApp','اسأل عبر واتساب'],
+ avBad:['Check-out must be after check-in.','تاريخ المغادرة لازم يكون بعد الوصول.'],
+ avLoading:['Loading live availability…','جارٍ تحميل الإتاحة…'],
+ avLive:['Live from our booking system. Updated {t}.','مباشر من نظام الحجز. آخر تحديث {t}.'],
+ avOff:['Live availability could not load right now. Ask us on WhatsApp and we confirm in minutes.','تعذّر تحميل الإتاحة الآن. راسلنا عبر واتساب وسنؤكد لك خلال دقائق.'],
+ avShow:['Show unit codes','اعرض أرقام الوحدات'],
+ tStudio:['Studio','استوديو'], tLux:['Luxury Studio','استوديو فاخر'], tLuxB:['Luxury Studio with balcony','استوديو فاخر ببلكونة'], tLuxN:['Luxury Studio, no balcony','استوديو فاخر بدون بلكونة'],
+ t1br:['One Bedroom','غرفة نوم واحدة'], t2br:['Two Bedroom','غرفتا نوم']
+});
+%%JS_CORE%%
+
+/*AVCORE*/
+/* Pure availability logic (tested in scripts/dhb-desk.test.mjs). No DOM here. */
+/* Luxury studios with a balcony. Empty = one "Luxury Studio" group; fill with unit codes to split it. */
+const LUX_BALCONY=[];
+const pad2=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+function expand(ranges,set){(ranges||[]).forEach(r=>{for(let d=parseD(r[0]);d&&d<=parseD(r[1]);d.setDate(d.getDate()+1))set.add(dkey(d))});return set}
+/* j = endpoint JSON. Kwentra (j.kw) wins on every night it covers; else the website calendar (j.units); else unknown. */
+function makeAV(j){
+  const web={},kc={},kb={};
+  for(const c in (j&&j.units)||{})web[c]=expand(j.units[c],new Set());
+  for(const c in (j&&j.kw)||{}){kc[c]=expand(j.kw[c].c,new Set());kb[c]=expand(j.kw[c].b,new Set())}
+  /* status of one unit for nights [a,b): 'free' | 'booked' | 'unknown' */
+  const status=(code,a,b)=>{let unknown=false;
+    for(const d=new Date(a);d<b;d.setDate(d.getDate()+1)){const k=dkey(d);
+      if(kc[code]&&kc[code].has(k)){if(kb[code].has(k))return 'booked';continue}
+      if(web[code]){if(web[code].has(k))return 'booked';continue}
+      unknown=true}
+    return unknown?'unknown':'free'};
+  return {status};
+}
+/* groups: [{id,name,units:[codes]}] in display order */
+function groupsOf(units,luxBalcony){
+  const lb=new Set(luxBalcony||[]),G=[],add=(id,name,f)=>{const u=units.filter(f).map(x=>x[0]);if(u.length)G.push({id,name,units:u})};
+  add('studio','tStudio',u=>u[1]==='studio');
+  if(lb.size){add('luxB','tLuxB',u=>u[1]==='lux'&&lb.has(u[0]));add('luxN','tLuxN',u=>u[1]==='lux'&&!lb.has(u[0]))}
+  else add('lux','tLux',u=>u[1]==='lux');
+  add('1br','t1br',u=>u[1]==='1br');
+  add('2br','t2br',u=>u[1]==='2br');
+  return G;
+}
+function countGroups(groups,av,a,b){
+  return groups.map(g=>{const r={id:g.id,name:g.name,total:g.units.length,free:[],booked:[],unknown:[]};
+    g.units.forEach(c=>r[av.status(c,a,b)].push(c));return r});
+}
+/*/AVCORE*/
+
+const TC={studio:'var(--t-studio)',lux:'var(--t-lux)',luxB:'var(--t-lux)',luxN:'var(--t-lux)','1br':'var(--t-1br)','2br':'var(--t-2br)'};
+const S={a:null,b:null,q:'tonight',av:null,mode:'loading',updated:null};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function quick(q){const t0=today();let a=t0,b=addD(t0,1);
+  if(q==='weekend'){const dow=t0.getDay();const th=(4-dow+7)%7;a=addD(t0,th);b=addD(a,2)} /* Thu → Sat, Egyptian weekend */
+  if(q==='week'){b=addD(t0,7)}
+  S.a=a;S.b=b;S.q=q;$('#avA').value=dkey(a);$('#avB').value=dkey(b)}
+const fmtD=d=>d.toLocaleDateString(L==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short'});
+function waFor(name,n){const a=fmtD(S.a),b=fmtD(S.b);
+  return waLink(L==='ar'?'مرحبًا DHB Stays، أريد '+name+' من '+a+' إلى '+b+'. هل هو متاح؟':'Hello DHB Stays, I would like a '+name+' from '+a+' to '+b+'. Is it available?')}
+function draw(){
+  const note=$('#avNote');note.dataset.mode=S.mode;
+  $('#avNoteT').textContent=S.mode==='live'?t('avLive').replace('{t}',S.updated?S.updated.toLocaleString(L==='ar'?'ar-EG':'en-GB',{hour:'numeric',minute:'2-digit',day:'numeric',month:'short'}):'—'):t(S.mode==='off'?'avOff':'avLoading');
+  $$('#avQuick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===S.q)));
+  if(!(S.a&&S.b&&S.b>S.a)){$('#avTypes').innerHTML='<p>'+t('avBad')+'</p>';return}
+  const groups=groupsOf(UNITS,LUX_BALCONY);
+  if(S.mode!=='live'){$('#avTypes').innerHTML=groups.map(g=>'<article class="avt" style="--tc:'+TC[g.id]+'"><h3>'+t(g.name)+'</h3><a class="pill pill-copper" href="'+waFor(t(g.name))+'" target="_blank" rel="noopener">'+t('avAskBtn')+'</a></article>').join('');return}
+  const rows=countGroups(groups,S.av,S.a,S.b),n=Math.round((S.b-S.a)/864e5);
+  $('#avTypes').innerHTML=rows.map(r=>{const f=r.free.length,k=r.unknown.length,name=t(r.name);
+    return '<article class="avt'+(f?'':' none')+'" style="--tc:'+TC[r.id]+'"><h3>'+name+'</h3>'+
+      '<div class="big"><b>'+f+'</b><span>'+t('avFree')+' · '+t('avOf').replace('{n}',r.total)+'</span></div>'+
+      '<div class="meter"><i style="width:'+Math.round(100*f/r.total)+'%"></i></div>'+
+      '<small>'+(n===1?t('avNight1'):t('avNights').replace('{n}',n))+(f||k?'':' · '+t('avNone'))+'</small>'+
+      (k?'<small class="ask">'+t('avAsk').replace('{n}',k)+'</small>':'')+
+      (f||k?'<a class="pill pill-copper" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t(f?'avBook':'avAskBtn')+'</a>':'')+
+      '<div class="units" hidden>'+r.free.map(c=>'<span>'+c+'</span>').join('')+'</div></article>'}).join('');
+  $$('#avTypes .units').forEach(u=>u.hidden=!$('#avStaff').open);
+}
+async function load(){try{const r=await fetch(AV_URL,{credentials:'omit'});if(!r.ok)throw new Error(r.status);const j=await r.json();
+  S.av=makeAV(j);S.updated=j.kw_updated?new Date(j.kw_updated):j.updated?new Date(j.updated):null;S.mode='live'}catch(e){S.mode='off'}draw()}
+
+function render(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(!v)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  $('#heroTitle').innerHTML=t('avT').split(' ').map(w=>'<span class="w"><span>'+w+'</span></span>').join(' ');
+  $('#lang').textContent=L==='ar'?'English':'العربية';
+  $('#avQuick').innerHTML=[['tonight','qTonight'],['weekend','qWeekend'],['week','qWeek']].map(q=>'<button type="button" data-q="'+q[0]+'">'+t(q[1])+'</button>').join('');
+  const lf=$('#lfLoc'),c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2;
+  draw();
+%%NAV_RENDER%%
+}
+%%NAV_BEH%%
+%%LEAD%%
+quick('tonight');
+render();
+load();
+setInterval(()=>{if(!document.hidden)load()},5*60*1000);
+root.addEventListener('click',e=>{const b=e.target.closest('#avQuick button');if(b){quick(b.dataset.q);draw()}});
+root.addEventListener('change',e=>{if(e.target.id==='avA'||e.target.id==='avB'){S.a=parseD($('#avA').value);S.b=parseD($('#avB').value);S.q='';
+  if(e.target.id==='avA'&&S.a&&!(S.b>S.a)){S.b=addD(S.a,1);$('#avB').value=dkey(S.b)}draw()}});
+$('#avStaff').addEventListener('toggle',draw);
+const mn=dkey(today());$('#avA').min=mn;$('#avB').min=mn;
+%%MOTION_BASE%%
+const tl=gsap.timeline();
+tl.from('.top .bar',{opacity:0,y:-16,duration:.8})
+  .from('.hero .eyebrow',{opacity:0,x:-20,duration:.7},'<.1')
+  .from('#heroTitle .w>span',{yPercent:110,duration:1,stagger:.08,ease:'power4.out'},'<.1')
+  .from('.hero .sub',{opacity:0,y:20,duration:.8},'<.35');
+ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+})();
+</script>
