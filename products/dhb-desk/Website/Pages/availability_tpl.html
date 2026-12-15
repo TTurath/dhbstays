@@ -35,10 +35,6 @@
 .dt .avt .ask{color:var(--copper-ink)}
 .dt .avt .pill{justify-self:start}
 .dt .avt .acts{display:flex;flex-wrap:wrap;gap:8px}
-.dt .avt .units{display:flex;flex-wrap:wrap;gap:6px}
-.dt .avt .units span{font-size:12px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);direction:ltr;unicode-bidi:isolate}
-.dt .avstaff{margin-top:18px}
-.dt .avstaff summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);padding:12px 0;min-height:44px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
@@ -67,7 +63,6 @@
     </form>
     <p class="avnote" id="avNote" data-mode="loading" aria-live="polite"><span class="dot"></span><span id="avNoteT"></span></p>
     <div class="avtypes" id="avTypes" aria-live="polite"></div>
-    <details class="avstaff" id="avStaff"><summary data-i="avShow">Show unit codes</summary></details>
   </div></section>
 
 <!--BOOKNUM 02-->
@@ -99,7 +94,7 @@ const T=Object.assign({},BASE_T,{
  avLoading:['Loading live availability…','جارٍ تحميل الإتاحة…'],
  avLive:['Live from our booking system. Updated {t}.','مباشر من نظام الحجز. آخر تحديث {t}.'],
  avOff:['Live availability could not load right now. Ask us on WhatsApp and we confirm in minutes.','تعذّر تحميل الإتاحة الآن. راسلنا عبر واتساب وسنؤكد لك خلال دقائق.'],
- avShow:['Show unit codes','اعرض أرقام الوحدات'],
+
  tStudio:['Studio','استوديو'], tLux:['Luxury Studio','استوديو فاخر'], tLuxB:['Luxury Studio with balcony','استوديو فاخر ببلكونة'], tLuxN:['Luxury Studio, no balcony','استوديو فاخر بدون بلكونة'],
  t1br:['One Bedroom','غرفة نوم واحدة'], t2br:['Two Bedroom','غرفتا نوم']
 });
@@ -184,8 +179,7 @@ function draw(){
       (k?'<small class="ask">'+t('avAsk').replace('{n}',k)+'</small>':'')+
       (f&&KW_BOOK?'<div class="acts"><a class="pill pill-copper" href="'+obLink(S.a,S.b,L)+'" target="_blank" rel="noopener">'+t('avBookNow')+'</a><a class="pill pill-line" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t('avWaShort')+'</a></div>'
         :f||k?'<a class="pill pill-copper" href="'+waFor(name)+'" target="_blank" rel="noopener">'+t(f?'avBook':'avAskBtn')+'</a>':'')+
-      '<div class="units" hidden>'+r.free.map(c=>'<span>'+c+'</span>').join('')+'</div></article>'}).join('');
-  $$('#avTypes .units').forEach(u=>u.hidden=!$('#avStaff').open);
+      '</article>'}).join('');
 }
 async function load(){try{const r=await fetch(AV_URL,{credentials:'omit'});if(!r.ok)throw new Error(r.status);const j=await r.json();
   S.av=makeAV(j);S.updated=j.kw_updated?new Date(j.kw_updated):j.updated?new Date(j.updated):null;S.mode='live'}catch(e){S.mode='off'}draw()}
@@ -209,7 +203,6 @@ setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 root.addEventListener('click',e=>{const b=e.target.closest('#avQuick button');if(b){quick(b.dataset.q);draw()}});
 root.addEventListener('change',e=>{if(e.target.id==='avA'||e.target.id==='avB'){S.a=parseD($('#avA').value);S.b=parseD($('#avB').value);S.q='';
   if(e.target.id==='avA'&&S.a&&!(S.b>S.a)){S.b=addD(S.a,1);$('#avB').value=dkey(S.b)}draw()}});
-$('#avStaff').addEventListener('toggle',draw);
 const mn=dkey(today());$('#avA').min=mn;$('#avB').min=mn;
 %%MOTION_BASE%%
 const tl=gsap.timeline();

@@ -31,8 +31,9 @@ if ( ! function_exists( 'dhb_is_lean_page' ) ) {
 if ( ! function_exists( 'dhb_lean_dequeue' ) ) {
 	function dhb_lean_dequeue() {
 		if ( ! dhb_is_lean_page() ) { return; }
-		$keep_js  = array( 'google_gtagjs', 'chaty-front-end' );
-		$keep_css = array( 'chaty-front-css' );
+		$keep_js  = array( 'google_gtagjs', 'chaty-front-end', 'admin-bar' );
+		// signed-in editors see the WP toolbar: keep its styles, or "Skip to toolbar" and the bare menu show over the page
+		$keep_css = array( 'chaty-front-css', 'admin-bar', 'dashicons' );
 		$js = wp_scripts();
 		foreach ( (array) $js->queue as $h ) {
 			if ( ! in_array( $h, $keep_js, true ) ) { wp_dequeue_script( $h ); }
