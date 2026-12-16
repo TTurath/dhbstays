@@ -47,6 +47,13 @@
 .dt .meta{display:flex;flex-wrap:wrap;gap:6px}
 .dt .meta span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--copper-wash);color:var(--copper-ink)}
 .dt .meta .ic{width:14px;height:14px}
+.dt .tour .lst{display:grid;gap:6px}
+.dt .tour .lst small{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.dt[dir=rtl] .tour .lst small{letter-spacing:0;font-size:12.5px}
+.dt .tour ol.stops{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:13.5px;color:var(--ink)}
+.dt .tour ol.stops li::marker{color:var(--copper-ink);font-weight:600}
+.dt .tour li.no{color:var(--mute)}
+.dt .tour li.no .ic{color:#B4493A}
 .dt .tour ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px;color:var(--ink)}
 .dt .tour li{display:flex;gap:8px;align-items:flex-start}
 .dt .tour li .ic{flex:none;width:16px;height:16px;margin-top:2px;color:#1f9d58}
@@ -55,6 +62,43 @@
 .dt .price b{font-size:18px;font-weight:600}
 .dt .price b.req{font-size:15px;color:var(--copper-ink)}
 .dt .tour .ft .pill{min-height:44px}
+/* tour card (GetYourGuide-style: short pitch + top highlights; full details in a sheet) */
+.dt .tour{cursor:pointer}
+.dt .tour .acts{display:flex;gap:8px;flex-wrap:wrap}
+.dt .tour .ft{align-items:flex-end}
+/* tour details sheet */
+.dt .tdlg{padding:0;border:0;border-radius:28px;width:min(760px,calc(100vw - 24px));max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.dt .tdlg::backdrop{background:rgba(20,17,15,.62);backdrop-filter:blur(3px)}
+.dt .tdlg[open]{display:flex;flex-direction:column;animation:dlgIn .45s var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.dt .tdlg{width:100vw;max-width:100vw;max-height:92svh;margin:auto 0 0;border-radius:24px 24px 0 0}}
+.dt .dlg-in{display:flex;flex-direction:column;max-height:inherit;min-height:0;overflow:hidden}
+.dt .dlg-top{position:relative;flex:none}
+.dt .dlg-top .art{aspect-ratio:auto;height:150px;background:linear-gradient(160deg,#201B18,#14110F);color:#E19463;display:grid;place-items:center}
+.dt .dlg-top .art svg{height:110px;width:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dt .dlg-x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:999px;border:0;background:rgba(246,239,230,.14);color:#fff;display:grid;place-items:center;cursor:pointer}
+.dt .dlg-x:hover{background:rgba(246,239,230,.28)}
+.dt .dlg-bd{flex:1 1 auto;min-height:0;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:24px clamp(20px,4vw,36px) 8px;display:grid;gap:18px}
+.dt .dlg-bd>.k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink)}
+.dt[dir=rtl] .dlg-bd>.k{letter-spacing:0}
+.dt .dlg-bd h3{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:-8px 0 0}
+.dt[dir=rtl] .dlg-bd h3{font-family:var(--f-ar-display)}
+.dt .ds-sec{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.dt .ds-sec h4{margin:0;font-size:16px;font-weight:600}
+.dt .ds-sec p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.dt .chk{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.dt .chk li{display:flex;gap:10px;align-items:flex-start}
+.dt .chk .ic{flex:none;width:18px;height:18px;margin-top:2px;color:#1f9d58}
+.dt .chk.no li{color:var(--mute)}.dt .chk.no .ic{color:#B4493A}
+.dt .io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+@media (max-width:560px){.dt .io{grid-template-columns:minmax(0,1fr)}}
+.dt .tl{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:tl}
+.dt .tl li{position:relative;padding-inline-start:40px;padding-bottom:16px;font-size:14.5px;counter-increment:tl}
+.dt .tl li::before{content:counter(tl);position:absolute;inset-inline-start:0;top:-2px;width:26px;height:26px;border-radius:999px;background:var(--copper-wash);color:var(--copper-ink);font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.dt .tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:12.5px;top:26px;bottom:2px;width:1px;background:var(--line)}
+.dt .tl li:last-child{padding-bottom:0}
+.dt .dots{list-style:disc;margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.dt .dlg-ft{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(20px,4vw,36px) calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--paper)}
 /* itineraries */
 .dt .seg2{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
 .dt .seg2 button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
@@ -132,6 +176,7 @@
     </div>
     <div class="tf rv" id="tf" role="group" aria-label="Filter tours"></div>
     <div class="tours" id="tourList" aria-live="polite"></div>
+    <dialog class="tdlg" id="tourDlg"></dialog>
   </div></section>
 
   <section id="plans" style="padding-top:0"><div class="wrap">
@@ -221,91 +266,109 @@ const ART={
  sl:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M70 100l50-66 50 66"/><path d="M120 34L40 8M120 34l80-26M120 34V4"/></svg>',
  alex:'<svg viewBox="0 0 240 110"><path d="M10 96c20 8 40 8 60 0s40-8 60 0 40 8 60 0 30-6 40-2"/><path d="M110 88V40h20v48M104 40h32M114 40V22h12v18M120 22V8"/><path d="M114 14l-18-6M126 14l18-6"/><path d="M150 88h60V64h-60z"/></svg>',
  car:'<svg viewBox="0 0 240 110"><path d="M14 90h212M52 90c0-10 8-18 18-18s18 8 18 18M152 90c0-10 8-18 18-18s18 8 18 18"/><path d="M24 84V66c0-4 3-7 7-8l30-6 26-18c3-2 7-3 11-3h56c5 0 9 2 12 5l20 20 28 5c5 1 8 5 8 10v13"/></svg>',
+ mush:'<svg viewBox="0 0 240 110"><path d="M10 100c40-10 80-10 120-4s70 6 100-2"/><path d="M96 98c4-14 4-26 0-36"/><path d="M116 98c-4-14-4-26 0-36"/><path d="M70 62c0-16 20-28 36-28s36 12 36 28z"/><path d="M168 98c0-10 6-18 14-18s14 8 14 18"/><circle cx="200" cy="24" r="8"/></svg>',
+ lux:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M40 100l8-64h44l8 64M140 100l8-64h44l8 64"/><path d="M100 100V58h40v42"/><path d="M110 100V70h20v30"/><path d="M216 100V40l6-10 6 10v60"/></svg>',
+ sea:'<svg viewBox="0 0 240 110"><path d="M10 50c20 8 40 8 60 0s40-8 60 0 40 8 60 0 30-6 40-2"/><path d="M70 82c10-10 30-10 40 0-10 10-30 10-40 0zM110 82l10-8v16z"/><path d="M150 96c6-6 18-6 24 0-6 6-18 6-24 0zM174 96l6-5v10z"/><path d="M36 100c2-12 0-20-6-28M36 100c4-10 10-16 18-18"/><circle cx="196" cy="20" r="8"/></svg>',
  des:'<svg viewBox="0 0 240 110"><path d="M10 100c40-24 80-24 120-6s70 14 100-6"/><path d="M10 84c30-16 60-18 90-8"/><path d="M160 60c0-12 8-20 18-20s18 8 18 20"/><circle cx="60" cy="26" r="11"/></svg>'
 };
 const TOURS=[
- {id:'pyramids',cat:'half',art:'pyr',hot:true,price:null,hrs:[5,5],
-  t:['Giza Pyramids & the Sphinx','أهرامات الجيزة وأبو الهول'],
-  d:['The last wonder of the ancient world, the Sphinx and the panorama point, with an Egyptologist guide.','آخر عجائب الدنيا القديمة، وأبو الهول ونقطة البانوراما، مع مرشد متخصص في المصريات.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Licensed guide','مرشد سياحي مرخص']]},
- {id:'gem',cat:'half',art:'mus',hot:false,price:null,hrs:[4,4],
-  t:['Grand Egyptian Museum','المتحف المصري الكبير'],
-  d:['Tutankhamun’s full treasure, the grand staircase and the colossal Ramses II, at the new museum by the Pyramids.','كنوز توت عنخ آمون كاملة، والدرج العظيم وتمثال رمسيس الثاني، في المتحف الجديد بجوار الأهرامات.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Skip the planning: we book your time slot','نحجز لك ميعاد الدخول'],['Licensed guide','مرشد سياحي مرخص']]},
- {id:'pyr-gem',cat:'full',art:'pyr',hot:true,price:null,hrs:[8,8],
-  t:['Pyramids + Grand Egyptian Museum','الأهرامات + المتحف المصري الكبير'],
-  d:['The classic first day in Cairo: the Giza plateau in the morning and the new museum after lunch.','اليوم الأول الكلاسيكي في القاهرة: هضبة الجيزة صباحًا والمتحف الجديد بعد الغداء.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Lunch stop','وقفة للغداء']]},
- {id:'saqqara',cat:'full',art:'sak',hot:false,price:null,hrs:[7,7],
-  t:['Saqqara, Memphis & Dahshur','سقارة وممفيس ودهشور'],
-  d:['The Step Pyramid of Djoser, the old capital Memphis and the Bent and Red Pyramids, away from the crowds.','هرم زوسر المدرج، والعاصمة القديمة ممفيس، والهرم المنحني والأحمر، بعيدًا عن الزحام.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Licensed guide','مرشد سياحي مرخص']]},
- {id:'old-cairo',cat:'full',art:'old',hot:false,price:null,hrs:[7,7],
-  t:['Islamic & Coptic Cairo + Khan el-Khalili','القاهرة الإسلامية والقبطية + خان الخليلي'],
-  d:['The Citadel and Muhammad Ali Mosque, the Hanging Church, El Moez Street and coffee in the old bazaar.','القلعة ومسجد محمد علي، والكنيسة المعلقة، وشارع المعز، وقهوة في خان الخليلي.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Licensed guide','مرشد سياحي مرخص'],['Free time in the bazaar','وقت حر في السوق']]},
- {id:'cruise',cat:'evening',art:'nile',hot:true,price:null,hrs:[2.5,2.5],
-  t:['Nile dinner cruise','عشاء في مركب على النيل'],
-  d:['Open buffet, live oriental show and Cairo lit up from the river. 10 minutes from the hotel.','بوفيه مفتوح وعرض شرقي حي، والقاهرة منورة من على النيل. على بُعد 10 دقائق من الفندق.'],
-  inc:[['Dinner and show','العشاء والعرض'],['Transfer on request','توصيل عند الطلب']]},
- {id:'felucca',cat:'evening',art:'sail',hot:false,price:null,hrs:[1,1],
-  t:['Felucca sunset sail','فلوكة وقت الغروب'],
-  d:['A private wooden sailboat on the Nile at golden hour. Perfect for couples and families.','مركب شراعي خاص على النيل وقت الغروب. مثالي للأزواج والعائلات.'],
-  inc:[['Private boat','مركب خاص'],['Soft drinks','مشروبات']]},
- {id:'sound-light',cat:'evening',art:'sl',hot:false,price:null,hrs:[1.5,1.5],
-  t:['Sound & Light at the Pyramids','عرض الصوت والضوء بالأهرامات'],
-  d:['The story of the pharaohs told in light on the Pyramids and the Sphinx after dark.','حكاية الفراعنة بالضوء على الأهرامات وأبو الهول بعد الغروب.'],
-  inc:[['Show ticket booking','حجز تذكرة العرض'],['Transfer on request','توصيل عند الطلب']]},
- {id:'alex',cat:'trip',art:'alex',hot:false,price:null,hrs:[12,12],
+ {id:'giza',cat:'cairo',art:'pyr',hot:true,price:null,dur:['Full day','يوم كامل'],
+  t:['Giza Pyramids, Sphinx, Saqqara & Memphis','أهرامات الجيزة وأبو الهول وسقارة وممفيس'],
+  d:['The only one of the seven ancient wonders still standing, the Sphinx, the Step Pyramid of Djoser at Saqqara and the old capital Memphis, in one day.','الوحيدة الباقية من عجائب الدنيا السبع، وأبو الهول، وهرم زوسر المدرج في سقارة، والعاصمة القديمة ممفيس، في يوم واحد.'],
+  stops:[['The 3 Pyramids & the Sphinx','الأهرامات الثلاثة وأبو الهول'],['Saqqara Step Pyramid','هرم سقارة المدرج'],['Memphis open-air museum','متحف ممفيس المفتوح']],
+  inc:[['English-speaking guide','مرشد يتكلم الإنجليزية'],['Private car, round trip','سيارة خاصة ذهاب وعودة']],
+  exc:[['Entry tickets','تذاكر الدخول']]},
+ {id:'old-cairo',cat:'cairo',art:'old',hot:false,price:null,dur:['Full day','يوم كامل'],
+  t:['Old Cairo city tour','جولة القاهرة التاريخية'],
+  d:['Saladin’s medieval Citadel, the Muhammad Ali Mosque, the Royal Mummies at the National Museum of Egyptian Civilization and the Khan el-Khalili bazaar.','قلعة صلاح الدين، ومسجد محمد علي، وقاعة المومياوات الملكية في المتحف القومي للحضارة المصرية، وسوق خان الخليلي.'],
+  stops:[['Saladin Citadel','قلعة صلاح الدين'],['Muhammad Ali Mosque','مسجد محمد علي'],['National Museum of Egyptian Civilization','المتحف القومي للحضارة المصرية'],['Khan el-Khalili bazaar','خان الخليلي']],
+  inc:[['English-speaking guide','مرشد يتكلم الإنجليزية'],['Private car, round trip','سيارة خاصة ذهاب وعودة']],
+  exc:[['Entry tickets','تذاكر الدخول']]},
+ {id:'cruise',cat:'evening',art:'nile',hot:true,price:null,dur:['7 – 10 PM','7 – 10 مساءً'],
+  t:['Nile dinner cruise & show','عشاء ومركب على النيل مع عرض'],
+  d:['Two hours on the Nile with dinner, a belly-dance show and a Tanoura show, with Downtown Cairo lit up around you. Pick-up 7 PM, cruise 8 to 10 PM.','ساعتين على النيل بعشاء وعرض رقص شرقي وعرض تنورة، والقاهرة منورة حواليك. التحرك من الفندق 7 مساءً، والمركب من 8 لـ 10.'],
+  stops:[['Dinner on board','العشاء على المركب'],['Belly-dance show','عرض رقص شرقي'],['Tanoura show','عرض التنورة']],
+  inc:[['Private car both ways','سيارة خاصة ذهاب وعودة'],['Dinner','العشاء'],['Belly-dance and Tanoura shows','عرض الرقص الشرقي والتنورة']],
+  exc:[['Drinks on board','المشروبات على المركب']]},
+ {id:'alex',cat:'trip',art:'alex',hot:false,price:null,dur:['Full day','يوم كامل'],
   t:['Alexandria day trip','رحلة يوم إلى الإسكندرية'],
-  d:['The Library, Qaitbay Citadel, the Catacombs and seafood by the Mediterranean, back the same night.','مكتبة الإسكندرية وقلعة قايتباي والمقابر الرومانية وسمك على البحر، والرجوع في نفس اليوم.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Licensed guide','مرشد سياحي مرخص']]},
- {id:'fayoum',cat:'trip',art:'des',hot:false,price:null,hrs:[11,11],
-  t:['Fayoum: Wadi El Rayan & Whale Valley','الفيوم: وادي الريان ووادي الحيتان'],
-  d:['Waterfalls in the desert, whale fossils 40 million years old and sandboarding on the dunes.','شلالات في الصحراء، وحفريات حيتان عمرها 40 مليون سنة، وتزحلق على الرمال.'],
-  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['4x4 in the desert','سيارة دفع رباعي في الصحراء'],['Lunch','الغداء']]},
- {id:'driver',cat:'full',art:'car',hot:false,price:null,hrs:[8,8],
-  t:['Private car & driver for the day','عربية وسواق خاص طول اليوم'],
-  d:['Your own driver for 8 hours: go where you like, at your pace. Add a guide any time.','سواق خاص لمدة 8 ساعات: روح المكان اللي تحبه بالإيقاع اللي يريحك. وتقدر تضيف مرشد في أي وقت.'],
-  inc:[['Pick-up from your building','توصيل من مبناك'],['Private car with A/C','سيارة خاصة مكيفة'],['Fuel and parking','البنزين والركن']]}
+  d:['Egypt’s city on the Mediterranean: the Citadel on the site of the ancient Lighthouse, the new Library, the Catacombs and the Roman Theatre.','مدينة مصر على البحر المتوسط: قلعة قايتباي مكان الفنار القديم، ومكتبة الإسكندرية، والمقابر الرومانية، والمسرح الروماني.'],
+  stops:[['Qaitbay Citadel','قلعة قايتباي'],['Bibliotheca Alexandrina','مكتبة الإسكندرية'],['Catacombs of Kom el-Shoqafa','مقابر كوم الشقافة'],['Pompey’s Pillar','عمود السواري'],['Roman Theatre','المسرح الروماني']],
+  inc:[['English-speaking guide','مرشد يتكلم الإنجليزية'],['Private car, round trip','سيارة خاصة ذهاب وعودة']],
+  exc:[['Entry tickets','تذاكر الدخول']]},
+ {id:'fayoum',cat:'trip',art:'des',hot:false,price:null,dur:['Full day','يوم كامل'],
+  t:['Fayoum Oasis day trip','رحلة يوم إلى واحة الفيوم'],
+  d:['100 km from Cairo: Lake Qarun and its birds, the only waterfalls in Egypt at Wadi El Rayan, and the famous old water wheels.','على بُعد 100 كم من القاهرة: بحيرة قارون وطيورها، والشلالات الوحيدة في مصر في وادي الريان، والسواقي القديمة الشهيرة.'],
+  stops:[['Lake Qarun','بحيرة قارون'],['Wadi El Rayan waterfalls','شلالات وادي الريان'],['Fayoum water wheels','سواقي الفيوم']],
+  inc:[['English-speaking guide','مرشد يتكلم الإنجليزية'],['Private car, round trip','سيارة خاصة ذهاب وعودة']],
+  exc:[['Entry tickets','تذاكر الدخول']]},
+ {id:'bahariya',cat:'multi',art:'mush',hot:false,price:null,dur:['2 days, 1 night','يومين وليلة'],
+  t:['White & Black Desert safari, Bahariya','سفاري الصحراء البيضاء والسوداء، الواحات البحرية'],
+  d:['By jeep across the White Desert, a swim in a hot spring, a Bedouin barbecue and a night under the stars. Next morning: the Black Desert, Agabat and Crystal Mountain.','بالجيب في الصحراء البيضاء، وغطس في عين مياه كبريتية، وعشا مشويات بدوي، وليلة في المخيم تحت النجوم. وتاني يوم: الصحراء السوداء والأقبات وجبل الكريستال.'],
+  stops:[['White Desert, Mushroom & Chicken rocks','الصحراء البيضاء، صخرة المشروم والفرخة'],['Hot spring swim','غطس في عين المياه الساخنة'],['Black Desert','الصحراء السوداء'],['Agabat & Crystal Mountain','الأقبات وجبل الكريستال'],['Sandboarding','تزحلق على الرمال']],
+  inc:[['English-speaking guide','مرشد يتكلم الإنجليزية'],['Private car there and back','سيارة خاصة ذهاب وعودة'],['Full board: breakfast, lunch, dinner','وجبات كاملة: فطار وغدا وعشا'],['Desert camp','المبيت في المخيم']],
+  exc:[]},
+ {id:'luxor-aswan',cat:'multi',art:'lux',hot:true,price:null,dur:['4 days, 3 nights','4 أيام و3 ليالي'],
+  t:['Nile cruise: Luxor & Aswan','كروز النيل: الأقصر وأسوان'],
+  d:['Three nights on a Nile cruise with full board, from the temples of ancient Thebes to Aswan. Kom Ombo, Edfu and Abu Simbel can be added.','3 ليالي على مركب نيلي بإقامة كاملة، من معابد طيبة القديمة لحد أسوان. وتقدر تضيف كوم أمبو وإدفو وأبو سمبل.'],
+  stops:[['Luxor East Bank: Karnak & Luxor temples','البر الشرقي: معبد الكرنك ومعبد الأقصر'],['Luxor West Bank: Valley of the Kings & Hatshepsut Temple','البر الغربي: وادي الملوك ومعبد حتشبسوت'],['Aswan: High Dam, Philae Temple, Unfinished Obelisk','أسوان: السد العالي ومعبد فيلة والمسلة الناقصة'],['Optional: Kom Ombo, Edfu, Abu Simbel','اختياري: كوم أمبو وإدفو وأبو سمبل']],
+  inc:[['Cruise with full board','الكروز بإقامة كاملة'],['English-speaking guide on all visits','مرشد يتكلم الإنجليزية في كل الزيارات'],['Private car on the tours','سيارة خاصة في الجولات'],['One-way transfer cruise to station or airport','توصيل من المركب للمحطة أو المطار']],
+  exc:[['Entry tickets','تذاكر الدخول'],['Drinks on board','المشروبات على المركب'],['Flight or train tickets','تذاكر الطيران أو القطر']]},
+ {id:'hurghada',cat:'multi',art:'sea',hot:false,price:null,dur:['3 days, 2 nights','3 أيام وليلتين'],
+  t:['Hurghada: Red Sea & desert','الغردقة: البحر الأحمر والصحراء'],
+  d:['Clear water, coral reefs and the desert: snorkelling, diving and a desert safari. Daily pick-up 8:30 AM, back by 4 PM.','مية صافية وشعاب مرجانية وصحراء: سنوركلينج وغطس وسفاري. التحرك يوميًا 8:30 صباحًا والرجوع 4 العصر.'],
+  stops:[['Snorkelling','سنوركلينج'],['Diving','غطس'],['Desert safari','سفاري في الصحراء']],
+  inc:[['Transport','المواصلات'],['English-speaking guide','مرشد يتكلم الإنجليزية'],['Lunch','الغداء']],
+  exc:[]}
 ];
-const CATS=[['all',['All','الكل']],['half',['Half day','نصف يوم']],['full',['Full day','يوم كامل']],['evening',['Evenings','سهرات']],['trip',['Day trips','رحلات خارج القاهرة']]];
+const XT={"giza": {"sh": ["Three wonders in one day: Giza, Saqqara and Memphis with your own guide.", "3 معالم في يوم: الجيزة وسقارة وممفيس مع مرشدك الخاص."], "hl": [["Stand at the foot of the Great Pyramid, the last ancient wonder still standing", "قف قدام الهرم الأكبر، آخر عجيبة باقية من عجائب الدنيا القديمة"], ["Meet the Sphinx face to face and get the classic panorama photo", "قابل أبو الهول وجهًا لوجه وخد صورة البانوراما الشهيرة"], ["See Djoser’s Step Pyramid, the first pyramid ever built", "شوف هرم زوسر المدرج، أول هرم اتبنى في التاريخ"], ["Walk among the colossal statue of Ramses II in Memphis", "اتمشى جنب تمثال رمسيس الثاني العملاق في ممفيس"]], "know": [["Wear comfortable shoes and bring a hat, sunscreen and water", "البس جزمة مريحة وخد معاك كاب وواقي شمس ومية"], ["Entry tickets are paid at each site", "تذاكر الدخول بتتدفع عند كل موقع"]]}, "old-cairo": {"sh": ["A thousand years of Cairo: the Citadel, the Royal Mummies and the old bazaar.", "ألف سنة من تاريخ القاهرة: القلعة والمومياوات الملكية والسوق القديم."], "hl": [["See Cairo from the walls of Saladin’s 12th-century Citadel", "شوف القاهرة من أسوار قلعة صلاح الدين من القرن الـ 12"], ["Step inside the Alabaster Mosque of Muhammad Ali", "ادخل مسجد محمد علي المرمري"], ["Come face to face with the pharaohs in the Royal Mummies Hall", "قابل الفراعنة وجهًا لوجه في قاعة المومياوات الملكية"], ["Shop for lanterns, spices and silver in Khan el-Khalili", "اشتري فوانيس وتوابل وفضة من خان الخليلي"]], "know": [["Shoulders and knees covered inside the mosque", "لازم الكتاف والركب تكون مغطاة جوه المسجد"], ["Entry tickets are paid at each site", "تذاكر الدخول بتتدفع عند كل موقع"]]}, "cruise": {"sh": ["Dinner, belly dance and Tanoura on the Nile, with door-to-door transfer.", "عشا ورقص شرقي وتنورة على النيل، مع توصيل من الباب للباب."], "hl": [["Two hours sailing past Cairo’s lights", "ساعتين إبحار وسط أنوار القاهرة"], ["A full dinner on board", "عشا كامل على المركب"], ["Live belly-dance and whirling Tanoura shows", "عرض رقص شرقي وعرض تنورة حي"], ["Private car from your door and back", "سيارة خاصة من باب مبناك والرجوع"]], "know": [["Pick-up 7 PM, cruise 8 to 10 PM", "التحرك 7 مساءً، والمركب من 8 لـ 10"], ["Drinks are paid on board", "المشروبات بتتدفع على المركب"]]}, "alex": {"sh": ["The pearl of the Mediterranean in one day, with five stops and your own car.", "عروس البحر المتوسط في يوم، 5 محطات بعربيتك الخاصة."], "hl": [["Explore Qaitbay Citadel, built where the ancient Lighthouse stood", "استكشف قلعة قايتباي المبنية مكان الفنار القديم"], ["Visit the Bibliotheca Alexandrina, heir to the Great Library", "زور مكتبة الإسكندرية، وريثة المكتبة الكبرى القديمة"], ["Go underground in the Catacombs of Kom el-Shoqafa", "انزل تحت الأرض في مقابر كوم الشقافة"], ["Lunch by the sea is easy to add", "وتقدر تضيف غدا سمك على البحر"]], "know": [["A long day: about 3 hours’ drive each way", "يوم طويل: حوالي 3 ساعات سفر في كل اتجاه"], ["Entry tickets are paid at each site", "تذاكر الدخول بتتدفع عند كل موقع"]]}, "fayoum": {"sh": ["Lakes, waterfalls and old water wheels, an easy escape from the city.", "بحيرات وشلالات وسواقي قديمة، هروب سهل من زحمة المدينة."], "hl": [["See Egypt’s only waterfalls at Wadi El Rayan", "شوف الشلالات الوحيدة في مصر في وادي الريان"], ["Watch the birds on Lake Qarun", "اتفرج على الطيور في بحيرة قارون"], ["Photograph the famous Fayoum water wheels", "صوّر سواقي الفيوم الشهيرة"], ["Water sports on the lake if you like", "رياضات مائية في البحيرة لو حابب"]], "know": [["About 2 hours’ drive each way", "حوالي ساعتين سفر في كل اتجاه"], ["Entry tickets are paid at each site", "تذاكر الدخول بتتدفع عند كل موقع"]]}, "bahariya": {"sh": ["A night in the White Desert: jeep safari, hot spring and a Bedouin camp, all meals included.", "ليلة في الصحراء البيضاء: سفاري بالجيب وعين ساخنة ومخيم بدوي، والأكل كله داخل."], "hl": [["Drive by 4x4 among the chalk giants of the White Desert", "اتجول بالجيب وسط صخور الصحراء البيضاء العملاقة"], ["Swim in a natural hot spring", "اغطس في عين مياه ساخنة طبيعية"], ["Bedouin barbecue and a night under the stars", "عشا مشويات بدوي وليلة تحت النجوم"], ["Sandboard the dunes and climb Crystal Mountain", "اتزحلق على الرمال واطلع جبل الكريستال"]], "know": [["Bring warm clothes: desert nights are cold", "خد هدوم تقيلة: ليل الصحراء برد"], ["Pack swimwear for the hot spring", "خد مايوه عشان العين الساخنة"]]}, "luxor-aswan": {"sh": ["Four days on the Nile from Luxor to Aswan, full board with a guide at every temple.", "4 أيام على النيل من الأقصر لأسوان، إقامة كاملة ومرشد في كل معبد."], "hl": [["Walk the giant columns of Karnak and Luxor Temple", "اتمشى وسط أعمدة الكرنك ومعبد الأقصر العملاقة"], ["Go down into the tombs of the Valley of the Kings", "انزل مقابر وادي الملوك"], ["Sail to Aswan and visit Philae Temple on its island", "أبحر لأسوان وزور معبد فيلة على جزيرته"], ["Full board on the cruise: breakfast, lunch and dinner", "إقامة كاملة على المركب: فطار وغدا وعشا"]], "know": [["Train or flight between Cairo and Luxor/Aswan is booked separately; we can help", "القطر أو الطيران بين القاهرة والأقصر/أسوان بيتحجز منفصل، ونقدر نساعدك"], ["Entry tickets and drinks on board are not included", "تذاكر الدخول والمشروبات على المركب مش داخلة"]]}, "hurghada": {"sh": ["Three days of Red Sea and desert: snorkelling, diving and safari, lunch included.", "3 أيام بحر أحمر وصحراء: سنوركلينج وغطس وسفاري، والغدا داخل."], "hl": [["Snorkel over coral reefs full of fish", "سنوركلينج فوق الشعاب المرجانية المليانة سمك"], ["Try diving with an instructor", "جرّب الغطس مع مدرب"], ["Desert safari in the Red Sea mountains", "سفاري في جبال البحر الأحمر"], ["Transport, guide and lunch every day", "مواصلات ومرشد وغدا كل يوم"]], "know": [["Daily program 8:30 AM to 4 PM", "البرنامج اليومي من 8:30 صباحًا لـ 4 العصر"], ["We confirm the hotel and the daily plan on WhatsApp", "بنأكدلك الفندق والبرنامج اليومي على واتساب"]]}};
+TOURS.forEach(x=>Object.assign(x,XT[x.id]||{}));
+TOURS.find(x=>x.id==='luxor-aswan').pk=TOURS.find(x=>x.id==='hurghada').pk=['Transfers included','التنقلات داخلة'];
+const CATS=[['all',['All','الكل']],['cairo',['Cairo day tours','جولات في القاهرة']],['evening',['Evenings','سهرات']],['trip',['Day trips','رحلات يوم']],['multi',['Multi-day','رحلات أكتر من يوم']]];
 const PLANS=[
- {id:'1d',k:['1 day','يوم واحد'],t:['Cairo in one day','القاهرة في يوم'],p:['Only one free day? See the icons and end on the Nile.','عندك يوم واحد بس؟ شوف أهم المعالم واختم على النيل.'],
-  days:[[['Pyramids, museum and the Nile','الأهرامات والمتحف والنيل'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Lunch with a Pyramids view','غداء بإطلالة على الأهرامات'],['Grand Egyptian Museum','المتحف المصري الكبير'],['Nile dinner cruise','عشاء في مركب على النيل']]]]},
- {id:'3d',k:['3 days','3 أيام'],t:['The 3-day classic','الكلاسيكي في 3 أيام'],p:['Our most asked plan: pharaohs, old Cairo and the river at an easy pace.','أكتر برنامج بيتطلب: الفراعنة والقاهرة القديمة والنيل بإيقاع مريح.'],
-  days:[[['The Pyramids','الأهرامات'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Grand Egyptian Museum','المتحف المصري الكبير']]],
-        [['Before the Pyramids','ما قبل الأهرامات'],[['Saqqara & the Step Pyramid','سقارة والهرم المدرج'],['Memphis & Dahshur','ممفيس ودهشور'],['Sound & Light show','عرض الصوت والضوء']]],
-        [['Old Cairo','القاهرة القديمة'],[['Citadel & Coptic Cairo','القلعة ومصر القديمة'],['El Moez & Khan el-Khalili','شارع المعز وخان الخليلي'],['Felucca at sunset','فلوكة وقت الغروب']]]]},
- {id:'5d',k:['5 days','5 أيام'],t:['5 days: Cairo and beyond','5 أيام: القاهرة وما حولها'],p:['The full picture, with a day on the sea and a day in the desert.','الصورة كاملة، بيوم على البحر ويوم في الصحراء.'],
-  days:[[['The Pyramids','الأهرامات'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Grand Egyptian Museum','المتحف المصري الكبير']]],
-        [['Before the Pyramids','ما قبل الأهرامات'],[['Saqqara, Memphis & Dahshur','سقارة وممفيس ودهشور']]],
-        [['Old Cairo','القاهرة القديمة'],[['Citadel & Coptic Cairo','القلعة ومصر القديمة'],['Khan el-Khalili','خان الخليلي'],['Nile dinner cruise','عشاء في مركب على النيل']]],
-        [['Alexandria','الإسكندرية'],[['Library, Qaitbay, Catacombs','المكتبة وقايتباي والمقابر'],['Seafood by the sea','سمك على البحر']]],
-        [['The desert','الصحراء'],[['Fayoum: Wadi El Rayan','الفيوم: وادي الريان'],['Whale Valley & dunes','وادي الحيتان والكثبان']]]]}
+ {id:'1d',k:['1 day','يوم واحد'],t:['Cairo in one day','القاهرة في يوم'],p:['Only one free day? The Pyramids by day and the Nile by night.','عندك يوم واحد بس؟ الأهرامات بالنهار والنيل بالليل.'],
+  days:[[['Pyramids and the Nile','الأهرامات والنيل'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Saqqara & Memphis','سقارة وممفيس'],['Nile dinner cruise & show','عشاء ومركب على النيل مع عرض']]]]},
+ {id:'3d',k:['3 days','3 أيام'],t:['The 3-day classic','الكلاسيكي في 3 أيام'],p:['Our most asked plan: pharaohs, old Cairo and the sea.','أكتر جدول بيتطلب: الفراعنة والقاهرة القديمة والبحر.'],
+  days:[[['The Pyramids','الأهرامات'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Saqqara & Memphis','سقارة وممفيس']]],
+        [['Old Cairo','القاهرة التاريخية'],[['Citadel & Muhammad Ali Mosque','القلعة ومسجد محمد علي'],['Royal Mummies museum','متحف المومياوات الملكية'],['Khan el-Khalili','خان الخليلي'],['Nile dinner cruise & show','عشاء ومركب على النيل مع عرض']]],
+        [['Alexandria','الإسكندرية'],[['Qaitbay Citadel & the Library','قلعة قايتباي والمكتبة'],['Catacombs, Pompey’s Pillar, Roman Theatre','كوم الشقافة وعمود السواري والمسرح الروماني']]]]},
+ {id:'5d',k:['5 days','5 أيام'],t:['Cairo and the desert','القاهرة والصحراء'],p:['Three days in the city, then a night in the White Desert.','3 أيام في المدينة، وبعدها ليلة في الصحراء البيضاء.'],
+  days:[[['The Pyramids','الأهرامات'],[['Giza, Saqqara & Memphis','الجيزة وسقارة وممفيس']]],
+        [['Old Cairo','القاهرة التاريخية'],[['Citadel, Royal Mummies, Khan el-Khalili','القلعة والمومياوات الملكية وخان الخليلي'],['Nile dinner cruise & show','عشاء ومركب على النيل مع عرض']]],
+        [['Fayoum Oasis','واحة الفيوم'],[['Lake Qarun, Wadi El Rayan, water wheels','بحيرة قارون ووادي الريان والسواقي']]],
+        [['To the desert','على الصحراء'],[['Bahariya and the White Desert','الواحات البحرية والصحراء البيضاء'],['Hot spring and night at the camp','عين المياه الساخنة وليلة في المخيم']]],
+        [['Black Desert','الصحراء السوداء'],[['Black Desert, Agabat, Crystal Mountain','الصحراء السوداء والأقبات وجبل الكريستال'],['Back to Cairo','الرجوع للقاهرة']]]]},
+ {id:'7d',k:['7 days','7 أيام'],t:['Cairo and the Nile Valley','القاهرة ووادي النيل'],p:['The big trip: Cairo, then four days on the Nile from Luxor to Aswan.','الرحلة الكبيرة: القاهرة، وبعدها 4 أيام على النيل من الأقصر لأسوان.'],
+  days:[[['The Pyramids','الأهرامات'],[['Giza, Saqqara & Memphis','الجيزة وسقارة وممفيس']]],
+        [['Old Cairo','القاهرة التاريخية'],[['Citadel, Royal Mummies, Khan el-Khalili','القلعة والمومياوات الملكية وخان الخليلي'],['Nile dinner cruise & show','عشاء ومركب على النيل مع عرض']]],
+        [['Luxor East Bank','الأقصر: البر الشرقي'],[['Board the cruise','الصعود للمركب'],['Karnak & Luxor temples','معبد الكرنك ومعبد الأقصر']]],
+        [['Luxor West Bank','الأقصر: البر الغربي'],[['Valley of the Kings','وادي الملوك'],['Hatshepsut Temple','معبد حتشبسوت']]],
+        [['Sailing south','الإبحار جنوبًا'],[['Optional: Edfu and Kom Ombo','اختياري: إدفو وكوم أمبو']]],
+        [['Aswan','أسوان'],[['High Dam, Philae Temple, Unfinished Obelisk','السد العالي ومعبد فيلة والمسلة الناقصة'],['Optional: Abu Simbel','اختياري: أبو سمبل']]],
+        [['Back to Cairo','الرجوع للقاهرة'],[['Transfer to the station or airport','توصيل للمحطة أو المطار']]]]}
 ];
 const FAQ=[
- [['Who can book?','مين يقدر يحجز؟'],['Guests of any DHB Stays address and their friends. Pick-up is from your DHB building in Downtown Cairo.','ضيوف أي عنوان من عناوين DHB Stays وأصحابهم. التوصيل بيبدأ من مبنى DHB بتاعك في وسط البلد.']],
- [['Is it private or a group?','الجولة خاصة ولا مع جروب؟'],['Private by default: your own car and guide. Tell us if you prefer a shared tour to save.','خاصة بشكل أساسي: عربيتك ومرشدك لوحدك. قولنا لو تفضل جولة مشتركة توفّر فيها.']],
- [['Are entrance tickets included?','تذاكر الدخول داخلة في السعر؟'],['We confirm exactly what is included with your price on WhatsApp before you pay. Site tickets are usually paid separately at the gate.','بنأكد معاك بالظبط إيه اللي داخل في السعر على واتساب قبل الدفع. تذاكر المواقع عادة بتتدفع منفصلة على البوابة.']],
- [['How do I pay?','الدفع إزاي؟'],['Your price is fixed on WhatsApp. You pay at reception before the tour.','السعر بيتثبت على واتساب، وبتدفع في الاستقبال قبل الجولة.']],
- [['Can I change or cancel?','أقدر أغيّر أو ألغي؟'],['Yes. Message us as early as you can and we will move or cancel it for you.','أيوه. ابعتلنا في أقرب وقت وإحنا نغيّر الميعاد أو نلغيه.']],
- [['Which languages do the guides speak?','المرشدين بيتكلموا لغات إيه؟'],['English and Arabic as standard. French, Spanish, German, Italian and Russian on request.','الإنجليزي والعربي أساسيًا. الفرنساوي والإسباني والألماني والإيطالي والروسي عند الطلب.']]
+ [['Who can book?','مين يقدر يحجز؟'],['Guests of any DHB Stays address and their friends. Pick-up is from your DHB building in Downtown Cairo.','ضيوف أي عنوان من عناوين DHB Stays وأصحابهم. التحرك بيبدأ من مبنى DHB بتاعك في وسط البلد.']],
+ [['Are entrance tickets included?','تذاكر الدخول داخلة في السعر؟'],['No. Entry tickets to the sites are paid separately at the gate. Each tour shows exactly what is included and what is not.','لأ. تذاكر دخول المواقع بتتدفع منفصلة على البوابة. كل جولة مكتوب فيها بالظبط إيه اللي داخل وإيه اللي مش داخل.']],
+ [['Which languages do the guides speak?','المرشدين بيتكلموا لغات إيه؟'],['English as standard. Spanish, Portuguese, Italian, German and Chinese on request.','الإنجليزي أساسيًا. والإسباني والبرتغالي والإيطالي والألماني والصيني عند الطلب.']],
+ [['What time do tours start?','الجولات بتبدأ إمتى؟'],['Day tours start in the morning; we confirm your pick-up time on WhatsApp. The Nile dinner cruise picks you up at 7 PM.','الجولات النهارية بتبدأ الصبح، وبنأكدلك ميعاد التحرك على واتساب. مركب العشا بيعدّي عليك الساعة 7 مساءً.']],
+ [['How do I pay?','الدفع إزاي؟'],['Send us your tour and date on WhatsApp. We confirm the price and how to pay before anything is booked.','ابعتلنا الجولة والميعاد على واتساب، وإحنا بنأكدلك السعر وطريقة الدفع قبل ما نحجز أي حاجة.']],
+ [['Can I change or cancel?','أقدر أغيّر أو ألغي؟'],['Message us as early as you can. We confirm the change and cancellation terms for your tour when you book.','ابعتلنا في أقرب وقت. بنوضحلك شروط التغيير والإلغاء الخاصة بجولتك وقت الحجز.']]
 ];
 const T=Object.assign({},BASE_T,{
  tK:['Tours & day trips from Downtown Cairo','جولات ورحلات من وسط البلد'], tT:['See Egypt, <em>sorted</em>','شوف مصر <em>وإحنا نرتّب</em>'],
- tSub:['Pyramids, museums, the Nile and day trips, planned by the team who already looks after your stay. Pick a tour, send one WhatsApp message, and we handle the car, the guide and the timing.','الأهرامات والمتاحف والنيل ورحلات اليوم الواحد، يرتبها نفس الفريق اللي مهتم بإقامتك. اختار جولتك، ابعت رسالة واتساب واحدة، وإحنا نرتب العربية والمرشد والمواعيد.'],
+ tSub:['The Pyramids, old Cairo, the Nile, Alexandria, the desert, Luxor & Aswan and the Red Sea, arranged by the team who already looks after your stay. Pick a tour, send one WhatsApp message, and we handle the car, the guide and the timing.','الأهرامات والقاهرة القديمة والنيل والإسكندرية والصحراء والأقصر وأسوان والبحر الأحمر، يرتبها نفس الفريق اللي مهتم بإقامتك. اختار جولتك، ابعت رسالة واتساب واحدة، وإحنا نرتب العربية والمرشد والمواعيد.'],
  tCta:['Plan my trip on WhatsApp','خطط رحلتك على واتساب'], tBrowse:['Browse tours','شوف الجولات'],
- pf1:['Pick-up from your building','توصيل من مبناك'], pf2:['Licensed guides','مرشدين مرخصين'], pf3:['Pay at reception','الدفع في الاستقبال'], pf4:['Reply in minutes, 24/7','رد خلال دقائق 24/7'],
- s1K:['TOURS','الجولات'], s1H:['Pick a <em>tour</em>','اختار <em>جولتك</em>'], s1P:['Every tour is private and starts at your door. Filter by how much time you have.','كل الجولات خاصة وبتبدأ من باب مبناك. اختار حسب وقتك.'],
+ pf1:['Pick-up from your building','توصيل من مبناك'], pf2:['Guides in 6 languages','مرشدين بـ 6 لغات'], pf3:['Private car on day tours','سيارة خاصة في الجولات اليومية'], pf4:['Reply in minutes, 24/7','رد خلال دقائق 24/7'],
+ s1K:['TOURS','الجولات'], s1H:['Pick a <em>tour</em>','اختار <em>جولتك</em>'], s1P:['Day tours in Cairo, evenings on the Nile, day trips and longer journeys. Each card shows what you see and exactly what is included.','جولات يومية في القاهرة، وسهرات على النيل، ورحلات يوم، ورحلات أطول. كل كارت فيه هتشوف إيه وإيه اللي داخل في السعر بالظبط.'],
  cuK:['Something else?','عايز حاجة تانية؟'], cuH:['Build your own day','اعمل يومك بنفسك'], cuP:['Mix any tours, add a guide in your language, or ask us for a place not on the list.','اجمع أي جولات، وضيف مرشد بلغتك، أو اطلب مكان مش موجود في القايمة.'], cuB:['Build my trip','اعمل رحلتي'],
- hot:['Most booked','الأكثر طلبًا'], from:['From','يبدأ من'], perP:['per person','للفرد'], req:['Price on request','السعر عند الطلب'], hrs:['h','س'], book:['Book on WhatsApp','احجز على واتساب'], priv:['Private','خاصة'],
+ hot:['Most booked','الأكثر طلبًا'], from:['From','يبدأ من'], perP:['per person','للفرد'], req:['Price on request','السعر عند الطلب'], hrs:['h','س'], book:['Book on WhatsApp','احجز على واتساب'], guide:['English-speaking guide','مرشد بالإنجليزي'], det:['Details','التفاصيل'], close:['Close','إغلاق'], pick:['Pick-up from your building','التحرك من مبناك'], hlK:['Highlights','أبرز ما في الرحلة'], abK:['About this tour','عن الرحلة'], itK:['Itinerary','البرنامج'], incK2:['What\u2019s included','إيه اللي داخل في السعر'], knK:['Good to know','معلومات مهمة'], langs:['Guides in English; Spanish, Portuguese, Italian, German or Chinese on request','المرشد بالإنجليزي، والإسباني أو البرتغالي أو الإيطالي أو الألماني أو الصيني عند الطلب'], see:['What you see','هتشوف إيه'], incK:['Included / not included','داخل / مش داخل في السعر'], noW:['Not included','مش داخل'],
  s2K:['ITINERARIES','الجداول'], s2H:['Ready-made <em>plans</em>','جداول <em>جاهزة</em>'], s2P:['Not sure where to start? Take one of our plans as it is, or change any day.','مش عارف تبدأ منين؟ خد جدول من جداولنا زي ما هو، أو غيّر أي يوم فيه.'],
  dayW:['Day','يوم'], planBook:['Book this plan','احجز الجدول ده'], planK:['Itinerary','جدول'],
  s3K:['HOW IT WORKS','إزاي بتشتغل'], s3H:['Three steps, <em>no stress</em>','3 خطوات <em>من غير تعب</em>'],
  h1b:['Pick a tour or a plan','اختار جولة أو جدول'], h1s:['Or build your own below.','أو اعمل جدولك تحت.'],
  h2b:['Message us on WhatsApp','ابعتلنا على واتساب'], h2s:['We confirm the price, the time and what is included.','بنأكد السعر والميعاد وإيه اللي داخل.'],
- h3b:['We pick you up','بنعدّي عليك'], h3s:['Your car and guide wait at the building door.','العربية والمرشد مستنيينك على باب المبنى.'],
+ h3b:['We pick you up','بنعدّي عليك'], h3s:['Your car and guide meet you at the building door.','العربية والمرشد بيستنوك على باب المبنى.'],
  s4K:['YOUR OWN PLAN','جدولك الخاص'], s4H:['Build your <em>trip</em>','اعمل <em>رحلتك</em>'], s4P:['Choose the date, who is coming and what you want to see. We write the message for you.','اختار الميعاد ومين جاي وعايز تشوف إيه، وإحنا نكتبلك الرسالة.'],
  bDate:['Date','التاريخ'], bPpl:['People','عدد الأفراد'], bStyle:['Style','النوع'], bPick:['Pick what you want to see','اختار عايز تشوف إيه'], bLang:['Guide language','لغة المرشد'],
  bOutK:['Your message','رسالتك'], bSend:['Send on WhatsApp','ابعت على واتساب'], bNone:['(pick at least one tour above)','(اختار جولة واحدة على الأقل)'],
@@ -314,18 +377,36 @@ const T=Object.assign({},BASE_T,{
  s6H:['Your Egypt, <em>one message away</em>','مصر كلها <em>على بُعد رسالة</em>'], s6P:['Tell us your dates and what you love. Our team replies in minutes, day and night.','قولنا مواعيدك وبتحب إيه، وفريقنا يرد خلال دقائق ليل ونهار.']
 });
 %%JS_CORE%%
-const ICK='<svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>', ICL='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICU='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
+const ICP2='<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', ICX='<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', ICK='<svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>', ICL='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICU='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
 let CAT='all', PLAN='3d';
 const fmt=n=>n.toLocaleString(L==='ar'?'ar-EG':'en-US');
 const priceHtml=x=>x.price==null?'<div class="price"><b class="req">'+t('req')+'</b></div>':'<div class="price"><small>'+t('from')+'</small><b>'+CUR+' '+fmt(x.price)+'</b> <small>'+t('perP')+'</small></div>';
 const tourMsg=x=>L==='ar'?'مرحبًا DHB Stays، أود حجز جولة: '+x.t[1]+'. التاريخ: ___، عدد الأفراد: ___.':'Hello DHB Stays, I would like to book: '+x.t[0]+'. Date: ___, people: ___.';
 function renderTours(){
   $('#tf').innerHTML=CATS.map(c=>{const n=c[0]==='all'?TOURS.length:TOURS.filter(x=>x.cat===c[0]).length;return '<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(CAT===c[0])+'">'+c[1][li()]+'<small>'+n+'</small></button>'}).join('');
-  $('#tourList').innerHTML=TOURS.map(x=>'<article class="tour" data-cat="'+x.cat+'"'+(CAT!=='all'&&x.cat!==CAT?' hidden':'')+'><div class="art">'+ART[x.art]+'<span class="tag">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span>'+(x.hot?'<span class="hot">'+t('hot')+'</span>':'')+'</div>'+
-   '<div class="bd"><div class="meta"><span>'+ICL+fmt(x.hrs[0])+' '+t('hrs')+'</span><span>'+ICU+t('priv')+'</span></div><h3>'+x.t[li()]+'</h3><p>'+x.d[li()]+'</p><ul>'+x.inc.map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>'+
-   '<div class="ft">'+priceHtml(x)+'<a class="pill pill-copper" data-tour="'+x.id+'" href="'+waLink(tourMsg(x))+'" target="_blank" rel="noopener">'+t('book')+'</a></div></div></article>').join('')+
+  $('#tourList').innerHTML=TOURS.map(x=>'<article class="tour" data-cat="'+x.cat+'" data-open="'+x.id+'"'+(CAT!=='all'&&x.cat!==CAT?' hidden':'')+'><div class="art">'+ART[x.art]+'<span class="tag">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span>'+(x.hot?'<span class="hot">'+t('hot')+'</span>':'')+'</div>'+
+   '<div class="bd"><div class="meta"><span>'+ICL+x.dur[li()]+'</span><span>'+ICU+t('guide')+'</span></div><h3>'+x.t[li()]+'</h3><p>'+x.sh[li()]+'</p>'+
+   '<ul>'+x.hl.slice(0,3).map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>'+
+   '<div class="ft">'+priceHtml(x)+'<div class="acts"><button type="button" class="pill pill-line" data-open="'+x.id+'">'+t('det')+'</button><a class="pill pill-copper" data-tour="'+x.id+'" href="'+waLink(tourMsg(x))+'" target="_blank" rel="noopener">'+t('book')+'</a></div></div></div></article>').join('')+
    '<a class="tour custom" href="#build"><div class="bd"><span class="k">'+t('cuK')+'</span><h3>'+t('cuH')+'</h3><p>'+t('cuP')+'</p><span class="pill pill-ink">'+t('cuB')+'</span></div></a>';
 }
+let OPEN=null;
+function renderDlg(){
+  const x=TOURS.find(y=>y.id===OPEN); if(!x) return; const d=$('#tourDlg');
+  const sec=(k,h)=>'<div class="ds-sec"><h4>'+t(k)+'</h4>'+h+'</div>';
+  d.innerHTML='<div class="dlg-in" data-lenis-prevent><div class="dlg-top"><div class="art">'+ART[x.art]+'</div><button type="button" class="dlg-x" data-close aria-label="'+t('close')+'"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+   '<div class="dlg-bd"><span class="k">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span><h3 id="dlgT">'+x.t[li()]+'</h3>'+
+   '<div class="meta"><span>'+ICL+x.dur[li()]+'</span><span>'+ICU+t('guide')+'</span><span>'+ICP2+(x.pk?x.pk[li()]:t('pick'))+'</span></div>'+
+   sec('hlK','<ul class="chk">'+x.hl.map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>')+
+   sec('abK','<p>'+x.d[li()]+'</p>')+
+   sec('itK','<ol class="tl">'+x.stops.map(i=>'<li><span>'+i[li()]+'</span></li>').join('')+'</ol>')+
+   sec('incK2','<div class="io"><ul class="chk">'+x.inc.map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>'+(x.exc.length?'<ul class="chk no">'+x.exc.map(i=>'<li>'+ICX+'<span>'+i[li()]+'</span></li>').join('')+'</ul>':'')+'</div>')+
+   sec('knK','<ul class="dots">'+x.know.map(i=>'<li>'+i[li()]+'</li>').join('')+'<li>'+t('langs')+'</li></ul>')+
+   '</div><div class="dlg-ft">'+priceHtml(x)+'<a class="pill pill-copper" data-tour="'+x.id+'" href="'+waLink(tourMsg(x))+'" target="_blank" rel="noopener">'+t('book')+'</a></div></div>';
+  d.setAttribute('aria-labelledby','dlgT');
+}
+function openDlg(id){OPEN=id;renderDlg();const d=$('#tourDlg');if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','');document.documentElement.style.overflow='hidden';track('tour_details',{tour:id})}
+function closeDlg(){const d=$('#tourDlg');if(d.close&&d.open)d.close();else d.removeAttribute('open');OPEN=null;document.documentElement.style.overflow=''}
 function renderPlan(){
   $('#planTabs').innerHTML=PLANS.map(p=>'<button type="button" role="tab" data-plan="'+p.id+'" aria-selected="'+(PLAN===p.id)+'">'+p.k[li()]+'</button>').join('');
   const p=PLANS.find(x=>x.id===PLAN);
@@ -345,7 +426,7 @@ function renderBuilder(){
   $('#bPicks').innerHTML=TOURS.map(x=>'<label><input type="checkbox" value="'+x.id+'"'+(keep.includes(x.id)?' checked':'')+'>'+x.t[li()]+'</label>').join('');
   const pv=$('#bPplI').value||'2'; $('#bPplI').innerHTML=[1,2,3,4,5,6,7,8,10,12,15,20].map(n=>'<option value="'+n+'">'+fmt(n)+(n===20?'+':'')+'</option>').join(''); $('#bPplI').value=pv;
   const sv=$('#bStyleI').value||'p'; $('#bStyleI').innerHTML='<option value="p">'+t('stP')+'</option><option value="s">'+t('stS')+'</option>'; $('#bStyleI').value=sv;
-  const lv=$('#bLangI').value||(L==='ar'?'العربية':'English'); $('#bLangI').innerHTML=(L==='ar'?['العربية','English','Français','Español','Deutsch','Italiano','Русский']:['English','العربية','Français','Español','Deutsch','Italiano','Русский']).map(v=>'<option>'+v+'</option>').join(''); $('#bLangI').value=lv;
+  const lv=$('#bLangI').value||'English'; $('#bLangI').innerHTML=(L==='ar'?['English','Español','Português','Italiano','Deutsch','中文']:['English','Español','Português','Italiano','Deutsch','中文']).map(v=>'<option>'+v+'</option>').join(''); $('#bLangI').value=lv;
   const di=$('#bDateI'); if(!di.min){const n=new Date();di.min=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
   bMsg();
 }
@@ -358,7 +439,7 @@ function render(){
   $('#proof').innerHTML=['pf1','pf2','pf3','pf4'].map(k=>'<span>'+ICP+t(k)+'</span>').join('');
   const gen=waLink(L==='ar'?'مرحبًا DHB Stays، عايز أخطط جولات أثناء إقامتي.':'Hello DHB Stays, I would like to plan some tours during my stay.');
   $('#heroWa').href=gen; $('#finalWa').href=gen;
-  renderTours(); renderPlan(); renderBuilder();
+  renderTours(); renderPlan(); renderBuilder(); if(OPEN) renderDlg();
   $('#howSteps').innerHTML=[['h1b','h1s'],['h2b','h2s'],['h3b','h3s']].map(s=>'<li><b>'+t(s[0])+'</b><span>'+t(s[1])+'</span></li>').join('');
   $('#faqList').innerHTML=FAQ.map(f=>'<details><summary>'+f[0][li()]+'<i><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="a">'+f[1][li()]+'</div></details>').join('');
   const lf=$('#lfLoc');if(lf){const c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2}
@@ -366,6 +447,9 @@ function render(){
 }
 %%NAV_BEH%%
 root.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')||e.target.id==='tourDlg'){closeDlg();return}
+  const op=e.target.closest('[data-open]');
+  if(op&&!e.target.closest('a')){openDlg(op.dataset.open);return}
   const c=e.target.closest('#tf button');
   if(c){CAT=c.dataset.cat;$$('#tf button').forEach(b=>b.setAttribute('aria-pressed',b===c));$$('#tourList .tour:not(.custom)').forEach(a=>a.hidden=CAT!=='all'&&a.dataset.cat!==CAT);if(window.ScrollTrigger)ScrollTrigger.refresh();track('tour_filter',{category:CAT});return}
   const p=e.target.closest('#planTabs button');
@@ -375,6 +459,7 @@ root.addEventListener('click',e=>{
     track('tour_whatsapp',{tour:a.dataset.tour||a.dataset.planBook||a.id||'general'})}
 });
 $('#planTabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=PLANS.findIndex(x=>x.id===PLAN),d=(e.key==='ArrowRight')!==(L==='ar')?1:-1;PLAN=PLANS[(i+d+PLANS.length)%PLANS.length].id;renderPlan();$('#planTabs [aria-selected=true]').focus()});
+$('#tourDlg').addEventListener('close',()=>{OPEN=null;document.documentElement.style.overflow=''});
 $('#tb').addEventListener('change',bMsg);$('#tb').addEventListener('input',bMsg);
 %%LEAD%%
 render();
