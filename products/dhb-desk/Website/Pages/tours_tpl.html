@@ -1,0 +1,391 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-reception-2000.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-reception-1000.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
+%%CSS%%
+<style>
+/* DHB Stays — Tours & itineraries page (on top of the shared home system).
+   Landing-page pattern: one promise in the hero, one primary action (WhatsApp), proof under the CTA,
+   scannable offer cards with filters, ready-made plans, a 3-step "how it works", a trip builder that writes
+   the WhatsApp message for the guest, FAQ to remove doubts, then a final call to action. */
+.dt .hero.phero{min-height:clamp(540px,78svh,780px)}
+.dt .phero h1{font-size:clamp(48px,7.4vw,104px)}
+.dt[dir=rtl] .phero h1{font-size:clamp(40px,6.2vw,84px)}
+.dt .hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dt .proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:rgba(255,255,255,.86)}
+.dt .proof span{display:inline-flex;align-items:center;gap:8px}
+.dt .proof svg{width:16px;height:16px;fill:none;stroke:#E19463;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* filters */
+.dt .tf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.dt .tf button{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.dt .tf button:hover{border-color:var(--ink)}
+.dt .tf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dt .tf button small{opacity:.6;margin-inline-start:6px;font-size:12px}
+/* tour cards */
+.dt .tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1040px){.dt .tours{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.dt .tours{grid-template-columns:minmax(0,1fr)}}
+.dt .tour{display:flex;flex-direction:column;border-radius:24px;background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:border-color .35s,transform .45s var(--ease),box-shadow .45s var(--ease)}
+.dt .tour:hover{border-color:var(--copper);transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,34,32,.08)}
+.dt .tour[hidden]{display:none}
+.dt .tour.custom{background:var(--copper-wash);border-style:dashed;border-color:#B85B22;justify-content:center}
+.dt .tour.custom .bd{justify-content:center;gap:14px;padding:32px 28px}
+.dt .tour.custom .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink)}
+.dt[dir=rtl] .tour.custom .k{letter-spacing:0}
+.dt .tour.custom h3{font-size:28px;line-height:1.15}
+.dt .tour.custom .pill{align-self:flex-start}
+.dt .tour .art{position:relative;aspect-ratio:16/8;background:linear-gradient(160deg,#201B18,#14110F);color:#E19463;display:grid;place-items:center}
+.dt .tour .art svg{width:62%;height:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dt .tour .art .tag{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(246,239,230,.12);color:#F6EFE6;backdrop-filter:blur(6px)}
+.dt .tour .art .hot{position:absolute;top:14px;inset-inline-end:14px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:#B85B22;color:#fff}
+.dt .tour .bd{display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;flex:1}
+.dt .tour h3{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:28px;margin:0}
+.dt[dir=rtl] .tour h3{font-family:var(--f-ar-display);font-size:21px}
+.dt .tour p{margin:0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.dt .meta{display:flex;flex-wrap:wrap;gap:6px}
+.dt .meta span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--copper-wash);color:var(--copper-ink)}
+.dt .meta .ic{width:14px;height:14px}
+.dt .tour ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px;color:var(--ink)}
+.dt .tour li{display:flex;gap:8px;align-items:flex-start}
+.dt .tour li .ic{flex:none;width:16px;height:16px;margin-top:2px;color:#1f9d58}
+.dt .tour .ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dt .price small{display:block;font-size:11.5px;color:var(--mute)}
+.dt .price b{font-size:18px;font-weight:600}
+.dt .price b.req{font-size:15px;color:var(--copper-ink)}
+.dt .tour .ft .pill{min-height:44px}
+/* itineraries */
+.dt .seg2{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.dt .seg2 button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.dt .seg2 button[aria-selected=true]{background:#B85B22;color:#fff}
+.dt .plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media (max-width:900px){.dt .plan{grid-template-columns:minmax(0,1fr)}}
+.dt .plan .sum{position:sticky;top:96px;padding:clamp(24px,3vw,34px);border-radius:28px;background:var(--night);color:var(--cream);display:grid;gap:14px}
+@media (max-width:900px){.dt .plan .sum{position:static}}
+.dt .plan .sum h3{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0}
+.dt[dir=rtl] .plan .sum h3{font-family:var(--f-ar-display)}
+.dt .plan .sum p{margin:0;color:rgba(246,239,230,.78);font-size:14.5px}
+.dt .plan .sum .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#E19463}
+.dt[dir=rtl] .plan .sum .k{letter-spacing:0}
+.dt .plan .sum .pill-ghost{justify-self:start}
+.dt .days{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dt .day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px 22px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.dt .day i{font-style:normal;width:52px;height:52px;border-radius:14px;background:var(--copper-wash);color:var(--copper-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:15px;line-height:1.05;text-align:center}
+.dt .day b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+.dt .day ol{margin:0;padding-inline-start:18px;font-size:14px;color:var(--ink-2);display:grid;gap:3px}
+/* trip builder */
+.dt .builder{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media (max-width:900px){.dt .builder{grid-template-columns:minmax(0,1fr)}}
+.dt .builder form{display:grid;gap:16px;padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--paper);border:1px solid var(--line)}
+.dt .builder .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.dt .builder .row2{grid-template-columns:minmax(0,1fr)}}
+.dt .builder label>span,.dt .builder legend{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.dt .builder input,.dt .builder select{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+.dt .builder fieldset{border:0;margin:0;padding:0}
+.dt .picks{display:flex;flex-wrap:wrap;gap:8px}
+.dt .picks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13.5px;cursor:pointer;transition:border-color .3s,background .3s}
+.dt .picks input{width:auto;min-height:0;accent-color:#B85B22}
+.dt .picks label:has(input:checked){border-color:#B85B22;background:var(--copper-wash)}
+.dt .builder .out{padding:clamp(22px,3vw,30px);border-radius:28px;background:var(--night);color:var(--cream);display:grid;gap:14px}
+.dt .builder .out small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#E19463}
+.dt[dir=rtl] .builder .out small{letter-spacing:0}
+.dt .builder .out pre{margin:0;white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6;color:rgba(246,239,230,.9);background:rgba(246,239,230,.06);border-radius:16px;padding:16px;min-height:120px}
+.dt .builder .wa-go{background:#1f9d58;color:#fff;justify-self:start}.dt .builder .wa-go:hover{background:#17864a}
+/* final cta */
+.dt .final{border-radius:32px;background:var(--night);color:var(--cream);padding:clamp(32px,5vw,64px);display:grid;gap:16px;justify-items:start}
+.dt .final h2{color:var(--cream);margin:0}
+.dt .final p{margin:0;color:rgba(246,239,230,.78);max-width:620px}
+.dt #book .book{grid-template-columns:minmax(0,1fr);max-width:820px}
+.dt #book .contact{display:none}
+@media (prefers-reduced-motion:reduce){.dt .tour,.dt .tour:hover{transition:none;transform:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
+
+<div class="dt" id="dt" lang="en" dir="ltr">
+  <a class="skip" href="#main">Skip to content</a>
+%%HEADER%%
+  <main id="main">
+  <div class="hero phero" id="top">
+    <picture>
+      <source media="(max-width:760px)" srcset="%%UP%%2026/11/dhb-stays-reception-1000.webp">
+      <img class="bg" src="%%UP%%2026/11/dhb-stays-reception-2000.webp" width="2000" height="1334" alt="DHB Stays reception in Downtown Cairo, where tours are booked" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap hero-body">
+      <div class="eyebrow" data-i="tK">Tours &amp; day trips from Downtown Cairo</div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" data-i="tSub"></p>
+      <div class="ctas">
+        <a class="pill pill-copper" id="heroWa" href="https://wa.me/201202984444" target="_blank" rel="noopener" data-i="tCta">Plan my trip on WhatsApp</a>
+        <a class="pill pill-ghost" href="#tours" data-i="tBrowse">Browse tours</a>
+      </div>
+      <div class="proof" id="proof"></div>
+    </div>
+  </div>
+
+  <section id="tours"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">01 · <span data-i="s1K">TOURS</span></span>
+      <h2 data-i="s1H" data-html></h2>
+      <p class="lead" data-i="s1P"></p>
+    </div>
+    <div class="tf rv" id="tf" role="group" aria-label="Filter tours"></div>
+    <div class="tours" id="tourList" aria-live="polite"></div>
+  </div></section>
+
+  <section id="plans" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">02 · <span data-i="s2K">ITINERARIES</span></span>
+      <h2 data-i="s2H" data-html></h2>
+      <p class="lead" data-i="s2P"></p>
+    </div>
+    <div class="seg2 rv" id="planTabs" role="tablist"></div>
+    <div class="plan rv" id="planBox" role="tabpanel"></div>
+  </div></section>
+
+  <section id="how" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">03 · <span data-i="s3K">HOW IT WORKS</span></span>
+      <h2 data-i="s3H" data-html></h2>
+    </div>
+    <ol class="steps rv" id="howSteps"></ol>
+  </div></section>
+
+  <section id="build" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">04 · <span data-i="s4K">YOUR OWN PLAN</span></span>
+      <h2 data-i="s4H" data-html></h2>
+      <p class="lead" data-i="s4P"></p>
+    </div>
+    <div class="builder rv">
+      <form id="tb" novalidate>
+        <div class="row2">
+          <label><span data-i="bDate">Date</span><input type="date" name="date" id="bDateI"></label>
+          <label><span data-i="bPpl">People</span><select name="ppl" id="bPplI"></select></label>
+          <label><span data-i="bStyle">Style</span><select name="style" id="bStyleI"></select></label>
+        </div>
+        <fieldset><legend data-i="bPick">Pick what you want to see</legend><div class="picks" id="bPicks"></div></fieldset>
+        <label><span data-i="bLang">Guide language</span><select name="lang" id="bLangI"></select></label>
+      </form>
+      <div class="out" aria-live="polite">
+        <small data-i="bOutK">Your message</small>
+        <pre id="bOut"></pre>
+        <a class="pill wa-go" id="bGo" href="https://wa.me/201202984444" target="_blank" rel="noopener" data-i="bSend">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="faq" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">05 · <span data-i="s5K">GOOD TO KNOW</span></span>
+      <h2 data-i="s5H" data-html></h2>
+    </div>
+    <div class="faq rv" id="faqList"></div>
+  </div></section>
+
+  <section id="go" style="padding-top:0"><div class="wrap">
+    <div class="final rv">
+      <h2 data-i="s6H" data-html></h2>
+      <p data-i="s6P"></p>
+      <a class="pill pill-copper" id="finalWa" href="https://wa.me/201202984444" target="_blank" rel="noopener" data-i="tCta">Plan my trip on WhatsApp</a>
+    </div>
+  </div></section>
+
+<!--BOOKNUM 06-->
+%%BOOK%%
+  </main>
+%%FOOTER%%
+</div>
+
+<script src="%%LIB%%gsap.min.js"></script>
+<script src="%%LIB%%ScrollTrigger.min.js"></script>
+<script src="%%LENIS%%lenis.min.js"></script>
+<script>
+(function(){
+const root=document.getElementById('dt'); if(!root) return;
+const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', UNITS=%%UNITS%%, PAGE_TYPE='tours';
+%%JS_LOCS%%
+%%JS_T%%
+/* ===== OWNER: edit tours here. price = number in EGP per person ("from"), or null to show "Price on request".
+   cat: half | full | evening | trip. hot: true shows a "Most booked" badge. ===== */
+const CUR='EGP';
+const ART={
+ pyr:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M40 100l50-70 50 70"/><path d="M120 100l38-52 38 52"/><path d="M90 30l12 70M158 48l8 52"/><circle cx="200" cy="22" r="9"/></svg>',
+ mus:'<svg viewBox="0 0 240 110"><path d="M30 100h180M40 92h160"/><path d="M50 92V48M80 92V48M110 92V48M140 92V48M170 92V48M190 92V48"/><path d="M36 48h168L120 14z"/></svg>',
+ sak:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M70 100v-14h100v14M82 86V72h76v14M94 72V58h52v14M106 58V44h28v14"/><path d="M190 100l18-26 18 26"/></svg>',
+ old:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M60 100V58c0-14 12-24 24-24s24 10 24 24v42"/><path d="M84 34V14M78 20h12"/><path d="M140 100V30h20v70M150 30V12"/><path d="M146 12h8M136 50h28"/><path d="M180 100V70h30v30"/></svg>',
+ nile:'<svg viewBox="0 0 240 110"><path d="M10 84c20 8 40 8 60 0s40-8 60 0 40 8 60 0 30-6 40-2"/><path d="M50 74h140l-14 14H64z"/><path d="M70 74V54h100v20M90 54V40h60v14"/><circle cx="196" cy="24" r="8"/></svg>',
+ sail:'<svg viewBox="0 0 240 110"><path d="M10 92c20 8 40 8 60 0s40-8 60 0 40 8 60 0 30-6 40-2"/><path d="M80 80h90l-12 12H92z"/><path d="M124 80V14"/><path d="M124 18l46 56h-46"/><circle cx="56" cy="30" r="12"/></svg>',
+ sl:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M70 100l50-66 50 66"/><path d="M120 34L40 8M120 34l80-26M120 34V4"/></svg>',
+ alex:'<svg viewBox="0 0 240 110"><path d="M10 96c20 8 40 8 60 0s40-8 60 0 40 8 60 0 30-6 40-2"/><path d="M110 88V40h20v48M104 40h32M114 40V22h12v18M120 22V8"/><path d="M114 14l-18-6M126 14l18-6"/><path d="M150 88h60V64h-60z"/></svg>',
+ car:'<svg viewBox="0 0 240 110"><path d="M14 90h212M52 90c0-10 8-18 18-18s18 8 18 18M152 90c0-10 8-18 18-18s18 8 18 18"/><path d="M24 84V66c0-4 3-7 7-8l30-6 26-18c3-2 7-3 11-3h56c5 0 9 2 12 5l20 20 28 5c5 1 8 5 8 10v13"/></svg>',
+ des:'<svg viewBox="0 0 240 110"><path d="M10 100c40-24 80-24 120-6s70 14 100-6"/><path d="M10 84c30-16 60-18 90-8"/><path d="M160 60c0-12 8-20 18-20s18 8 18 20"/><circle cx="60" cy="26" r="11"/></svg>'
+};
+const TOURS=[
+ {id:'pyramids',cat:'half',art:'pyr',hot:true,price:null,hrs:[5,5],
+  t:['Giza Pyramids & the Sphinx','أهرامات الجيزة وأبو الهول'],
+  d:['The last wonder of the ancient world, the Sphinx and the panorama point, with an Egyptologist guide.','آخر عجائب الدنيا القديمة، وأبو الهول ونقطة البانوراما، مع مرشد متخصص في المصريات.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Licensed guide','مرشد سياحي مرخص']]},
+ {id:'gem',cat:'half',art:'mus',hot:false,price:null,hrs:[4,4],
+  t:['Grand Egyptian Museum','المتحف المصري الكبير'],
+  d:['Tutankhamun’s full treasure, the grand staircase and the colossal Ramses II, at the new museum by the Pyramids.','كنوز توت عنخ آمون كاملة، والدرج العظيم وتمثال رمسيس الثاني، في المتحف الجديد بجوار الأهرامات.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Skip the planning: we book your time slot','نحجز لك ميعاد الدخول'],['Licensed guide','مرشد سياحي مرخص']]},
+ {id:'pyr-gem',cat:'full',art:'pyr',hot:true,price:null,hrs:[8,8],
+  t:['Pyramids + Grand Egyptian Museum','الأهرامات + المتحف المصري الكبير'],
+  d:['The classic first day in Cairo: the Giza plateau in the morning and the new museum after lunch.','اليوم الأول الكلاسيكي في القاهرة: هضبة الجيزة صباحًا والمتحف الجديد بعد الغداء.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Lunch stop','وقفة للغداء']]},
+ {id:'saqqara',cat:'full',art:'sak',hot:false,price:null,hrs:[7,7],
+  t:['Saqqara, Memphis & Dahshur','سقارة وممفيس ودهشور'],
+  d:['The Step Pyramid of Djoser, the old capital Memphis and the Bent and Red Pyramids, away from the crowds.','هرم زوسر المدرج، والعاصمة القديمة ممفيس، والهرم المنحني والأحمر، بعيدًا عن الزحام.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Licensed guide','مرشد سياحي مرخص']]},
+ {id:'old-cairo',cat:'full',art:'old',hot:false,price:null,hrs:[7,7],
+  t:['Islamic & Coptic Cairo + Khan el-Khalili','القاهرة الإسلامية والقبطية + خان الخليلي'],
+  d:['The Citadel and Muhammad Ali Mosque, the Hanging Church, El Moez Street and coffee in the old bazaar.','القلعة ومسجد محمد علي، والكنيسة المعلقة، وشارع المعز، وقهوة في خان الخليلي.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Licensed guide','مرشد سياحي مرخص'],['Free time in the bazaar','وقت حر في السوق']]},
+ {id:'cruise',cat:'evening',art:'nile',hot:true,price:null,hrs:[2.5,2.5],
+  t:['Nile dinner cruise','عشاء في مركب على النيل'],
+  d:['Open buffet, live oriental show and Cairo lit up from the river. 10 minutes from the hotel.','بوفيه مفتوح وعرض شرقي حي، والقاهرة منورة من على النيل. على بُعد 10 دقائق من الفندق.'],
+  inc:[['Dinner and show','العشاء والعرض'],['Transfer on request','توصيل عند الطلب']]},
+ {id:'felucca',cat:'evening',art:'sail',hot:false,price:null,hrs:[1,1],
+  t:['Felucca sunset sail','فلوكة وقت الغروب'],
+  d:['A private wooden sailboat on the Nile at golden hour. Perfect for couples and families.','مركب شراعي خاص على النيل وقت الغروب. مثالي للأزواج والعائلات.'],
+  inc:[['Private boat','مركب خاص'],['Soft drinks','مشروبات']]},
+ {id:'sound-light',cat:'evening',art:'sl',hot:false,price:null,hrs:[1.5,1.5],
+  t:['Sound & Light at the Pyramids','عرض الصوت والضوء بالأهرامات'],
+  d:['The story of the pharaohs told in light on the Pyramids and the Sphinx after dark.','حكاية الفراعنة بالضوء على الأهرامات وأبو الهول بعد الغروب.'],
+  inc:[['Show ticket booking','حجز تذكرة العرض'],['Transfer on request','توصيل عند الطلب']]},
+ {id:'alex',cat:'trip',art:'alex',hot:false,price:null,hrs:[12,12],
+  t:['Alexandria day trip','رحلة يوم إلى الإسكندرية'],
+  d:['The Library, Qaitbay Citadel, the Catacombs and seafood by the Mediterranean, back the same night.','مكتبة الإسكندرية وقلعة قايتباي والمقابر الرومانية وسمك على البحر، والرجوع في نفس اليوم.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['Private car with A/C','سيارة خاصة مكيفة'],['Licensed guide','مرشد سياحي مرخص']]},
+ {id:'fayoum',cat:'trip',art:'des',hot:false,price:null,hrs:[11,11],
+  t:['Fayoum: Wadi El Rayan & Whale Valley','الفيوم: وادي الريان ووادي الحيتان'],
+  d:['Waterfalls in the desert, whale fossils 40 million years old and sandboarding on the dunes.','شلالات في الصحراء، وحفريات حيتان عمرها 40 مليون سنة، وتزحلق على الرمال.'],
+  inc:[['Hotel pick-up and drop-off','توصيل من الفندق وإليه'],['4x4 in the desert','سيارة دفع رباعي في الصحراء'],['Lunch','الغداء']]},
+ {id:'driver',cat:'full',art:'car',hot:false,price:null,hrs:[8,8],
+  t:['Private car & driver for the day','عربية وسواق خاص طول اليوم'],
+  d:['Your own driver for 8 hours: go where you like, at your pace. Add a guide any time.','سواق خاص لمدة 8 ساعات: روح المكان اللي تحبه بالإيقاع اللي يريحك. وتقدر تضيف مرشد في أي وقت.'],
+  inc:[['Pick-up from your building','توصيل من مبناك'],['Private car with A/C','سيارة خاصة مكيفة'],['Fuel and parking','البنزين والركن']]}
+];
+const CATS=[['all',['All','الكل']],['half',['Half day','نصف يوم']],['full',['Full day','يوم كامل']],['evening',['Evenings','سهرات']],['trip',['Day trips','رحلات خارج القاهرة']]];
+const PLANS=[
+ {id:'1d',k:['1 day','يوم واحد'],t:['Cairo in one day','القاهرة في يوم'],p:['Only one free day? See the icons and end on the Nile.','عندك يوم واحد بس؟ شوف أهم المعالم واختم على النيل.'],
+  days:[[['Pyramids, museum and the Nile','الأهرامات والمتحف والنيل'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Lunch with a Pyramids view','غداء بإطلالة على الأهرامات'],['Grand Egyptian Museum','المتحف المصري الكبير'],['Nile dinner cruise','عشاء في مركب على النيل']]]]},
+ {id:'3d',k:['3 days','3 أيام'],t:['The 3-day classic','الكلاسيكي في 3 أيام'],p:['Our most asked plan: pharaohs, old Cairo and the river at an easy pace.','أكتر برنامج بيتطلب: الفراعنة والقاهرة القديمة والنيل بإيقاع مريح.'],
+  days:[[['The Pyramids','الأهرامات'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Grand Egyptian Museum','المتحف المصري الكبير']]],
+        [['Before the Pyramids','ما قبل الأهرامات'],[['Saqqara & the Step Pyramid','سقارة والهرم المدرج'],['Memphis & Dahshur','ممفيس ودهشور'],['Sound & Light show','عرض الصوت والضوء']]],
+        [['Old Cairo','القاهرة القديمة'],[['Citadel & Coptic Cairo','القلعة ومصر القديمة'],['El Moez & Khan el-Khalili','شارع المعز وخان الخليلي'],['Felucca at sunset','فلوكة وقت الغروب']]]]},
+ {id:'5d',k:['5 days','5 أيام'],t:['5 days: Cairo and beyond','5 أيام: القاهرة وما حولها'],p:['The full picture, with a day on the sea and a day in the desert.','الصورة كاملة، بيوم على البحر ويوم في الصحراء.'],
+  days:[[['The Pyramids','الأهرامات'],[['Giza Pyramids & Sphinx','أهرامات الجيزة وأبو الهول'],['Grand Egyptian Museum','المتحف المصري الكبير']]],
+        [['Before the Pyramids','ما قبل الأهرامات'],[['Saqqara, Memphis & Dahshur','سقارة وممفيس ودهشور']]],
+        [['Old Cairo','القاهرة القديمة'],[['Citadel & Coptic Cairo','القلعة ومصر القديمة'],['Khan el-Khalili','خان الخليلي'],['Nile dinner cruise','عشاء في مركب على النيل']]],
+        [['Alexandria','الإسكندرية'],[['Library, Qaitbay, Catacombs','المكتبة وقايتباي والمقابر'],['Seafood by the sea','سمك على البحر']]],
+        [['The desert','الصحراء'],[['Fayoum: Wadi El Rayan','الفيوم: وادي الريان'],['Whale Valley & dunes','وادي الحيتان والكثبان']]]]}
+];
+const FAQ=[
+ [['Who can book?','مين يقدر يحجز؟'],['Guests of any DHB Stays address and their friends. Pick-up is from your DHB building in Downtown Cairo.','ضيوف أي عنوان من عناوين DHB Stays وأصحابهم. التوصيل بيبدأ من مبنى DHB بتاعك في وسط البلد.']],
+ [['Is it private or a group?','الجولة خاصة ولا مع جروب؟'],['Private by default: your own car and guide. Tell us if you prefer a shared tour to save.','خاصة بشكل أساسي: عربيتك ومرشدك لوحدك. قولنا لو تفضل جولة مشتركة توفّر فيها.']],
+ [['Are entrance tickets included?','تذاكر الدخول داخلة في السعر؟'],['We confirm exactly what is included with your price on WhatsApp before you pay. Site tickets are usually paid separately at the gate.','بنأكد معاك بالظبط إيه اللي داخل في السعر على واتساب قبل الدفع. تذاكر المواقع عادة بتتدفع منفصلة على البوابة.']],
+ [['How do I pay?','الدفع إزاي؟'],['Your price is fixed on WhatsApp. You pay at reception before the tour.','السعر بيتثبت على واتساب، وبتدفع في الاستقبال قبل الجولة.']],
+ [['Can I change or cancel?','أقدر أغيّر أو ألغي؟'],['Yes. Message us as early as you can and we will move or cancel it for you.','أيوه. ابعتلنا في أقرب وقت وإحنا نغيّر الميعاد أو نلغيه.']],
+ [['Which languages do the guides speak?','المرشدين بيتكلموا لغات إيه؟'],['English and Arabic as standard. French, Spanish, German, Italian and Russian on request.','الإنجليزي والعربي أساسيًا. الفرنساوي والإسباني والألماني والإيطالي والروسي عند الطلب.']]
+];
+const T=Object.assign({},BASE_T,{
+ tK:['Tours & day trips from Downtown Cairo','جولات ورحلات من وسط البلد'], tT:['See Egypt, <em>sorted</em>','شوف مصر <em>وإحنا نرتّب</em>'],
+ tSub:['Pyramids, museums, the Nile and day trips, planned by the team who already looks after your stay. Pick a tour, send one WhatsApp message, and we handle the car, the guide and the timing.','الأهرامات والمتاحف والنيل ورحلات اليوم الواحد، يرتبها نفس الفريق اللي مهتم بإقامتك. اختار جولتك، ابعت رسالة واتساب واحدة، وإحنا نرتب العربية والمرشد والمواعيد.'],
+ tCta:['Plan my trip on WhatsApp','خطط رحلتك على واتساب'], tBrowse:['Browse tours','شوف الجولات'],
+ pf1:['Pick-up from your building','توصيل من مبناك'], pf2:['Licensed guides','مرشدين مرخصين'], pf3:['Pay at reception','الدفع في الاستقبال'], pf4:['Reply in minutes, 24/7','رد خلال دقائق 24/7'],
+ s1K:['TOURS','الجولات'], s1H:['Pick a <em>tour</em>','اختار <em>جولتك</em>'], s1P:['Every tour is private and starts at your door. Filter by how much time you have.','كل الجولات خاصة وبتبدأ من باب مبناك. اختار حسب وقتك.'],
+ cuK:['Something else?','عايز حاجة تانية؟'], cuH:['Build your own day','اعمل يومك بنفسك'], cuP:['Mix any tours, add a guide in your language, or ask us for a place not on the list.','اجمع أي جولات، وضيف مرشد بلغتك، أو اطلب مكان مش موجود في القايمة.'], cuB:['Build my trip','اعمل رحلتي'],
+ hot:['Most booked','الأكثر طلبًا'], from:['From','يبدأ من'], perP:['per person','للفرد'], req:['Price on request','السعر عند الطلب'], hrs:['h','س'], book:['Book on WhatsApp','احجز على واتساب'], priv:['Private','خاصة'],
+ s2K:['ITINERARIES','الجداول'], s2H:['Ready-made <em>plans</em>','جداول <em>جاهزة</em>'], s2P:['Not sure where to start? Take one of our plans as it is, or change any day.','مش عارف تبدأ منين؟ خد جدول من جداولنا زي ما هو، أو غيّر أي يوم فيه.'],
+ dayW:['Day','يوم'], planBook:['Book this plan','احجز الجدول ده'], planK:['Itinerary','جدول'],
+ s3K:['HOW IT WORKS','إزاي بتشتغل'], s3H:['Three steps, <em>no stress</em>','3 خطوات <em>من غير تعب</em>'],
+ h1b:['Pick a tour or a plan','اختار جولة أو جدول'], h1s:['Or build your own below.','أو اعمل جدولك تحت.'],
+ h2b:['Message us on WhatsApp','ابعتلنا على واتساب'], h2s:['We confirm the price, the time and what is included.','بنأكد السعر والميعاد وإيه اللي داخل.'],
+ h3b:['We pick you up','بنعدّي عليك'], h3s:['Your car and guide wait at the building door.','العربية والمرشد مستنيينك على باب المبنى.'],
+ s4K:['YOUR OWN PLAN','جدولك الخاص'], s4H:['Build your <em>trip</em>','اعمل <em>رحلتك</em>'], s4P:['Choose the date, who is coming and what you want to see. We write the message for you.','اختار الميعاد ومين جاي وعايز تشوف إيه، وإحنا نكتبلك الرسالة.'],
+ bDate:['Date','التاريخ'], bPpl:['People','عدد الأفراد'], bStyle:['Style','النوع'], bPick:['Pick what you want to see','اختار عايز تشوف إيه'], bLang:['Guide language','لغة المرشد'],
+ bOutK:['Your message','رسالتك'], bSend:['Send on WhatsApp','ابعت على واتساب'], bNone:['(pick at least one tour above)','(اختار جولة واحدة على الأقل)'],
+ stP:['Private','خاصة'], stS:['Shared, to save','مشتركة للتوفير'],
+ s5K:['GOOD TO KNOW','معلومات مهمة'], s5H:['Before you <em>go</em>','قبل ما <em>تخرج</em>'],
+ s6H:['Your Egypt, <em>one message away</em>','مصر كلها <em>على بُعد رسالة</em>'], s6P:['Tell us your dates and what you love. Our team replies in minutes, day and night.','قولنا مواعيدك وبتحب إيه، وفريقنا يرد خلال دقائق ليل ونهار.']
+});
+%%JS_CORE%%
+const ICK='<svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>', ICL='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICU='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
+let CAT='all', PLAN='3d';
+const fmt=n=>n.toLocaleString(L==='ar'?'ar-EG':'en-US');
+const priceHtml=x=>x.price==null?'<div class="price"><b class="req">'+t('req')+'</b></div>':'<div class="price"><small>'+t('from')+'</small><b>'+CUR+' '+fmt(x.price)+'</b> <small>'+t('perP')+'</small></div>';
+const tourMsg=x=>L==='ar'?'مرحبًا DHB Stays، أود حجز جولة: '+x.t[1]+'. التاريخ: ___، عدد الأفراد: ___.':'Hello DHB Stays, I would like to book: '+x.t[0]+'. Date: ___, people: ___.';
+function renderTours(){
+  $('#tf').innerHTML=CATS.map(c=>{const n=c[0]==='all'?TOURS.length:TOURS.filter(x=>x.cat===c[0]).length;return '<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(CAT===c[0])+'">'+c[1][li()]+'<small>'+n+'</small></button>'}).join('');
+  $('#tourList').innerHTML=TOURS.map(x=>'<article class="tour" data-cat="'+x.cat+'"'+(CAT!=='all'&&x.cat!==CAT?' hidden':'')+'><div class="art">'+ART[x.art]+'<span class="tag">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span>'+(x.hot?'<span class="hot">'+t('hot')+'</span>':'')+'</div>'+
+   '<div class="bd"><div class="meta"><span>'+ICL+fmt(x.hrs[0])+' '+t('hrs')+'</span><span>'+ICU+t('priv')+'</span></div><h3>'+x.t[li()]+'</h3><p>'+x.d[li()]+'</p><ul>'+x.inc.map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>'+
+   '<div class="ft">'+priceHtml(x)+'<a class="pill pill-copper" data-tour="'+x.id+'" href="'+waLink(tourMsg(x))+'" target="_blank" rel="noopener">'+t('book')+'</a></div></div></article>').join('')+
+   '<a class="tour custom" href="#build"><div class="bd"><span class="k">'+t('cuK')+'</span><h3>'+t('cuH')+'</h3><p>'+t('cuP')+'</p><span class="pill pill-ink">'+t('cuB')+'</span></div></a>';
+}
+function renderPlan(){
+  $('#planTabs').innerHTML=PLANS.map(p=>'<button type="button" role="tab" data-plan="'+p.id+'" aria-selected="'+(PLAN===p.id)+'">'+p.k[li()]+'</button>').join('');
+  const p=PLANS.find(x=>x.id===PLAN);
+  const msg=L==='ar'?'مرحبًا DHB Stays، أود حجز جدول "'+p.t[1]+'" ('+p.k[1]+'). التاريخ: ___، عدد الأفراد: ___.':'Hello DHB Stays, I would like to book the "'+p.t[0]+'" plan ('+p.k[0]+'). Dates: ___, people: ___.';
+  $('#planBox').innerHTML='<div class="sum"><span class="k">'+t('planK')+' · '+p.k[li()]+'</span><h3>'+p.t[li()]+'</h3><p>'+p.p[li()]+'</p><a class="pill pill-copper" data-plan-book="'+p.id+'" href="'+waLink(msg)+'" target="_blank" rel="noopener">'+t('planBook')+'</a></div>'+
+   '<ol class="days">'+p.days.map((d,i)=>'<li class="day"><i>'+t('dayW')+'<br>'+fmt(i+1)+'</i><div><b>'+d[0][li()]+'</b><ol>'+d[1].map(s=>'<li>'+s[li()]+'</li>').join('')+'</ol></div></li>').join('')+'</ol>';
+}
+function bMsg(){
+  const f=$('#tb'), picked=$$('#bPicks input:checked').map(i=>TOURS.find(x=>x.id===i.value).t[li()]);
+  const d=f.date.value||'___', ar=L==='ar';
+  const lines=ar?['مرحبًا DHB Stays، عايز أخطط رحلة:','التاريخ: '+d,'عدد الأفراد: '+f.ppl.value,'النوع: '+f.style.options[f.style.selectedIndex].text,'لغة المرشد: '+f.lang.value,'الجولات:']:['Hello DHB Stays, I would like to plan a trip:','Date: '+d,'People: '+f.ppl.value,'Style: '+f.style.options[f.style.selectedIndex].text,'Guide language: '+f.lang.value,'Tours:'];
+  const txt=lines.join('\n')+'\n'+(picked.length?picked.map(p=>'• '+p).join('\n'):t('bNone'));
+  $('#bOut').textContent=txt; $('#bGo').href=waLink(txt); $('#bGo').setAttribute('aria-disabled',picked.length?'false':'true');
+}
+function renderBuilder(){
+  const keep=$$('#bPicks input:checked').map(i=>i.value);
+  $('#bPicks').innerHTML=TOURS.map(x=>'<label><input type="checkbox" value="'+x.id+'"'+(keep.includes(x.id)?' checked':'')+'>'+x.t[li()]+'</label>').join('');
+  const pv=$('#bPplI').value||'2'; $('#bPplI').innerHTML=[1,2,3,4,5,6,7,8,10,12,15,20].map(n=>'<option value="'+n+'">'+fmt(n)+(n===20?'+':'')+'</option>').join(''); $('#bPplI').value=pv;
+  const sv=$('#bStyleI').value||'p'; $('#bStyleI').innerHTML='<option value="p">'+t('stP')+'</option><option value="s">'+t('stS')+'</option>'; $('#bStyleI').value=sv;
+  const lv=$('#bLangI').value||(L==='ar'?'العربية':'English'); $('#bLangI').innerHTML=(L==='ar'?['العربية','English','Français','Español','Deutsch','Italiano','Русский']:['English','العربية','Français','Español','Deutsch','Italiano','Русский']).map(v=>'<option>'+v+'</option>').join(''); $('#bLangI').value=lv;
+  const di=$('#bDateI'); if(!di.min){const n=new Date();di.min=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+  bMsg();
+}
+function render(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(!v)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  $('#heroTitle').innerHTML=t('tT').split(' ').map(w=>'<span class="w"><span>'+w+'</span></span>').join(' ');
+  $('#lang').textContent=L==='ar'?'English':'العربية';
+  const ICP='<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>';
+  $('#proof').innerHTML=['pf1','pf2','pf3','pf4'].map(k=>'<span>'+ICP+t(k)+'</span>').join('');
+  const gen=waLink(L==='ar'?'مرحبًا DHB Stays، عايز أخطط جولات أثناء إقامتي.':'Hello DHB Stays, I would like to plan some tours during my stay.');
+  $('#heroWa').href=gen; $('#finalWa').href=gen;
+  renderTours(); renderPlan(); renderBuilder();
+  $('#howSteps').innerHTML=[['h1b','h1s'],['h2b','h2s'],['h3b','h3s']].map(s=>'<li><b>'+t(s[0])+'</b><span>'+t(s[1])+'</span></li>').join('');
+  $('#faqList').innerHTML=FAQ.map(f=>'<details><summary>'+f[0][li()]+'<i><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="a">'+f[1][li()]+'</div></details>').join('');
+  const lf=$('#lfLoc');if(lf){const c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2}
+%%NAV_RENDER%%
+}
+%%NAV_BEH%%
+root.addEventListener('click',e=>{
+  const c=e.target.closest('#tf button');
+  if(c){CAT=c.dataset.cat;$$('#tf button').forEach(b=>b.setAttribute('aria-pressed',b===c));$$('#tourList .tour:not(.custom)').forEach(a=>a.hidden=CAT!=='all'&&a.dataset.cat!==CAT);if(window.ScrollTrigger)ScrollTrigger.refresh();track('tour_filter',{category:CAT});return}
+  const p=e.target.closest('#planTabs button');
+  if(p){PLAN=p.dataset.plan;renderPlan();track('tour_plan_view',{plan:PLAN});return}
+  const a=e.target.closest('a[href*="wa.me"]');
+  if(a){if(a.id==='bGo'&&a.getAttribute('aria-disabled')==='true'){e.preventDefault();$('#bPicks').scrollIntoView({behavior:'smooth',block:'center'});return}
+    track('tour_whatsapp',{tour:a.dataset.tour||a.dataset.planBook||a.id||'general'})}
+});
+$('#planTabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=PLANS.findIndex(x=>x.id===PLAN),d=(e.key==='ArrowRight')!==(L==='ar')?1:-1;PLAN=PLANS[(i+d+PLANS.length)%PLANS.length].id;renderPlan();$('#planTabs [aria-selected=true]').focus()});
+$('#tb').addEventListener('change',bMsg);$('#tb').addEventListener('input',bMsg);
+%%LEAD%%
+render();
+%%MOTION_BASE%%
+const tl=gsap.timeline();
+tl.from('.hero img.bg',{scale:1.12,duration:2.2,ease:'power3.out'})
+  .from('.top .bar',{opacity:0,y:-16,duration:.8},'<.2')
+  .from('.hero .eyebrow',{opacity:0,x:-20,duration:.7},'<.1')
+  .from('#heroTitle .w>span',{yPercent:110,duration:1,stagger:.08,ease:'power4.out'},'<.1')
+  .from('.hero .sub,.hero .ctas,.hero .proof',{opacity:0,y:20,duration:.8,stagger:.1},'<.35');
+gsap.to('.hero img.bg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+})();
+</script>

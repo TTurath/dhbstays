@@ -7,7 +7,7 @@ import os, re, sys, shutil, base64, urllib.request
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, ".."))
 from _ssr import ssr
-HERO = {"about": "aT", "contact": "cT", "properties": "pT", "availability": "avT"}
+HERO = {"about": "aT", "contact": "cT", "properties": "pT", "availability": "avT", "tours": "tT"}
 page, mode, monof = sys.argv[1], sys.argv[2], sys.argv[3]
 TYPE = page[5:] if page.startswith("type-") else None  # type-studio | type-lux | type-1br | type-2br
 home = open(os.path.join(here, "..", "Home Page", "home_tpl.html"), encoding="utf-8").read()
