@@ -1,7 +1,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-reception-2000.webp" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" as="image" href="%%UP%%2026/11/dhb-stays-reception-1000.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="%%UP%%2026/12/tour-hero-sphinx-1600.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="%%UP%%2026/12/tour-hero-sphinx-1000.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=El+Messiri:wght@500;600&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
 %%CSS%%
 <style>
@@ -137,6 +137,23 @@
 .dt .day i{font-style:normal;width:52px;height:52px;border-radius:14px;background:var(--copper-wash);color:var(--copper-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:15px;line-height:1.05;text-align:center}
 .dt .day b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
 .dt .day ol{margin:0;padding-inline-start:18px;font-size:14px;color:var(--ink-2);display:grid;gap:3px}
+.dt .tour .art img,.dt .dlg-top .ph img,.dt .plan .sum img,.dt .day .th{display:block;width:100%;height:100%;object-fit:cover}
+.dt .tour .art img{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.dt .tour:hover .art img{transform:scale(1.05)}
+.dt .tour .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,15,.35),rgba(20,17,15,0) 38%,rgba(20,17,15,0) 70%,rgba(20,17,15,.35));pointer-events:none}
+.dt .tour .art .tag,.dt .tour .art .hot{z-index:1}
+.dt .tour .art{aspect-ratio:16/10;overflow:hidden}
+.dt .dlg-top .ph{display:grid;grid-template-columns:2fr 1fr;gap:4px;height:clamp(180px,30vh,260px);background:#14110F}
+.dt .dlg-top .ph.one{grid-template-columns:1fr}
+.dt .dlg-top .ph img{min-height:0}
+@media (max-width:560px){.dt .dlg-top .ph{grid-template-columns:1fr}.dt .dlg-top .ph img+img{display:none}}
+.dt .plan .sum figure{margin:calc(clamp(24px,3vw,34px)*-1) calc(clamp(24px,3vw,34px)*-1) 4px;aspect-ratio:16/10;overflow:hidden;border-radius:28px 28px 0 0}
+.dt .day{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.dt .day .th{width:88px;height:64px;border-radius:12px}
+@media (max-width:560px){.dt .day .th{display:none}.dt .day{grid-template-columns:auto minmax(0,1fr)}}
+.dt .credits{font-size:12px;color:var(--mute);line-height:1.7;margin-top:18px}
+.dt .credits summary{cursor:pointer;font-weight:600}
+.dt .credits a{color:inherit}
 /* trip builder */
 .dt .builder{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,32px);align-items:start}
 @media (max-width:900px){.dt .builder{grid-template-columns:minmax(0,1fr)}}
@@ -172,8 +189,8 @@
   <main id="main">
   <div class="hero phero" id="top">
     <picture>
-      <source media="(max-width:760px)" srcset="%%UP%%2026/11/dhb-stays-reception-1000.webp">
-      <img class="bg" src="%%UP%%2026/11/dhb-stays-reception-2000.webp" width="2000" height="1334" alt="DHB Stays reception in Downtown Cairo, where tours are booked" fetchpriority="high" decoding="async">
+      <source media="(max-width:760px)" srcset="%%UP%%2026/12/tour-hero-sphinx-1000.webp">
+      <img class="bg" src="%%UP%%2026/12/tour-hero-sphinx-1600.webp" width="1600" height="1000" alt="The Great Sphinx and the Pyramids of Giza" fetchpriority="high" decoding="async">
     </picture>
     <div class="wrap hero-body">
       <div class="eyebrow" data-i="tK">Tours &amp; day trips from Downtown Cairo</div>
@@ -246,6 +263,7 @@
       <h2 data-i="s5H" data-html></h2>
     </div>
     <div class="faq rv" id="faqList"></div>
+    <details class="credits" id="credits"><summary data-i="crK">Photo credits</summary><p id="crList"></p></details>
   </div></section>
 
   <section id="go" style="padding-top:0"><div class="wrap">
@@ -279,6 +297,11 @@ const WA='201202984444', UP='%%UP%%', LEAD_URL='%%LEADURL%%', UNITS=%%UNITS%%, P
 const CUR='$';
 const BOOKED={cruise:20,'pyr-gem':13,'old-cairo':7}; /* real bookings Sep-Dec 2026, from the tours WhatsApp group */
 const PRICE={giza:[85,55,45],'pyr-gem':[85,55,45],'old-cairo':[85,55,45],cruise:[55,45,40],alex:[150,85,65],fayoum:[130,75,55]};
+const PH='%%UP%%2026/12/';
+const IMG={giza:['tour-giza-saqqara','tour-sphinx'],'pyr-gem':['tour-pyramids-giza','tour-gem-grand-hall'],'old-cairo':['tour-khan-el-khalili','tour-khan-bazaar'],cruise:['tour-tanoura-show'],alex:['tour-alexandria-qaitbay','tour-alexandria-library'],fayoum:['tour-fayoum-wadi-rayan'],bahariya:['tour-white-desert','tour-white-desert-rocks'],'luxor-aswan':['tour-luxor-balloon','tour-luxor-town'],hurghada:['tour-red-sea-reef','tour-red-sea-coral']};
+const PLANIMG={'1d':['tour-pyramids-giza','tour-giza-saqqara'],'3d':['tour-sphinx','tour-giza-saqqara','tour-khan-el-khalili','tour-alexandria-qaitbay'],'5d':['tour-white-desert','tour-giza-saqqara','tour-khan-el-khalili','tour-fayoum-wadi-rayan','tour-white-desert','tour-white-desert-rocks'],'7d':['tour-luxor-balloon','tour-giza-saqqara','tour-khan-el-khalili','tour-luxor-town','tour-luxor-balloon','tour-red-sea-coral','tour-alexandria-library','tour-pyramids-giza']};
+const CREDITS=[["Saqqara pyramid ver 2", "Charles J. Sharp", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Saqqara_pyramid_ver_2.jpg", "https://creativecommons.org/licenses/by-sa/3.0"], ["All Gizah Pyramids", "Ricardo Liberato", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg", "https://creativecommons.org/licenses/by-sa/2.0"], ["Khan el-Khalili 2019", "Mohammed Moussa", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Khan_el-Khalili_2019.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["Folkloric Tanoura dance performed by man", "Mohamed Khalil90", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Folkloric_Tanoura_dance_performed_by_man.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["القلعة اسكندرية", "Summering2018", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%82%D9%84%D8%B9%D8%A9_%D8%A7%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["Waterfalls of Wadi El Rayan, Fayoum, Egypt", "Ibrahim El-Mezayen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Waterfalls_of_Wadi_El_Rayan,_Fayoum,_Egypt.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["White Desert Egypt", "Myousry6666", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:White_Desert_Egypt.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["Balloon over Luxor - Egypt denoised", "Marcos Leal", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Balloon_over_Luxor_-_Egypt_denoised.jpg", "https://creativecommons.org/licenses/by-sa/3.0"], ["Common lionfish at Shaab El Erg reef", "Alexander Vasenin", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Common_lionfish_at_Shaab_El_Erg_reef.JPG", "https://creativecommons.org/licenses/by-sa/3.0"], ["Great Sphinx of Giza (2)", "Hamerani", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(2).jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["Grand Egyptian Museum Grand Hall", "Slyronit", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Grand_Hall.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["Mercado de Khan el-Khalili, El Cairo, Egipto2", "Diego Delso", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mercado_de_Khan_el-Khalili,_El_Cairo,_Egipto2.jpg", "https://creativecommons.org/licenses/by-sa/3.0"], ["Bibliotiqa Alexandria 9 edited", "Mono Abo-Abda", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bibliotiqa_Alexandria_9_edited.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["Luxor R07", "Marc Ryckaert", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Luxor_R07.jpg", "https://creativecommons.org/licenses/by/3.0"], ["Coral burbuja (Plerogyra sinuosa), mar Rojo, Egipto, 2023-04-17, DD 13", "Diego Delso", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Coral_burbuja_(Plerogyra_sinuosa),_mar_Rojo,_Egipto,_2023-04-17,_DD_13.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], ["White Desert, Egypt", "Vyacheslav Argenberg", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:White_Desert,_Egypt.jpg", "https://creativecommons.org/licenses/by/4.0"]];
+const pimg=(n,alt,cls,lazy)=>'<img'+(cls?' class="'+cls+'"':'')+' src="'+PH+n+'.webp" width="960" height="600" alt="'+(alt||'').replace(/"/g,'')+'"'+(lazy===false?'':' loading="lazy"')+' decoding="async">';
 const ART={
  pyr:'<svg viewBox="0 0 240 110"><path d="M10 100h220"/><path d="M40 100l50-70 50 70"/><path d="M120 100l38-52 38 52"/><path d="M90 30l12 70M158 48l8 52"/><circle cx="200" cy="22" r="9"/></svg>',
  mus:'<svg viewBox="0 0 240 110"><path d="M30 100h180M40 92h160"/><path d="M50 92V48M80 92V48M110 92V48M140 92V48M170 92V48M190 92V48"/><path d="M36 48h168L120 14z"/></svg>',
@@ -394,7 +417,7 @@ const T=Object.assign({},BASE_T,{
  pf1:['Pick-up from your building','توصيل من مبناك'], pf2:['Guides in 6 languages','مرشدين بـ 6 لغات'], pf3:['Private car on day tours','سيارة خاصة في الجولات اليومية'], pf4:['Reply in minutes, 24/7','رد خلال دقائق 24/7'],
  s1K:['TOURS','الجولات'], s1H:['Pick a <em>tour</em>','اختار <em>جولتك</em>'], s1P:['Day tours in Cairo, evenings on the Nile, day trips and longer journeys. Each card shows what you see and exactly what is included.','جولات يومية في القاهرة، وسهرات على النيل، ورحلات يوم، ورحلات أطول. كل كارت فيه هتشوف إيه وإيه اللي داخل في السعر بالظبط.'],
  cuK:['Something else?','عايز حاجة تانية؟'], cuH:['Build your own day','اعمل يومك بنفسك'], cuP:['Mix any tours, add a guide in your language, or ask us for a place not on the list.','اجمع أي جولات، وضيف مرشد بلغتك، أو اطلب مكان مش موجود في القايمة.'], cuB:['Build my trip','اعمل رحلتي'],
- hot:['Most booked','الأكثر طلبًا'], from:['From','يبدأ من'], perP:['per person','للفرد'], req:['Price on request','السعر عند الطلب'], hrs:['h','س'], book:['Book on WhatsApp','احجز على واتساب'], guide:['English-speaking guide','مرشد بالإنجليزي'], det:['Details','التفاصيل'], payLater:['Book now, pay at reception','احجز دلوقتي وادفع في الاستقبال'], bookedN:['Booked {n}+ times by our guests','اتحجز +{n} مرة من ضيوفنا'], prK:['Price per person','السعر للفرد'], px1:['1 traveller','فرد واحد'], px2:['2 travellers','فردين'], px4:['3\u20134 travellers','3 \u2013 4 أفراد'], pnote:['Private car for your group. Entry tickets not included.','عربية خاصة لمجموعتك. تذاكر الدخول مش داخلة.'], preq:['Price depends on dates and hotel or cruise category. Message us for today\u2019s price.','السعر بيختلف حسب المواعيد ومستوى الفندق أو المركب. ابعتلنا ونقولك سعر النهارده.'], close:['Close','إغلاق'], pick:['Pick-up from your building','التحرك من مبناك'], hlK:['Highlights','أبرز ما في الرحلة'], abK:['About this tour','عن الرحلة'], itK:['Itinerary','البرنامج'], incK2:['What\u2019s included','إيه اللي داخل في السعر'], knK:['Good to know','معلومات مهمة'], langs:['Guides in English; Spanish, Portuguese, Italian, German or Chinese on request','المرشد بالإنجليزي، والإسباني أو البرتغالي أو الإيطالي أو الألماني أو الصيني عند الطلب'], see:['What you see','هتشوف إيه'], incK:['Included / not included','داخل / مش داخل في السعر'], noW:['Not included','مش داخل'],
+ hot:['Most booked','الأكثر طلبًا'], crK:['Photo credits','حقوق الصور'], crN:['Photos from Wikimedia Commons, cropped and resized.','الصور من ويكيميديا كومنز، مقصوصة ومصغّرة.'], from:['From','يبدأ من'], perP:['per person','للفرد'], req:['Price on request','السعر عند الطلب'], hrs:['h','س'], book:['Book on WhatsApp','احجز على واتساب'], guide:['English-speaking guide','مرشد بالإنجليزي'], det:['Details','التفاصيل'], payLater:['Book now, pay at reception','احجز دلوقتي وادفع في الاستقبال'], bookedN:['Booked {n}+ times by our guests','اتحجز +{n} مرة من ضيوفنا'], prK:['Price per person','السعر للفرد'], px1:['1 traveller','فرد واحد'], px2:['2 travellers','فردين'], px4:['3\u20134 travellers','3 \u2013 4 أفراد'], pnote:['Private car for your group. Entry tickets not included.','عربية خاصة لمجموعتك. تذاكر الدخول مش داخلة.'], preq:['Price depends on dates and hotel or cruise category. Message us for today\u2019s price.','السعر بيختلف حسب المواعيد ومستوى الفندق أو المركب. ابعتلنا ونقولك سعر النهارده.'], close:['Close','إغلاق'], pick:['Pick-up from your building','التحرك من مبناك'], hlK:['Highlights','أبرز ما في الرحلة'], abK:['About this tour','عن الرحلة'], itK:['Itinerary','البرنامج'], incK2:['What\u2019s included','إيه اللي داخل في السعر'], knK:['Good to know','معلومات مهمة'], langs:['Guides in English; Spanish, Portuguese, Italian, German or Chinese on request','المرشد بالإنجليزي، والإسباني أو البرتغالي أو الإيطالي أو الألماني أو الصيني عند الطلب'], see:['What you see','هتشوف إيه'], incK:['Included / not included','داخل / مش داخل في السعر'], noW:['Not included','مش داخل'],
  s2K:['ITINERARIES','الجداول'], s2H:['Ready-made <em>plans</em>','جداول <em>جاهزة</em>'], s2P:['Not sure where to start? Take one of our plans as it is, or change any day.','مش عارف تبدأ منين؟ خد جدول من جداولنا زي ما هو، أو غيّر أي يوم فيه.'],
  dayW:['Day','يوم'], planBook:['Book this plan','احجز الجدول ده'], planK:['Itinerary','جدول'],
  s3K:['HOW IT WORKS','إزاي بتشتغل'], s3H:['Three steps, <em>no stress</em>','3 خطوات <em>من غير تعب</em>'],
@@ -418,7 +441,7 @@ const priceTable=x=>x.pp?'<table class="ptab"><tr><th>'+t('px1')+'</th><th>'+t('
 const tourMsg=x=>L==='ar'?'مرحبًا DHB Stays، أود حجز جولة: '+x.t[1]+'. التاريخ: ___، عدد الأفراد: ___.':'Hello DHB Stays, I would like to book: '+x.t[0]+'. Date: ___, people: ___.';
 function renderTours(){
   $('#tf').innerHTML=CATS.map(c=>{const n=c[0]==='all'?TOURS.length:TOURS.filter(x=>x.cat===c[0]).length;return '<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(CAT===c[0])+'">'+c[1][li()]+'<small>'+n+'</small></button>'}).join('');
-  $('#tourList').innerHTML=TOURS.map(x=>'<article class="tour" data-cat="'+x.cat+'" data-open="'+x.id+'"'+(CAT!=='all'&&x.cat!==CAT?' hidden':'')+'><div class="art">'+ART[x.art]+'<span class="tag">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span>'+(x.hot?'<span class="hot">'+t('hot')+'</span>':'')+'</div>'+
+  $('#tourList').innerHTML=TOURS.map(x=>'<article class="tour" data-cat="'+x.cat+'" data-open="'+x.id+'"'+(CAT!=='all'&&x.cat!==CAT?' hidden':'')+'><div class="art">'+(IMG[x.id]?pimg(IMG[x.id][0],x.t[li()]):ART[x.art])+'<span class="tag">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span>'+(x.hot?'<span class="hot">'+t('hot')+'</span>':'')+'</div>'+
    '<div class="bd"><div class="meta"><span>'+ICL+x.dur[li()]+'</span><span>'+ICU+t('guide')+'</span></div><h3>'+x.t[li()]+'</h3><p>'+x.sh[li()]+'</p>'+
    '<ul>'+x.hl.slice(0,3).map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>'+
    '<div class="perks"><span>'+t('payLater')+'</span>'+(x.booked?'<span class="bk-n">'+t('bookedN').replace('{n}',x.booked)+'</span>':'')+'</div>'+
@@ -436,7 +459,7 @@ function bkUpd(){
 function renderDlg(){
   const x=TOURS.find(y=>y.id===OPEN); if(!x) return; const d=$('#tourDlg');
   const sec=(k,h)=>'<div class="ds-sec"><h4>'+t(k)+'</h4>'+h+'</div>';
-  d.innerHTML='<div class="dlg-in" data-lenis-prevent><div class="dlg-top"><div class="art">'+ART[x.art]+'</div><button type="button" class="dlg-x" data-close aria-label="'+t('close')+'"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+  d.innerHTML='<div class="dlg-in" data-lenis-prevent><div class="dlg-top">'+(IMG[x.id]?'<div class="ph'+(IMG[x.id].length>1?'':' one')+'">'+IMG[x.id].map(n=>pimg(n,x.t[li()],'',false)).join('')+'</div>':'<div class="art">'+ART[x.art]+'</div>')+'<button type="button" class="dlg-x" data-close aria-label="'+t('close')+'"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
    '<div class="dlg-bd"><span class="k">'+CATS.find(c=>c[0]===x.cat)[1][li()]+'</span><h3 id="dlgT">'+x.t[li()]+'</h3>'+
    '<div class="meta"><span>'+ICL+x.dur[li()]+'</span><span>'+ICU+t('guide')+'</span><span>'+ICP2+(x.pk?x.pk[li()]:t('pick'))+'</span></div>'+
    sec('hlK','<ul class="chk">'+x.hl.map(i=>'<li>'+ICK+'<span>'+i[li()]+'</span></li>').join('')+'</ul>')+
@@ -457,8 +480,9 @@ function renderPlan(){
   $('#planTabs').innerHTML=PLANS.map(p=>'<button type="button" role="tab" data-plan="'+p.id+'" aria-selected="'+(PLAN===p.id)+'">'+p.k[li()]+'</button>').join('');
   const p=PLANS.find(x=>x.id===PLAN);
   const msg=L==='ar'?'مرحبًا DHB Stays، أود حجز جدول "'+p.t[1]+'" ('+p.k[1]+'). التاريخ: ___، عدد الأفراد: ___.':'Hello DHB Stays, I would like to book the "'+p.t[0]+'" plan ('+p.k[0]+'). Dates: ___, people: ___.';
-  $('#planBox').innerHTML='<div class="sum"><span class="k">'+t('planK')+' · '+p.k[li()]+'</span><h3>'+p.t[li()]+'</h3><p>'+p.p[li()]+'</p><a class="pill pill-copper" data-plan-book="'+p.id+'" href="'+waLink(msg)+'" target="_blank" rel="noopener">'+t('planBook')+'</a></div>'+
-   '<ol class="days">'+p.days.map((d,i)=>'<li class="day"><i>'+t('dayW')+'<br>'+fmt(i+1)+'</i><div><b>'+d[0][li()]+'</b><ol>'+d[1].map(s=>'<li>'+s[li()]+'</li>').join('')+'</ol></div></li>').join('')+'</ol>';
+  const pi=PLANIMG[p.id]||[];
+  $('#planBox').innerHTML='<div class="sum">'+(pi[0]?'<figure>'+pimg(pi[0],p.t[li()])+'</figure>':'')+'<span class="k">'+t('planK')+' · '+p.k[li()]+'</span><h3>'+p.t[li()]+'</h3><p>'+p.p[li()]+'</p><a class="pill pill-copper" data-plan-book="'+p.id+'" href="'+waLink(msg)+'" target="_blank" rel="noopener">'+t('planBook')+'</a></div>'+
+   '<ol class="days">'+p.days.map((d,i)=>'<li class="day"><i>'+t('dayW')+'<br>'+fmt(i+1)+'</i><div><b>'+d[0][li()]+'</b><ol>'+d[1].map(s=>'<li>'+s[li()]+'</li>').join('')+'</ol></div>'+(pi[i+1]?pimg(pi[i+1],d[0][li()],'th'):'')+'</li>').join('')+'</ol>';
 }
 function bMsg(){
   const f=$('#tb'), picked=$$('#bPicks input:checked').map(i=>TOURS.find(x=>x.id===i.value).t[li()]);
@@ -487,6 +511,7 @@ function render(){
   $('#heroWa').href=gen; $('#finalWa').href=gen;
   renderTours(); renderPlan(); renderBuilder(); if(OPEN) renderDlg();
   $('#howSteps').innerHTML=[['h1b','h1s'],['h2b','h2s'],['h3b','h3s']].map(s=>'<li><b>'+t(s[0])+'</b><span>'+t(s[1])+'</span></li>').join('');
+  $('#crList').innerHTML=CREDITS.map(c=>'<a href="'+c[3]+'" target="_blank" rel="noopener">'+c[0]+'</a> by '+c[1]+(c[4]?', <a href="'+c[4]+'" target="_blank" rel="noopener">'+c[2]+'</a>':', '+c[2])).join(' · ')+'. '+t('crN');
   $('#faqList').innerHTML=FAQ.map(f=>'<details><summary>'+f[0][li()]+'<i><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="a">'+f[1][li()]+'</div></details>').join('');
   const lf=$('#lfLoc');if(lf){const c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2}
 %%NAV_RENDER%%
