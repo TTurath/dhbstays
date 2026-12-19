@@ -25,4 +25,7 @@ python3 -m venv .venv-toolkit
 .venv-toolkit/bin/pip install -q --upgrade pip
 .venv-toolkit/bin/pip install -q -r tools/requirements.txt
 
+# Headless Chromium for Playwright (scraping JS pages, rendering designs to PNG).
+.venv-toolkit/bin/python -m playwright install chromium || echo "Playwright browser install failed: run it again later" >&2
+
 echo "Toolkit ready. Python: .venv-toolkit/bin/python"

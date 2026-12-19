@@ -37,3 +37,16 @@ pandas-ta-classic>=0.3
 
 # Study
 genanki>=0.13
+
+# Web scraping (public pages only; see .claude/skills/scrape)
+requests>=2.32
+httpx>=0.27
+beautifulsoup4>=4.12
+lxml>=5.3
+trafilatura>=2.0
+feedparser>=6.0
+playwright>=1.48
+
+# Design and photo work (see .claude/skills/party-design)
+opencv-python-headless>=4.10
+qrcode[pil]>=8.0

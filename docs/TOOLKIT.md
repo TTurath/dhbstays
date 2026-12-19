@@ -23,6 +23,8 @@ Arabic + English OCR work.
 | Media | FFmpeg, ImageMagick, Noto fonts | — |
 | Markets (read-only) | — | ccxt (public market data), yfinance, pandas-ta-classic |
 | Study | — | genanki (Anki decks) |
+| Web scraping (`/scrape`) | Headless Chromium (Playwright) | requests, httpx, BeautifulSoup, lxml, trafilatura, feedparser, playwright — helper `tools/scrape/fetch.py` |
+| Design and photos (`/party-design`) | Cairo + Tajawal fonts (OFL, in `tools/design/party/fonts`) | opencv-python-headless (straighten, upscale), qrcode — `tools/design/party/` |
 
 ## Plugins (Claude Code) per area
 
