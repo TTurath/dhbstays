@@ -1,0 +1,2 @@
+Noto Sans Arabic Bold, (c) Google LLC / The Noto Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org).
+Used by tools/media/reel.py to burn in Arabic captions (libass needs a TTF with full Arabic shaping).

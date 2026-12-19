@@ -27,7 +27,7 @@ division can call.
 | Mostaqbal Watan party office | `party-office` | /party-desk, /party-design | Drafts only; member data never in git; factual, no public political messaging |
 | Gold & Bitcoin trading | `market-analyst` | /market-brief | Research only; never trades or moves money; not financial advice |
 | Design | `graphic-designer` | Canva / Figma / Adobe skills, /party-design | Licensed assets; exact names, dates and prices |
-| Motion graphics | `motion-designer` | /motion | Storyboard before long renders; Arabic animated by word |
+| Motion graphics | `motion-designer` | /motion, /reel | Storyboard before long renders; Arabic animated by word |
 | Office & archive | `office-admin` | /archive | Never deletes; logs every move |
 | Inventory & warehouse | `inventory-keeper` | /inventory | Never orders or pays; purchase lists are drafts |
 | Web research & scraping | `researcher` | /scrape | Public pages only; respects robots.txt; no logins; no personal data in git |
