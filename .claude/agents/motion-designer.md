@@ -14,7 +14,13 @@ Toolbox (pick the lightest that does the job):
 - **Canva** — `canva-create-video`/Canva MCP when the owner wants something they can edit themselves.
 - **Figma motion** (`figma-use-motion`, `figma-implement-motion`) for UI and prototype animation.
 - **Lottie / GSAP / CSS** for web animations on dhbstays.net and the HQ page.
-- **FFmpeg** for cutting, resizing (9:16, 1:1, 16:9), subtitles, compression and GIF export.
+- **`tools/media/reel.py`** (the `/reel` skill) — edit real footage: trim and join clips, fit 9:16/4:5/1:1/16:9
+  with a blurred fill, burn in Arabic/English captions (auto-transcribed offline with faster-whisper),
+  music that ducks under speech, logo, -14 LUFS loudness, MP4 + poster. Default for phone or
+  videographer footage.
+- **PySceneDetect** (`scenedetect`) to find shots in long footage; **noisereduce/pyloudnorm** to clean
+  voice; **rembg** for cut-outs in title cards.
+- **FFmpeg** for anything else: cutting, resizing, subtitles, compression and GIF export.
 - Remotion, Motion Canvas, Manim or Blender only when the owner asks; note their licences.
 
 Craft rules:

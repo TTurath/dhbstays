@@ -8,6 +8,13 @@ scripts/setup-toolkit.sh            # system tools (apt/brew) + Python libs in .
 scripts/setup-toolkit.sh --no-system   # Python libs only
 ```
 
+On Windows (the owner's laptop), in PowerShell inside the repo:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup-toolkit.ps1            # winget: FFmpeg, Tesseract, Pandoc, ImageMagick + Python libs
+powershell -ExecutionPolicy Bypass -File scripts\setup-toolkit.ps1 -NoSystem  # Python libs only
+```
+
 Tested on 2026-12-09 (Ubuntu 24.04, Python 3.13): every library imports, Arabic Word → Markdown and
 Arabic + English OCR work.
 
@@ -24,6 +31,8 @@ Arabic + English OCR work.
 | Markets (read-only) | — | ccxt (public market data), yfinance, pandas-ta-classic |
 | Study | — | genanki (Anki decks) |
 | Web scraping (`/scrape`) | Headless Chromium (Playwright) | requests, httpx, BeautifulSoup, lxml, trafilatura, feedparser, playwright — helper `tools/scrape/fetch.py` |
+| Video editing and reels (`/reel`, `tools/requirements-media.txt`) | FFmpeg | `tools/media/reel.py` (trim, join, 9:16/4:5/1:1/16:9, captions, music ducking, loudness), faster-whisper (offline Arabic/English captions), PySceneDetect, imageio-ffmpeg, ffmpeg-python, pyloudnorm, noisereduce, soundfile; caption font Noto Sans Arabic Bold (OFL) in `tools/media/fonts` |
+| Graphics (`tools/requirements-media.txt`) | — | rembg (offline background removal), svglib, colorthief |
 | Design and photos (`/party-design`) | Cairo + Tajawal fonts (OFL, in `tools/design/party/fonts`) | opencv-python-headless (straighten, upscale), qrcode — `tools/design/party/` |
 
 ## Plugins (Claude Code) per area

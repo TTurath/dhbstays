@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the open-source toolkit the agency's agents use (see docs/TOOLKIT.md).
-# Usage: scripts/setup-toolkit.sh [--no-system]
+# Usage: scripts/setup-toolkit.sh [--no-system]   (Windows: scripts/setup-toolkit.ps1)
 # - System tools via apt (Linux) or brew (macOS): OCR, PDF, media, archive, sync.
 # - Python libraries into .venv-toolkit (git-ignored).
 set -euo pipefail
@@ -24,6 +24,7 @@ fi
 python3 -m venv .venv-toolkit
 .venv-toolkit/bin/pip install -q --upgrade pip
 .venv-toolkit/bin/pip install -q -r tools/requirements.txt
+.venv-toolkit/bin/pip install -q -r tools/requirements-media.txt   # video, reels, graphics
 
 # Headless Chromium for Playwright (scraping JS pages, rendering designs to PNG).
 .venv-toolkit/bin/python -m playwright install chromium || echo "Playwright browser install failed: run it again later" >&2

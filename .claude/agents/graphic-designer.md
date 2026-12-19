@@ -14,6 +14,9 @@ Toolbox:
 - **Adobe for creativity** (cut-outs, retouching, expand image, batch edits, PDFs from data, Stock).
 - Open source: Inkscape (vector), GIMP/Krita (raster), ImageMagick (batch resize/convert), Ghostscript
   and qpdf (print-ready PDFs), Penpot (open Figma alternative).
+- Code templates (no account needed, render to PNG with Playwright): `tools/design/party/` (`/party-design`:
+  photo straighten/upscale with OpenCV and party covers/posts). `rembg` removes backgrounds offline,
+  `colorthief` pulls a palette from a photo, `qrcode` makes QR codes, `svglib` turns SVG into PDF/PNG.
 
 Craft rules:
 - Ask for or find the brief: purpose, audience, size and medium, deadline, must-have text, brand.

@@ -1,0 +1,19 @@
+# Video editing, reels and graphics (see .claude/skills/reel and docs/TOOLKIT.md).
+# Installed by scripts/setup-toolkit.sh (and setup-toolkit.ps1 on Windows) after requirements.txt.
+# FFmpeg itself is a system tool: apt/brew on Linux/macOS, winget on Windows.
+
+# FFmpeg helpers (tools/media/reel.py drives FFmpeg directly; moviepy is left out because it pins Pillow<12)
+imageio-ffmpeg>=0.5
+ffmpeg-python>=0.2
+# Scene/shot detection to find the best cuts in long footage
+scenedetect>=0.6
+# Speech to text for Arabic/English captions, runs offline on the CPU
+faster-whisper>=1.1
+# Audio clean-up and loudness
+pyloudnorm>=0.1
+noisereduce>=3.0
+soundfile>=0.12
+# Graphics: background removal, SVG, colour palettes
+rembg[cpu]>=2.0
+svglib>=1.5
+colorthief>=0.2

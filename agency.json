@@ -16,7 +16,7 @@
     "creative": ["motion-designer", "graphic-designer"],
     "office": ["office-admin", "inventory-keeper"]
   },
-  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update", "dhb-today", "guest-reply", "dhb-weekly", "brain", "study", "party-desk", "market-brief", "motion", "archive", "inventory", "scrape", "party-design"],
+  "workflows": ["kickoff", "plan-sprint", "swarm", "ship", "standup", "client-update", "dhb-today", "guest-reply", "dhb-weekly", "brain", "study", "party-desk", "market-brief", "motion", "archive", "inventory", "scrape", "party-design", "reel"],
   "orchestration": "ruflo (plugins ruflo-core, ruflo-swarm, ruflo-console) — see docs/RUFLO.md",
   "hq": "hq/index.html — animated agency floor, live GitHub tasks",
   "projects": [

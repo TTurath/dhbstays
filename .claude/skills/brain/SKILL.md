@@ -15,7 +15,8 @@ Request: $ARGUMENTS
 | Cairo University — Agriculture | lecture, course, exam, assignment, research, محاضرة، امتحان، كلية | `study-coach` | /study |
 | Mostaqbal Watan party office | party, members, event, letter, minutes, league, عضوية، حزب، محضر | `party-office` | /party-desk; covers and posts → /party-design |
 | Trading — gold & Bitcoin | gold, XAU, BTC, chart, trade, ذهب، بيتكوين، صفقة | `market-analyst` | /market-brief |
-| Motion graphics | video, reel, animation, intro, موشن، فيديو | `motion-designer` | /motion |
+| Motion graphics | animation, intro, animated logo, موشن | `motion-designer` | /motion |
+| Video editing & reels | edit footage, reel, TikTok, story, captions, مونتاج، ريل، فيديو | `motion-designer` | /reel |
 | Graphic design | logo, post, flyer, card, photo sheet, تصميم، بوستر | `graphic-designer` | (Canva / Figma skills) |
 | Office & archive | files, folder, PDF, scan, convert, archive, أرشيف، ملفات | `office-admin` | /archive |
 | Inventory & warehouse | stock, supplies, assets, warehouse, مخزن، جرد | `inventory-keeper` | /inventory |
