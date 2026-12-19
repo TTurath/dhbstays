@@ -74,7 +74,7 @@ inventory, tech. When the owner asks for something without naming an agent, run 
 |---|---|
 | `agency.json` | Agency name, departments, agent roster (validated in CI) |
 | `.claude/agents/` | Specialist agents (one file each) |
-| `.claude/skills/` | Workflows: /brain router; kickoff, plan-sprint, swarm, ship, standup, client-update; dhb-today, guest-reply, dhb-weekly; study, party-desk, market-brief, motion, archive, inventory |
+| `.claude/skills/` | Workflows: /brain router; kickoff, plan-sprint, swarm, ship, standup, client-update; dhb-today, guest-reply, dhb-weekly; study, party-desk, party-design, market-brief, motion, archive, inventory, scrape |
 | `.claude/settings.json` | Permissions, open-source plugin marketplaces and enabled plugins |
 | `projects/` | One folder per client project (brief, plan, status) |
 | `docs/DHB-SYSTEMS.md` | How Claude ties together Kwentra, SiteMinder, dhbstays.net and Gmail |

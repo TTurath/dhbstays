@@ -13,12 +13,13 @@ Request: $ARGUMENTS
 |---|---|---|---|
 | DHB Stays (hotel) | booking, guest, unit, Kwentra, SiteMinder, Airbnb, Booking, dhbstays.net, occupancy | `hospitality-ops` | /dhb-today, /guest-reply, /dhb-weekly |
 | Cairo University — Agriculture | lecture, course, exam, assignment, research, محاضرة، امتحان، كلية | `study-coach` | /study |
-| Mostaqbal Watan party office | party, members, event, letter, minutes, league, عضوية، حزب، محضر | `party-office` | /party-desk |
+| Mostaqbal Watan party office | party, members, event, letter, minutes, league, عضوية، حزب، محضر | `party-office` | /party-desk; covers and posts → /party-design |
 | Trading — gold & Bitcoin | gold, XAU, BTC, chart, trade, ذهب، بيتكوين، صفقة | `market-analyst` | /market-brief |
 | Motion graphics | video, reel, animation, intro, موشن، فيديو | `motion-designer` | /motion |
 | Graphic design | logo, post, flyer, card, photo sheet, تصميم، بوستر | `graphic-designer` | (Canva / Figma skills) |
 | Office & archive | files, folder, PDF, scan, convert, archive, أرشيف، ملفات | `office-admin` | /archive |
 | Inventory & warehouse | stock, supplies, assets, warehouse, مخزن، جرد | `inventory-keeper` | /inventory |
+| Web scraping | scrape, pull data from a site, اسحب، سكرابر | `researcher` | /scrape |
 | Tech / websites / code | site, app, bug, deploy, GitHub | engineering agents | /kickoff, /plan-sprint, /ship |
 
 2. If it spans several (e.g. a party event that needs a flyer and a reel), split it into steps, one
