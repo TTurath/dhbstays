@@ -373,9 +373,34 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
  .dt .sec-head{margin-bottom:32px}
  .dt .hero-body{padding-top:96px;padding-bottom:32px}
 }
+/* visible focus for fields that drop the native outline (web interface guidelines) */
+.dt .search label:focus-within{box-shadow:0 0 0 2px var(--copper);border-radius:12px}
+.dt .lform input:focus-visible,.dt .lform select:focus-visible,.dt .lform textarea:focus-visible{border-color:var(--copper-2);box-shadow:0 0 0 2px rgba(225,148,99,.35)}
+/* sticky booking bar on phones */
+.dt .hbar{display:none}
+@media (max-width:760px){
+ .dt .hbar{display:flex;gap:10px;position:fixed;inset-inline:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,243,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
+ .dt .hbar.on{transform:none}
+ .dt .hbar a{flex:1;justify-content:center;text-align:center}
+ .dt .hbar a:first-child{flex:1.6}
+ .dt .wa-fab{display:none!important}
+ .dt footer{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){.dt .hbar{transition:none}}
 /* mobile: shorter page, same content (redesign 29 Dec 2026) */
 @media (max-width:620px){
  .dt section{padding-block:56px}
+ .dt .hero{min-height:0}
+ .dt .hero-body{padding-top:92px;padding-bottom:22px}
+ .dt .hero h1,.dt[dir=rtl] .hero h1{font-size:36px;line-height:40px;margin-top:10px}
+ .dt .hero .sub{font-size:14px;line-height:20px;margin-top:10px}
+ .dt .trust{margin-top:12px}
+ .dt .trust>span:nth-child(n+2){display:none}
+ .dt .search{margin-top:14px;padding:6px;gap:2px}
+ .dt .search label{padding:6px 10px}
+ .dt .search label:first-child{display:none}
+ .dt .search label:nth-of-type(4){grid-column:1/-1}
+ .dt .hero .alt{margin-top:10px}
  .dt .type{flex-direction:row}
  .dt .type .ph{aspect-ratio:auto;width:38%;flex:none;min-height:100%}
  .dt .type .ph img{position:absolute;inset:0}
@@ -540,6 +565,7 @@ body.admin-bar .dt .top{top:44px}@media (max-width:782px){body.admin-bar .dt .to
       <div class="cols" id="fcols"></div>
     </div>
   </footer>
+  <div class="hbar" id="hbar" aria-label="Book"><a class="pill pill-copper" href="https://dhbstays.net/availability/" data-i="sGo">Check availability</a><a class="pill pill-line" id="hbarWa" href="https://wa.me/201202984444" target="_blank" rel="noopener" data-i="waFab">WhatsApp</a></div>
   <a class="wa-fab" id="waFab" href="https://wa.me/201202984444" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="waFab">WhatsApp</span></a>
 </div>
 
@@ -663,8 +689,9 @@ function render(){
   const sl=$('#sLoc'),cur=sl.value;sl.innerHTML=LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');if(cur)sl.value=cur;
   const lf=$('#lfLoc'),c2=lf.value;lf.innerHTML='<option value="">'+t('lfAny')+'</option>'+LOCS.map(l=>'<option value="'+l.id+'">'+l.name[li()]+'</option>').join('');lf.value=c2;
   const cnt=c=>UNITS.filter(u=>u[1]===c).length;
-  $('#types').innerHTML=TYPES.map(x=>{const n=cnt(x.c);return '<a class="type" href="'+x.href+'" data-loc="'+x.id+'"><span class="ph"><img src="'+img(x.img)+'" alt="'+x.n[0]+' at DHB Stays Downtown Cairo" loading="lazy" decoding="async">'+(x.new?'<b>'+t('newB')+'</b>':'')+'</span><span class="bd"><h3>'+x.n[li()]+'</h3><span class="meta"><span>'+t('upTo').replace('{g}',x.g)+'</span>'+(n?'<span>'+t('ofN').replace('{n}',n)+'</span>':'')+x.m.map(m=>'<span>'+m[li()]+'</span>').join('')+'</span><p>'+x.p[li()]+'</p><span class="go">'+t('seeBook')+' <svg class="ic flip-rtl" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>'}).join('');
-  $('#moreLocs').innerHTML=MORE.map(x=>'<a href="'+x.href+'"><img src="'+img(x.img)+'" alt="" loading="lazy" decoding="async"><span><b>'+x.n[li()]+'</b><small>'+x.k[li()]+'</small></span></a>').join('');
+  $('#types').innerHTML=TYPES.map(x=>{const n=cnt(x.c);return '<a class="type" href="'+x.href+'" data-loc="'+x.id+'"><span class="ph"><img width="800" height="600" src="'+img(x.img)+'" alt="'+x.n[0]+' at DHB Stays Downtown Cairo" loading="lazy" decoding="async">'+(x.new?'<b>'+t('newB')+'</b>':'')+'</span><span class="bd"><h3>'+x.n[li()]+'</h3><span class="meta"><span>'+t('upTo').replace('{g}',x.g)+'</span>'+(n?'<span>'+t('ofN').replace('{n}',n)+'</span>':'')+x.m.map(m=>'<span>'+m[li()]+'</span>').join('')+'</span><p>'+x.p[li()]+'</p><span class="go">'+t('seeBook')+' <svg class="ic flip-rtl" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>'}).join('');
+  $('#moreLocs').innerHTML=MORE.map(x=>'<a href="'+x.href+'"><img width="96" height="72" src="'+img(x.img)+'" alt="" loading="lazy" decoding="async"><span><b>'+x.n[li()]+'</b><small>'+x.k[li()]+'</small></span></a>').join('');
+  $('#hbarWa').href=waLink(L==='ar'?'مرحبًا DHB Stays، عايز أستفسر عن الحجز في وسط البلد.':'Hello DHB Stays, I would like to ask about a stay in Downtown Cairo.');
   $('#heroWa').href=waLink(L==='ar'?'مرحبًا DHB Stays، عايز أستفسر عن الحجز في وسط البلد.':'Hello DHB Stays, I would like to ask about a stay in Downtown Cairo.');
   $('#tiles').innerHTML=TILES.map(x=>(x[1]?'<a href="'+x[1]+'">':'<div>')+'<i><svg viewBox="0 0 24 24">'+ICON[x[0]]+'</svg></i><b>'+x[2][li()]+'</b><span>'+x[3][li()]+'</span>'+(x[1]?'</a>':'</div>')).join('');
   $('#nums').innerHTML=[[UNITS.length,'n1'],[4,'n2'],['4.6','n3'],['1,800+','n4']].map(n=>'<div class="num"><b>'+n[0]+'</b><span>'+t(n[1])+'</span></div>').join('');
@@ -712,7 +739,7 @@ $('#burger').onclick=()=>{$('#mnav').classList.add('on');if(window.gsap&&!matchM
   dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))set(false)});})();
 $('#mnav').addEventListener('click',e=>{if(e.target.closest('a'))$('#mnav').classList.remove('on')});
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('dhb-lang',L)}catch(e){}render();if(window.ScrollTrigger)ScrollTrigger.refresh();if(window.gsap)gsap.set('.dt .rv',{opacity:1,y:0})};
-new IntersectionObserver(es=>{const off=!es[0].isIntersecting;$('#waFab').classList.toggle('on',off);$('#topbar').classList.toggle('solid',off)},{threshold:.35}).observe($('#top'));
+new IntersectionObserver(es=>{const off=!es[0].isIntersecting;$('#waFab').classList.toggle('on',off);$('#hbar').classList.toggle('on',off);$('#topbar').classList.toggle('solid',off)},{threshold:.35}).observe($('#top'));
 root.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';const where=(a.closest('section,header,footer,nav')||{}).id||(a.id||'');
   if(/wa\.me/.test(h))track('whatsapp_click',{link_location:where||'home'});else if(/^tel:/.test(h))track('phone_click',{link_location:where||'home'});else if(a.dataset.loc)track('select_location',{location:a.dataset.loc})});
 
