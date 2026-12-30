@@ -579,6 +579,20 @@ body.admin-bar .dt .bbar{top:32px}
   /* the bottom date sheet is the mobile action; the back-to-top button sat on top of headings */
   .dt .totop.totop{display:none}
 }
+
+/* shorter page (30 Dec): hide lux promo, film, services and compare (home + services pages cover them) */
+.dt #new,.dt #videos,.dt #services,.dt #compare{display:none!important}
+.dt .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dt .bm-tog{display:none}
+@media (max-width:760px){
+ .dt .units{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+ .dt .units::-webkit-scrollbar{display:none}
+ .dt .chip{flex:none}
+ .dt .bm-tog{display:inline-flex;margin-top:18px}
+ .dt .bmap{display:none}.dt .bmap.open{display:block;margin-top:16px}
+ .dt .plist{max-height:340px}
+ .dt section{padding-block:56px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">%%MONO%%</svg>
@@ -681,40 +695,10 @@ body.admin-bar .dt .bbar{top:32px}
     </div>
   </div></section>
 
-  <!-- 01 the hotel -->
-  <section id="hotel"><div class="wrap">
-    <div class="hotel">
-      <div class="rv">
-        <div class="sec-head" style="margin-bottom:0">
-          <span class="sec-num">01 · <span data-i="hK">THE HOTEL</span></span>
-          <h2 data-i="hH" data-html>Two buildings, <em>one team</em></h2>
-          <div class="alt-d" data-i="hAlt">مبنيان وفريق واحد</div>
-          <p class="lead" data-i="hP">Every unit is a private, serviced apartment run by DHB Stays. Reception, housekeeping, the café and the laundry desk are shared across both buildings.</p>
-        </div>
-        <dl class="facts" id="facts"></dl>
-      </div>
-      <div class="bmap rv" id="bmap">
-        <div class="bmap-head"><h3 data-i="mapH">Building map</h3><div class="legend" id="legend"></div></div>
-        <div class="towers2" id="towers2"></div>
-        <p class="bmap-note" data-i="bNote">Both buildings have 8 floors and a rooftop. Coloured boxes are DHB units; striped boxes are other apartments in the building.</p>
-      </div>
-    </div>
-  </div></section>
-
-  <!-- 02 services -->
-  <section id="services" style="padding-top:0"><div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-num">02 · <span data-i="sK">SERVICES</span></span>
-      <h2 data-i="sH" data-html>Included in <em>the stay</em></h2>
-      <p class="lead" data-i="sP">Order from the café, send your laundry or book a driver from your apartment, all through one reception.</p>
-    </div>
-    <div class="svc" id="svc"></div>
-  </div></section>
-
   <!-- 03 availability -->
   <section id="availability"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">03 · <span data-i="aK">AVAILABILITY</span></span>
+      <span class="sec-num">01 · <span data-i="aK">AVAILABILITY</span></span>
       <h2 data-i="aH" data-html>Pick your <em>dates</em></h2>
       <p class="lead" data-i="aP">Choose check-in and check-out. Every unit type below updates to show what is free for those nights.</p>
     </div>
@@ -738,7 +722,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 04 unit types -->
   <section id="types"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">04 · <span data-i="tK">UNIT TYPES</span></span>
+      <span class="sec-num">02 · <span data-i="tK">UNIT TYPES</span></span>
       <h2 data-i="tH" data-html>Find your <em>space</em></h2>
       <p class="lead" data-i="tP">Four kinds of unit, from a compact studio to a two-bedroom apartment for families. Tap a unit number to see it on the building map.</p>
     </div>
@@ -746,6 +730,41 @@ body.admin-bar .dt .bbar{top:32px}
     <div class="types" id="typesGrid"></div>
     <p class="tlinks rv" data-i="tLinks" data-html></p>
   </div></section>
+
+  <!-- 01 the hotel -->
+  <section id="hotel"><div class="wrap">
+    <div class="hotel">
+      <div class="rv">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="sec-num">03 · <span data-i="hK">THE HOTEL</span></span>
+          <h2 data-i="hH" data-html>Two buildings, <em>one team</em></h2>
+          <div class="alt-d" data-i="hAlt">مبنيان وفريق واحد</div>
+          <p class="lead" data-i="hP">Every unit is a private, serviced apartment run by DHB Stays. Reception, housekeeping, the café and the laundry desk are shared across both buildings.</p>
+        </div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+      <button type="button" class="bm-tog pill pill-line" id="bmTog" aria-controls="bmap" aria-expanded="false">See the building map</button>
+      <div class="bmap rv" id="bmap">
+        <div class="bmap-head"><h3 data-i="mapH">Building map</h3><div class="legend" id="legend"></div></div>
+        <div class="towers2" id="towers2"></div>
+        <p class="bmap-note" data-i="bNote">Both buildings have 8 floors and a rooftop. Coloured boxes are DHB units; striped boxes are other apartments in the building.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 02 services -->
+  <section id="services" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">02 · <span data-i="sK">SERVICES</span></span>
+      <h2 data-i="sH" data-html>Included in <em>the stay</em></h2>
+      <p class="lead" data-i="sP">Order from the café, send your laundry or book a driver from your apartment, all through one reception.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div></section>
+
+  
+
+  
 
   <!-- 05 compare -->
   <section id="compare" style="padding-top:0"><div class="wrap">
@@ -759,7 +778,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 06 area -->
   <section id="area" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">06 · <span data-i="arK">THE AREA</span></span>
+      <span class="sec-num">04 · <span data-i="arK">THE AREA</span></span>
       <h2 data-i="arH" data-html>In the middle of <em>Downtown</em></h2>
       <p class="lead" data-i="arP">Marouf sits between Tahrir Square and Ramses Street, with the Egyptian Museum, cafés and the metro within walking distance.</p>
     </div>
@@ -821,7 +840,7 @@ body.admin-bar .dt .bbar{top:32px}
   <!-- 07 faq -->
   <section id="faq" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-num">07 · <span data-i="fK">GOOD TO KNOW</span></span>
+      <span class="sec-num">05 · <span data-i="fK">GOOD TO KNOW</span></span>
       <h2 data-i="fH" data-html>Questions <em>&amp; policies</em></h2>
     </div>
     <div class="faq" id="faqList"></div>
@@ -917,7 +936,7 @@ const T={
  hK:['THE HOTEL','الفندق'], hH:['Two buildings, <em>one team</em>','مبنيان، <em>وفريق واحد</em>'], hAlt:['مبنيان وفريق واحد','Two buildings, one team'],
  hP:['Every unit is a private, serviced apartment run by DHB Stays. Reception, housekeeping, the café and the laundry desk are shared across both buildings.','كل وحدة شقة خاصة مخدومة تديرها DHB Stays، ويشترك المبنيان في الاستقبال والتنظيف والمقهى والمغسلة.'],
  fa1:['Address','العنوان'], fa1v:['43 Abd El-Hameed Saeed St, Marouf','43 شارع عبد الحميد سعيد، معروف'], fa2:['Buildings','المباني'], fa2v:['B and G · 8 floors + rooftop','B و G · ثمانية طوابق وسطح'],
- fa3:['Units','الوحدات'], fa4:['Check-in / check-out','الوصول / المغادرة'], fa5:['Reception','الاستقبال'], fa5v:['+20 127 177 2041','+20 127 177 2041'], tbc:['to confirm','قيد التأكيد'],
+ fa3:['Units','الوحدات'], fa4:['Check-in','الوصول'], fa4v:['From 3 PM, smart self check-in','من 3 العصر، دخول ذاتي ذكي'], fa5:['Reception','الاستقبال'], fa5v:['+20 127 177 2041','+20 127 177 2041'], tbc:['to confirm','قيد التأكيد'],
  mapH:['Building map','خريطة المباني'], roofS:['Roof','السطح'], roofL:['Rooftop · floor 9','السطح · الطابق 9'], core:['Lift & stairs','المصعد والسلم'], notDhb:['other apartment, not DHB','شقة أخرى لا تتبع DHB'],
  bNote:['Both buildings have 8 floors and a rooftop. Building G: one-bedroom (01) and two studios (02, 03) on one side of the lift, the two-bedroom (04) on the other. Building B: 11 apartments per floor (01–11). Coloured boxes are DHB units; striped boxes are other apartments.','يتكون كل مبنى من ثمانية طوابق وسطح. في المبنى G: شقة بغرفة نوم (01) واستوديوهان (02 و03) على جانب من المصعد، وشقة بغرفتي نوم (04) على الجانب الآخر. وفي المبنى B: إحدى عشرة شقة في كل طابق (من 01 إلى 11). المربعات الملونة وحدات DHB، والمخططة شقق أخرى في المبنى.'], floor:['Floor','الطابق'], bld:['Building','المبنى'], free:['free','متاحة'], booked:['booked','محجوزة'], pickFirst:['pick dates to see status','اختر التواريخ لعرض الحالة'],
  sK:['SERVICES','الخدمات'], sH:['Included in <em>the stay</em>','ضمن <em>إقامتك</em>'],
@@ -1052,7 +1071,7 @@ function renderStatic(){
   const other=L==='ar'?'English':'العربية';$('#lang').textContent=other;$('#langTop').textContent=other;renderNav();
   $('#stats').innerHTML=[[UNITS.length,'sUnits'],[2,'sBld'],[TYPES.length,'sTypes'],['~7','sWalk']].map(s=>'<div class="stat"><b data-count="'+(typeof s[0]==='number'?s[0]:'')+'">'+s[0]+'</b><span>'+t(s[1])+'</span></div>').join('');
   const tbc='<span class="tbc">'+t('tbc')+'</span>';
-  $('#facts').innerHTML=[['fa1',t('fa1v')],['fa2',t('fa2v')],['fa3',UNITS.length+' · '+TYPES.map(x=>x.units.length+' '+x.name[li()]).join(' · ')],['fa4',tbc],['fa5','<span dir="ltr">'+t('fa5v')+'</span>']].map(r=>'<div><dt>'+t(r[0])+'</dt><dd>'+r[1]+'</dd></div>').join('');
+  $('#facts').innerHTML=[['fa1',t('fa1v')],['fa2',t('fa2v')],['fa3',UNITS.length+' · '+TYPES.map(x=>x.units.length+' '+x.name[li()]).join(' · ')],['fa4',t('fa4v')],['fa5','<span dir="ltr">'+t('fa5v')+'</span>']].map(r=>'<div><dt>'+t(r[0])+'</dt><dd>'+r[1]+'</dd></div>').join('');
   $('#legend').innerHTML=TYPES.map(x=>'<span><i class="sw" data-t="'+x.id+'"></i>'+x.name[li()]+'</span>').join('')+'<span class="lg-sep" aria-hidden="true"></span>'+'<span><i style="box-shadow:inset 0 0 0 1.5px #cfc5b7"></i>'+t('booked')+'</span><span><i style="outline:1.5px dashed #b9a995;outline-offset:-1.5px"></i>'+t('onReq')+'</span><span><i style="background:repeating-linear-gradient(135deg,#d9cdbd 0 2px,transparent 2px 4px)"></i>'+(L==='ar'?'شقق تانية':'Other apartments')+'</span><span><i style="background:#DDD2C3"></i>'+t('core')+'</span>';
   $('#svc').innerHTML=SVC.map(s=>'<a class="rv" href="'+s.h+'"><span class="ic-w"><svg viewBox="0 0 24 24">'+s.ic+'</svg></span><b>'+s.t[li()]+'</b><span>'+s.d[li()]+'</span><span class="go">'+(L==='ar'?'اعرف أكتر':'Learn more')+' <svg class="ic flip-rtl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>').join('');
     $('#faqList').innerHTML=FAQ.map(f=>'<details class="rv"><summary>'+f[0][li()]+'<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans">'+(f[1]?f[1][li()]:'<span class="tbc">'+t('tbc')+'</span>')+'</div></details>').join('');
@@ -1308,7 +1327,7 @@ function renderTypes(){
     return '<article class="tc rv'+(small?' small':'')+'" data-type="'+x.id+'" style="--tc:'+x.c+'">'+(x.id==='lux'?'<span class="tc-new">'+t('newB')+'</span><img class="tc-img" src="'+imgUrl(5,'768x576')+'" alt="'+ALT[4]+'" loading="lazy" decoding="async">':'')+
       '<div class="tc-top"><div class="tc-k"><span>'+x.units.length+' '+t('units')+'</span>'+(small?'<span class="tbc">'+t('tooSmall').replace('{n}',S.g)+'</span>':'')+'</div>'+
       '<h3 class="tc-name"><a href="'+TURL(x.id)+'">'+x.name[i]+'</a></h3><div class="tc-alt">'+x.alt[i]+'</div><p>'+x.desc[i]+'</p></div>'+
-      '<div class="specs"><div><b>'+x.pax+'</b><span>'+t('gst')+'</span></div><div><b>'+(x.bed||'—')+'</b><span>'+(x.bed?t('bedr'):t('studioB'))+'</span></div><div><b>—</b><span>'+t('size')+'</span></div><div><b>—</b><span>'+t('cRow6')+'</span></div></div>'+
+      '<div class="specs"><div><b>'+x.pax+'</b><span>'+t('gst')+'</span></div><div><b>'+(x.bed||'—')+'</b><span>'+(x.bed?t('bedr'):t('studioB'))+'</span></div></div>'+
       '<div class="meter">'+(has&&!kn?'<div class="meter-row"><span><b>'+x.units.length+'</b> '+t('allReq')+'</span><span>'+fmt(S.a)+' → '+fmt(S.b)+'</span></div>':has?'<div class="meter-row"><span><b class="num-t" data-to="'+fc+'">'+fc+'</b> '+t('freeOf')+' '+kn+'</span><span>'+fmt(S.a)+' → '+fmt(S.b)+'</span></div><div class="bar-t"><i data-w="'+pct+'"></i></div>'+(fc===0?'<p style="font-size:13.5px">'+t('noneFree')+'</p>'+nearbyHTML(x):'')+(kn&&kn<x.units.length?'<p class="ask-note">'+t('askMore').replace('{k}',x.units.filter(u=>!kno(u[0])).length)+'</p>':'')
         :'<div class="meter-row"><span><b>'+x.units.length+'</b> '+t('unitsInType')+'</span><a href="#availability" style="color:var(--copper-ink);font-size:13.5px">'+t('addDates')+'</a></div>')+'</div>'+
       '<div class="units">'+x.units.map(u=>{const st=stat(u[0]);return '<button type="button" class="chip'+(st==='booked'?' booked':st==='ask'?' ask':'')+(S.hl===u[0]?' hl':'')+'" data-code="'+u[0]+'" title="'+stTxt(st)+'">'+(st===null?'':'<i></i>')+u[0]+'<small>'+(L==='ar'?'د':'F')+u[3]+'</small></button>'}).join('')+'</div>'+
@@ -1441,5 +1460,15 @@ $$('.stat b[data-count]').forEach(b=>{const n=+b.dataset.count;if(!n)return;cons
 gsap.to('#towersArt',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 ScrollTrigger.batch('.dt .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
 ScrollTrigger.create({trigger:'#bmap',start:'top 80%',once:true,onEnter:()=>gsap.fromTo('#towers2 .u,#towers2 .u0',{scale:.4,opacity:0},{scale:1,opacity:1,duration:.45,stagger:{each:.006,from:'end'},ease:'back.out(2)',overwrite:true,clearProps:'transform,opacity'})});
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('bmTog'),m=document.getElementById('bmap');if(!b||!m)return;
+var R=document.getElementById('dt')||document.documentElement;
+var tx=function(o){return R.getAttribute('lang')==='ar'?(o?'اخفي خريطة المبنى':'شوف خريطة المبنى'):(o?'Hide the building map':'See the building map')};
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=tx(o)}
+set(false);b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#typesGrid .chip[data-code]'))set(true)},true);
+new MutationObserver(function(){b.textContent=tx(m.classList.contains('open'))}).observe(document.getElementById('dt')||document.body,{attributes:true,attributeFilter:['dir','lang']});
 })();
 </script>
