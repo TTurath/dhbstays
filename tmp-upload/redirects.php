@@ -37,7 +37,7 @@ add_action( 'template_redirect', function () {
 	);
 	foreach ( $map as $from => $to ) {
 		if ( 0 === strpos( $path . ( '/' === substr( $path, -1 ) ? '' : '/' ), $from ) ) {
-			wp_safe_redirect( home_url( $lang . $to ), 301, 'DHB' );
+			wp_safe_redirect( untrailingslashit( get_option( 'home' ) ) . $lang . $to, 301, 'DHB' );
 			exit;
 		}
 	}
